@@ -240,3 +240,25 @@ def test_convert_only_needs_no_ai_config(env, capsys):
 def test_convert_rejects_bad_date(env):
     assert main(["convert", str(env["pdf"]), "--issue-date", "2026-1-1",
                  "--out-dir", str(env["work"])]) == 1
+
+
+@pytest.mark.parametrize("scene", ["wechat", "zsxq"])
+def test_render_writes_scene_file_next_to_note(env, scene):
+    run(env, FakeClient())
+    slug = "dragons-and-data"
+    vnote = env["vault"] / DATE / f"{slug}.md"
+    before = vnote.read_bytes()
+    assert main(["render", f"{DATE}/{slug}", "--scene", scene, "--vault", str(env["vault"])]) == 0
+    out = env["vault"] / DATE / f"{slug}.{scene}.md"
+    text = out.read_text(encoding="utf-8")
+    assert "[[" not in text and "## Original Text" in text and "## Questions" in text
+    assert vnote.read_bytes() == before
+
+
+def test_render_rejects_unknown_scene_and_bad_id(env, capsys):
+    run(env, FakeClient())
+    with pytest.raises(SystemExit) as e:  # argparse refuses scenes other than wechat/zsxq
+        main(["render", f"{DATE}/dragons-and-data", "--scene", "vault", "--vault", str(env["vault"])])
+    assert e.value.code == 2
+    assert main(["render", "../x", "--scene", "wechat", "--vault", str(env["vault"])]) == 1
+    assert main(["render", f"{DATE}/nope", "--scene", "wechat", "--vault", str(env["vault"])]) == 1

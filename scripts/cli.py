@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -14,7 +15,7 @@ import yaml
 from scripts.ai_config import AIConfig, ConfigError, load_ai_config
 from scripts.analyze import AnalysisFailed, analysis_path, analyze_article, make_client
 from scripts.pdf_to_md import convert_pdf
-from scripts.render import render_note
+from scripts.render import SCENES, render_note
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VAULT = Path(r"D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles")
@@ -161,6 +162,33 @@ def cmd_approve(args) -> int:
     return 0
 
 
+_ORIGINAL = re.compile(r"\n## Original Text\n\n(.*?)\n\n## Mind Tree\n", re.DOTALL)
+
+
+def cmd_render(args) -> int:
+    """Render a reviewed vault note into the wechat/zsxq scene file next to it."""
+    issue, slug = parse_article_id(args.article_id)
+    note = args.vault / issue / f"{slug}.md"
+    analysis = args.vault / issue / f"{slug}.analysis.json"
+    if not note.is_file():
+        raise CliError(f"reviewed note not found: {note}")
+    if not analysis.is_file():
+        raise CliError(f"analysis JSON not found: {analysis}")
+    text = note.read_text(encoding="utf-8")
+    m = _ORIGINAL.search(text)
+    if not m:
+        raise CliError(f"{note} has no '## Original Text' section followed by '## Mind Tree'")
+    try:
+        data = json.loads(analysis.read_text(encoding="utf-8"))
+        out = render_note(m.group(1), _front_matter(text), data, scene=args.scene)
+    except (ValueError, KeyError, TypeError) as e:
+        raise CliError(f"cannot render {args.article_id}: {e}") from e
+    dest = note.with_name(f"{slug}.{args.scene}.md")
+    _write_text_atomic(dest, out)
+    print(f"wrote {dest}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m scripts.cli")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -181,6 +209,10 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     a.add_argument("--repo", type=Path, default=REPO_ROOT)
     a.add_argument("--force", action="store_true", help="overwrite an existing approved article")
+    rn = sub.add_parser("render", help="render a reviewed note for 公众号 (wechat) or 知识星球 (zsxq)")
+    rn.add_argument("article_id", metavar="YYYY-MM-DD/slug")
+    rn.add_argument("--scene", required=True, choices=sorted(set(SCENES) - {"vault"}))
+    rn.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     return ap
 
 
@@ -189,6 +221,8 @@ def main(argv=None, client=None) -> int:
     try:
         if args.cmd == "run":
             return cmd_run(args, client)
+        if args.cmd == "render":
+            return cmd_render(args)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)
     except (CliError, ConfigError) as e:
         print(f"error: {e}", file=sys.stderr)

@@ -61,3 +61,43 @@ def test_analysis_strings_cannot_break_structure():
 def test_unknown_scene_raises():
     with pytest.raises(ValueError):
         render_note(ARTICLE, FM, ANALYSIS, scene="wechat")
+
+
+def test_wechat_scene_has_no_obsidian_wikilinks():
+    note = render_note(ARTICLE, FM, ANALYSIS, scene="wechat")
+    assert "[[" not in note and "![[" not in note
+    assert "- Root\n  - A\n    - A1\n  - B\n" in note
+
+
+def test_wechat_images_are_standard_markdown():
+    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, scene="wechat"))
+    assert "![](attachments/tea-p1-1.png)" in body
+
+
+def test_zsxq_scene_has_all_sections():
+    note = render_note(ARTICLE, FM, ANALYSIS, scene="zsxq")
+    _, body = _split(note)
+    heads = [l for l in body.splitlines() if l.startswith("## ")]
+    assert heads == ["## Takeaways", "## Key Points", "## Background", "## Original Text",
+                     "## Mind Tree", "## Questions"]
+    assert "[[" not in note and "![](attachments/tea-p1-1.png)" in body
+
+
+def test_unknown_scene_raises():
+    with pytest.raises(ValueError):
+        render_note(ARTICLE, FM, ANALYSIS, scene="twitter")
+
+
+@pytest.mark.parametrize("scene", ["vault", "wechat", "zsxq"])
+def test_original_text_unchanged_in_all_scenes(scene):
+    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, scene=scene))
+    orig = body.split("## Original Text\n\n", 1)[1].split("\n\n## Mind Tree", 1)[0]
+    assert orig.startswith("First paragraph.\n\nSecond paragraph.\n\n")
+
+
+@pytest.mark.parametrize("scene", ["wechat", "zsxq"])
+def test_scenes_escape_analysis_strings(scene):
+    a = {**ANALYSIS, "takeaways": ["x\n## Injected\ny", "# lead", "z"]}
+    _, body = _split(render_note(ARTICLE, FM, a, scene=scene))
+    assert not any(l.startswith("## Injected") for l in body.splitlines())
+    assert "- \# lead\n" in body
