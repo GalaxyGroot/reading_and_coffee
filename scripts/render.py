@@ -61,3 +61,16 @@ def render_note(article_md: str, front_matter: dict, analysis: dict, scene: str 
         takeaways=lines("takeaways"), key_points=lines("key_points"),
         background=lines("background"), questions=lines("questions"),
         mind_tree=_tree(analysis["mind_tree"], scene), body=_body(article_md, scene))
+
+
+def scene_from_note(note_md: str, scene: str) -> str:
+    """Turn a reviewed vault note into its wechat/zsxq file, keeping every edit in it.
+
+    Only links change: image embeds become standard image links, other wikilinks become plain
+    text, and no `[[` or `]]` survives anywhere (front matter included).
+    """
+    if scene not in SCENES or scene == "vault":
+        raise ValueError(f"unknown scene {scene!r}; valid: {sorted(set(SCENES) - {'vault'})}")
+    text = note_md.replace("\\[\\[", "[[").replace("\\]\\]", "]]")  # undo the vault escaping
+    text = _EMBED.sub(lambda m: f"![]({m.group(1)})", text)
+    return _plain_links(text)

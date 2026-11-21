@@ -34,6 +34,22 @@ class Article:
     skipped_pages: list[int] = field(default_factory=list)
 
 
+class ConvertResult(list):
+    """The converted articles (a plain list) plus issue-level findings.
+
+    skipped_pages: image-only pages not attributed to any article (before the first article,
+    or inside a dropped contents stub). warnings: per-image failures that were skipped.
+    """
+
+    def __init__(self, articles=()):
+        super().__init__(articles)
+        self.skipped_pages: list[int] = []
+        self.warnings: list[str] = []
+
+    def all_skipped_pages(self) -> list[int]:
+        return sorted(set(self.skipped_pages).union(*(a.skipped_pages for a in self)))
+
+
 def slugify(title: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     return slug[:80].strip("-") or "untitled"
@@ -126,7 +142,7 @@ def _prune_index_stubs(raw: list[dict]) -> list[dict]:
     return kept
 
 
-def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]:
+def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> ConvertResult:
     pdf_path, out_dir = Path(pdf_path), Path(out_dir)
     attach = out_dir / "attachments"
     doc = pymupdf.open(pdf_path)
@@ -152,6 +168,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]
 
         # (title, section, [paragraphs], images, skipped) accumulated per article
         raw: list[dict] = []
+        orphan_pages: list[int] = []  # image-only pages before the first article
         cur = None
         for pno, (page, blocks) in enumerate(zip(doc, pages), start=1):
             titles = [b for b in blocks if b.size >= threshold]
@@ -184,18 +201,21 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]
                     else:
                         paras.append(b.text)
 
+            if not ordered:
+                (cur["skipped"] if cur is not None else orphan_pages).append(pno)
             if cur is None:
                 continue
-            if not ordered:
-                cur["skipped"].append(pno)
             for n, img in enumerate(page.get_images(full=True), start=1):
                 cur["images"].append((pno, n, img[0]))
 
-        raw = _prune_index_stubs(raw)
+        kept = _prune_index_stubs(raw)
+        orphan_pages += [p for a in raw if all(a is not k for k in kept) for p in a["skipped"]]
+        raw = kept
 
         out_dir.mkdir(parents=True, exist_ok=True)
         used: set[str] = set()
-        articles = []
+        articles = ConvertResult()
+        articles.skipped_pages = sorted(set(orphan_pages))
         for a in raw:
             base = slugify(a["title"])
             slug, n_dup = base, 1
@@ -205,12 +225,18 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]
             used.add(slug)
             images = []
             for pno, n, xref in a["images"]:
-                attach.mkdir(parents=True, exist_ok=True)
-                pix = pymupdf.Pixmap(doc, xref)
-                if pix.colorspace and pix.colorspace.n > 3 or pix.alpha:
-                    pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
                 ipath = attach / f"{issue_date}_{slug}-p{pno}-{n}.png"
-                pix.save(ipath)
+                try:
+                    attach.mkdir(parents=True, exist_ok=True)
+                    pix = pymupdf.Pixmap(doc, xref)
+                    if pix.colorspace and pix.colorspace.n > 3 or pix.alpha:
+                        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+                    pix.save(ipath)
+                except Exception as e:  # noqa: BLE001 - one bad image must not abort the issue
+                    ipath.unlink(missing_ok=True)
+                    articles.warnings.append(
+                        f"skipped image page {pno} #{n} of {slug}: {type(e).__name__}: {e}")
+                    continue
                 images.append(ipath)
             art_id = f"{issue_date}/{slug}"  # id only; file path stays <slug>.md
             fm = {"title": a["title"], "section": a["section"], "issue_date": issue_date,

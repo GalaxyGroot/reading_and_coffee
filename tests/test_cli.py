@@ -36,7 +36,7 @@ def env(tmp_path, synthetic_pdf):
 
 def run(env, client, *extra):
     return main(["run", str(env["pdf"]), "--issue-date", DATE, "--vault", str(env["vault"]),
-                 "--work-dir", str(env["work"]), *extra], client=client)
+                 "--work-dir", str(env["work"]), "--min-chars", "0", *extra], client=client)
 
 
 def approve(env, art_id, *extra):
@@ -176,7 +176,7 @@ def test_cross_issue_same_slug_images_do_not_collide(env, tmp_path):
     assert run(env, FakeClient()) == 0
     pdf2 = _other_issue(env, tmp_path, "2026-11-08", (10, 20, 230))
     assert main(["run", str(pdf2), "--issue-date", "2026-11-08", "--vault", str(env["vault"]),
-                 "--work-dir", str(env["work"])], client=FakeClient()) == 0
+                 "--work-dir", str(env["work"]), "--min-chars", "0"], client=FakeClient()) == 0
     embeds = []
     for d in (DATE, "2026-11-08"):
         t = (env["vault"] / d / "dragons-and-data.md").read_text(encoding="utf-8")
@@ -198,7 +198,7 @@ def test_image_name_collision_with_different_bytes_errors(env, capsys):
     assert img.read_bytes() == b"different"
     assert "differ" in capsys.readouterr().err
     assert not (env["vault"] / DATE / "dragons-and-data.md").exists()
-    assert run(env, FakeClient(), "--force") == 0
+    assert run(env, FakeClient(), "--overwrite-notes") == 0
     assert img.read_bytes() != b"different"
 
 
@@ -253,7 +253,29 @@ def test_render_writes_scene_file_next_to_note(env, scene):
     out = env["vault"] / DATE / f"{slug}.{scene}.md"
     text = out.read_text(encoding="utf-8")
     assert "[[" not in text and "## Original Text" in text and "## Questions" in text
+    assert "![](attachments/" in text and text.startswith("---\n")
     assert vnote.read_bytes() == before
+
+
+@pytest.mark.parametrize("scene", ["wechat", "zsxq"])
+def test_render_carries_reviewer_edits_and_flattens_links(env, scene):
+    run(env, FakeClient())
+    slug = "tea-and-sympathy"
+    vnote = env["vault"] / DATE / f"{slug}.md"
+    text = vnote.read_text(encoding="utf-8")
+    text = text.replace("- a\n", "- REVIEWED TAKEAWAY see [[Other note|the label]] and [[Bare]]\n", 1)
+    text += "\n![[attachments/x.png|200]]\n\nstray ]] and ![[Embedded note]]\n"
+    text = text.replace("title:", "title: '[[Wiki]] '\nold_title:", 1)
+    vnote.write_text(text, encoding="utf-8")
+    (env["vault"] / DATE / f"{slug}.analysis.json").unlink()  # the render needs no analysis JSON
+    assert main(["render", f"{DATE}/{slug}", "--scene", scene, "--vault", str(env["vault"])]) == 0
+    out = (env["vault"] / DATE / f"{slug}.{scene}.md").read_text(encoding="utf-8")
+    assert "REVIEWED TAKEAWAY see the label and Bare" in out
+    assert "![](attachments/x.png)" in out and "|200" not in out
+    assert "stray  and Embedded note" in out
+    assert "[[" not in out and "]]" not in out
+    assert "Wiki" in out.split("---\n")[1]
+    assert "- b\n" in out  # untouched analysis lines come through from the note
 
 
 def test_render_rejects_unknown_scene_and_bad_id(env, capsys):
@@ -263,3 +285,233 @@ def test_render_rejects_unknown_scene_and_bad_id(env, capsys):
     assert e.value.code == 2
     assert main(["render", "../x", "--scene", "wechat", "--vault", str(env["vault"])]) == 1
     assert main(["render", f"{DATE}/nope", "--scene", "wechat", "--vault", str(env["vault"])]) == 1
+
+
+# --- run scoping ---
+
+def _long_pdf(tmp_path):
+    import pymupdf
+    from tests.conftest import _page
+    def words(tag):  # about 650 characters per column; unique so it is not taken for furniture
+        return " ".join(f"{tag}{i}" for i in range(110))
+
+    doc = pymupdf.open()
+    _page(doc, "BRITAIN", "Long read one", words("a"), words("b"), 1)
+    _page(doc, "CHINA", "Long read two", words("c"), words("d"), 2)
+    _page(doc, "WORLD", "Short stub", "tiny text.", "more tiny.", 3)
+    pdf = tmp_path / "long.pdf"
+    doc.save(pdf)
+    doc.close()
+    return pdf
+
+
+@pytest.fixture
+def long_env(env, tmp_path):
+    return {**env, "pdf": _long_pdf(tmp_path)}
+
+
+def test_default_min_chars_skips_and_reports_stubs(long_env, capsys):
+    client = FakeClient()
+    assert main(["run", str(long_env["pdf"]), "--issue-date", DATE, "--vault", str(long_env["vault"]),
+                 "--work-dir", str(long_env["work"])], client=client) == 0
+    out = capsys.readouterr().out
+    assert "3 articles found, 2 to analyze (~2 model calls), 1 skipped (1 under 800 chars)" in out
+    assert "skipped 2026-11-01/short-stub" in out and "--min-chars" in out
+    assert client.calls == 2
+    assert [p.name for p in notes(long_env)] == ["long-read-one.md", "long-read-two.md"]
+
+
+def test_min_chars_zero_disables_stub_skipping(long_env, capsys):
+    client = FakeClient()
+    assert run(long_env, client) == 0
+    assert "3 articles found, 3 to analyze (~3 model calls), 0 skipped" in capsys.readouterr().out
+    assert client.calls == 3
+
+
+def test_only_analyzes_just_that_article(long_env, capsys):
+    client = FakeClient()
+    assert run(long_env, client, "--only", "long-read-two") == 0
+    assert client.calls == 1
+    assert [p.name for p in notes(long_env)] == ["long-read-two.md"]
+    assert "3 articles found, 1 to analyze (~1 model calls), 2 skipped" in capsys.readouterr().out
+
+
+def test_only_is_repeatable_and_unknown_slug_errors(long_env, capsys):
+    client = FakeClient()
+    assert run(long_env, client, "--only", "long-read-one", "--only", "short-stub") == 0
+    assert client.calls == 2
+    assert run(long_env, FakeClient(), "--only", "nope") == 1
+    assert "no such article" in capsys.readouterr().err
+
+
+def test_limit_caps_articles(long_env):
+    client = FakeClient()
+    assert run(long_env, client, "--limit", "1") == 0
+    assert client.calls == 1 and len(notes(long_env)) == 1
+
+
+def test_reanalyze_calls_client_only_for_selected(long_env):
+    client = FakeClient()
+    run(long_env, client)
+    assert client.calls == 3
+    run(long_env, client, "--only", "long-read-one", "--reanalyze")
+    assert client.calls == 4
+    run(long_env, client, "--reanalyze")
+    assert client.calls == 7
+    run(long_env, client)  # cached
+    assert client.calls == 7
+
+
+def test_notes_untouched_without_overwrite_notes(long_env, capsys):
+    run(long_env, FakeClient())
+    note = long_env["vault"] / DATE / "long-read-one.md"
+    note.write_text("REVIEWED", encoding="utf-8")
+    other = long_env["vault"] / DATE / "long-read-two.md"
+    other_before = other.read_bytes()
+    run(long_env, FakeClient(), "--reanalyze")
+    assert note.read_text(encoding="utf-8") == "REVIEWED"
+    assert "--overwrite-notes" in capsys.readouterr().out
+    run(long_env, FakeClient(), "--only", "long-read-one", "--overwrite-notes")
+    assert note.read_text(encoding="utf-8") != "REVIEWED"
+    assert other.read_bytes() == other_before
+
+
+def test_all_skipped_exits_nonzero(long_env, capsys):
+    assert main(["run", str(long_env["pdf"]), "--issue-date", DATE, "--vault", str(long_env["vault"]),
+                 "--work-dir", str(long_env["work"]), "--min-chars", "100000"],
+                client=FakeClient()) == 1
+    assert "nothing to analyze" in capsys.readouterr().err
+
+
+def test_auth_failure_stops_the_run(long_env, capsys):
+    class Denied:
+        calls = 0
+
+        def complete(self, prompt):
+            from scripts.analyze import ModelAuthError
+            Denied.calls += 1
+            raise ModelAuthError("HTTP 401 from model endpoint: check the API key and its permissions")
+
+    assert run(long_env, Denied()) == 1
+    assert Denied.calls == 1 and "401" in capsys.readouterr().err
+
+
+# --- skipped pages, empty results ---
+
+def _pdf_with_cover(tmp_path, only_scanned=False):
+    import pymupdf
+    from tests.conftest import FOOTER, _page
+    doc = pymupdf.open()
+
+    def scan(n):
+        page = doc.new_page(width=612, height=792)
+        pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 40), False)
+        pix.set_rect(pix.irect, (5, 5, 5))
+        page.insert_image(pymupdf.Rect(100, 100, 500, 500), pixmap=pix)
+        page.insert_textbox(pymupdf.Rect(50, 760, 450, 775), FOOTER, fontsize=8, fontname="helv")
+        page.insert_textbox(pymupdf.Rect(520, 760, 560, 775), str(n), fontsize=8, fontname="helv")
+
+    scan(1)
+    if only_scanned:
+        scan(2)
+    else:
+        _page(doc, "BRITAIN", "Tea and sympathy", "LEFTONE a b.", "RIGHTONE c d.", 2)
+        _page(doc, "CHINA", "Dragons and data", "LEFTTHREE one.", "RIGHTTHREE two.", 3)
+    pdf = tmp_path / ("scanned.pdf" if only_scanned else "cover.pdf")
+    doc.save(pdf)
+    doc.close()
+    return pdf
+
+
+def test_image_only_first_page_reported(env, tmp_path, capsys):
+    pdf = _pdf_with_cover(tmp_path)
+    assert main(["run", str(pdf), "--issue-date", DATE, "--vault", str(env["vault"]),
+                 "--work-dir", str(env["work"]), "--min-chars", "0"], client=FakeClient()) == 0
+    assert "skipped page 1 (no text layer)" in capsys.readouterr().out
+    assert main(["convert", str(pdf), "--issue-date", DATE, "--out-dir", str(env["work"] / "c")]) == 0
+    assert "skipped page 1 (no text layer)" in capsys.readouterr().out
+
+
+def test_scanned_only_pdf_exits_nonzero(env, tmp_path, capsys):
+    pdf = _pdf_with_cover(tmp_path, only_scanned=True)
+    assert main(["convert", str(pdf), "--issue-date", DATE, "--out-dir", str(env["work"] / "c")]) == 1
+    cap = capsys.readouterr()
+    assert "skipped page 1" in cap.out and "skipped page 2" in cap.out
+    assert "no articles found" in cap.err
+    assert main(["run", str(pdf), "--issue-date", DATE, "--vault", str(env["vault"]),
+                 "--work-dir", str(env["work"])], client=FakeClient()) == 1
+    assert "no articles found" in capsys.readouterr().err
+    assert not env["vault"].exists()
+
+
+# --- approve validation ---
+
+def _approve_with_front(env, mutate, capsys):
+    run(env, FakeClient())
+    slug = "tea-and-sympathy"
+    note = env["vault"] / DATE / f"{slug}.md"
+    note.write_text(mutate(note.read_text(encoding="utf-8")), encoding="utf-8")
+    rc = approve(env, f"{DATE}/{slug}")
+    return rc, capsys.readouterr().err
+
+
+@pytest.mark.parametrize("mutate,needle", [
+    (lambda t: t.replace("title: Tea and sympathy\n", "title: ''\n"), "'title'"),
+    (lambda t: t.replace("section: BRITAIN\n", ""), "'section'"),
+    (lambda t: t.replace("issue_date: '2026-11-01'", "issue_date: 2026-11-01"), "'issue_date'"),
+    (lambda t: t.replace(f"id: {DATE}/tea-and-sympathy", f"id: {DATE}/other"), "does not match"),
+    (lambda t: t.replace("section: BRITAIN\n", "section: [unclosed\n"), "valid YAML"),
+    (lambda t: t.split("---\n", 2)[2], "front matter"),
+])
+def test_approve_rejects_bad_front_matter_and_copies_nothing(env, capsys, mutate, needle):
+    rc, err = _approve_with_front(env, mutate, capsys)
+    assert rc == 1 and needle in err and "error:" in err
+    assert not (env["repo"] / "content").exists()
+
+
+def test_approve_accepts_valid_front_matter(env, capsys):
+    rc, err = _approve_with_front(env, lambda t: t, capsys)
+    assert rc == 0 and err == ""
+
+
+# --- misc ---
+
+def test_unexpected_exception_prints_clean_error(env, monkeypatch, capsys):
+    import scripts.cli as cli
+
+    def boom(*a, **k):
+        raise RuntimeError("kaboom")
+
+    monkeypatch.setattr(cli, "convert_pdf", boom)
+    assert main(["convert", str(env["pdf"]), "--issue-date", DATE,
+                 "--out-dir", str(env["work"])]) == 1
+    err = capsys.readouterr().err
+    assert err.startswith("error: RuntimeError: kaboom") and "Traceback" not in err
+
+
+def test_config_default_is_resolved_against_repo_root():
+    from scripts.cli import REPO_ROOT, build_parser
+    args = build_parser().parse_args(["run", "x.pdf", "--issue-date", DATE])
+    assert args.config == REPO_ROOT / "config" / "ai.yaml" and args.config.is_absolute()
+
+
+def test_embed_pattern_excludes_drive_relative_names():
+    from scripts.cli import _EMBED
+    assert _EMBED.findall("![[attachments/ok.png]] ![[attachments/C:evil.png]]") == ["ok.png"]
+
+
+def test_image_extraction_failure_is_skipped_and_reported(env, monkeypatch, capsys):
+    import pymupdf
+    real = pymupdf.Pixmap
+
+    def flaky(*a, **k):
+        if len(a) == 2 and isinstance(a[0], pymupdf.Document):
+            raise RuntimeError("bad image")
+        return real(*a, **k)
+
+    monkeypatch.setattr(pymupdf, "Pixmap", flaky)
+    out = env["work"] / "c"
+    assert main(["convert", str(env["pdf"]), "--issue-date", DATE, "--out-dir", str(out)]) == 0
+    cap = capsys.readouterr()
+    assert "skipped image" in cap.err and "bad image" in cap.err
+    assert not list(out.rglob("*.png"))

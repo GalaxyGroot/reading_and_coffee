@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import shutil
@@ -13,16 +12,20 @@ from pathlib import Path
 import yaml
 
 from scripts.ai_config import AIConfig, ConfigError, load_ai_config
-from scripts.analyze import AnalysisFailed, analysis_path, analyze_article, make_client
+from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, analyze_article,
+                             make_client)
 from scripts.pdf_to_md import convert_pdf
-from scripts.render import SCENES, render_note
+from scripts.render import SCENES, render_note, scene_from_note
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VAULT = Path(r"D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles")
+DEFAULT_CONFIG = REPO_ROOT / "config" / "ai.yaml"
+DEFAULT_MIN_CHARS = 800
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-_EMBED = re.compile(r"!\[\[attachments/([^\]|#/\\]+)\]\]")
+_EMBED = re.compile(r"!\[\[attachments/([^\]|#/\\:]+)\]\]")  # no ':' (Windows drive-relative)
 _FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
+_REQUIRED_FRONT = ("title", "section", "issue_date", "id")  # what site/src/content.config.ts needs
 
 
 class CliError(Exception):
@@ -44,12 +47,75 @@ def _front_matter(md: str) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+def _check_note_front_matter(text: str, note: Path, art_id: str) -> None:
+    """The approved note must carry the front matter the site's content schema requires."""
+    m = _FRONT.match(text)
+    if not m:
+        raise CliError(f"{note}: missing YAML front matter (a leading --- block)")
+    try:
+        data = yaml.safe_load(m.group(1))
+    except yaml.YAMLError:
+        raise CliError(f"{note}: front matter is not valid YAML") from None
+    if not isinstance(data, dict):
+        raise CliError(f"{note}: front matter must be a mapping")
+    for key in _REQUIRED_FRONT:
+        value = data.get(key)
+        if not isinstance(value, str) or not value.strip():
+            hint = " (quote dates, e.g. '2026-11-01')" if value is not None and key == "issue_date" else ""
+            raise CliError(f"{note}: front matter field '{key}' must be a non-empty string{hint}")
+    if data["id"] != art_id:
+        raise CliError(f"{note}: front matter id {data['id']!r} does not match {art_id!r}")
+
+
 def parse_article_id(art_id: str) -> tuple[str, str]:
     parts = art_id.split("/")
     if (".." in art_id or len(parts) != 2 or not _DATE.fullmatch(parts[0])
             or not _SLUG.fullmatch(parts[1])):
         raise CliError(f"invalid article id {art_id!r}; expected YYYY-MM-DD/slug")
     return parts[0], parts[1]
+
+
+def _convert_and_report(pdf: Path, out_dir: Path, issue_date: str):
+    """Run stage 1, report skipped pages and image failures, and refuse an empty result."""
+    result = convert_pdf(pdf, out_dir, issue_date)
+    pages = result.all_skipped_pages()
+    for pno in pages:
+        print(f"skipped page {pno} (no text layer)")
+    for warning in result.warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    if not result:
+        hint = "; the PDF may be scanned (OCR it first)" if pages else ""
+        raise CliError(f"no articles found in {pdf}{hint}")
+    return result
+
+
+def _body_chars(path: Path) -> int:
+    return len(_FRONT.sub("", path.read_text(encoding="utf-8"), count=1).strip())
+
+
+def _select(articles, args) -> tuple[list, list[str]]:
+    """Pick the articles to analyze; returns (selected, skip reasons per skipped article)."""
+    skipped: list[str] = []
+    chosen = []
+    for art in articles:
+        n = _body_chars(art.path)
+        if args.min_chars > 0 and n < args.min_chars:
+            skipped.append(f"{art.id}: body {n} chars < --min-chars {args.min_chars} (contents stub?)")
+        else:
+            chosen.append(art)
+    if args.only:
+        wanted = {o.split("/")[-1] for o in args.only}
+        known = {a.path.stem for a in articles}
+        if wanted - known:
+            raise CliError(f"--only: no such article: {', '.join(sorted(wanted - known))}; "
+                           f"found: {', '.join(sorted(known))}")
+        kept = [a for a in chosen if a.path.stem in wanted]
+        skipped += [f"{a.id}: not selected by --only" for a in chosen if a not in kept]
+        chosen = kept
+    if args.limit is not None and len(chosen) > args.limit:
+        skipped += [f"{a.id}: beyond --limit {args.limit}" for a in chosen[args.limit:]]
+        chosen = chosen[:args.limit]
+    return chosen, skipped
 
 
 def cmd_run(args, client) -> int:
@@ -65,12 +131,23 @@ def cmd_run(args, client) -> int:
     work = (args.work_dir or REPO_ROOT / "work") / args.issue_date
     vault = args.vault
     out_dir = vault / args.issue_date
-    articles = convert_pdf(args.pdf, work, args.issue_date)
+    articles = _convert_and_report(args.pdf, work, args.issue_date)
+    selected, skipped = _select(articles, args)
+    for reason in skipped:
+        print(f"skipped {reason}")
+    print(f"{len(articles)} articles found, {len(selected)} to analyze "
+          f"(~{len(selected)} model calls), {len(skipped)} skipped"
+          + (f" ({_skip_summary(skipped, args)})" if skipped else ""))
+    if not selected:
+        raise CliError("nothing to analyze (see --min-chars, --only, --limit)")
     failed = 0
-    for art in articles:
+    for art in selected:
         slug = art.path.stem
         try:
-            analysis = analyze_article(art.path, cfg, client, force=args.force)
+            analysis = analyze_article(art.path, cfg, client, force=args.reanalyze)
+        except AnalysisAborted as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
         except AnalysisFailed as e:
             failed += 1
             print(f"error: {art.id}: {e}", file=sys.stderr)
@@ -79,30 +156,38 @@ def cmd_run(args, client) -> int:
                           if (vault / "attachments" / img.name).is_file()
                           and (vault / "attachments" / img.name).read_bytes() != img.read_bytes()),
                          None)
-        if collision is not None and not args.force:
+        if collision is not None and not args.overwrite_notes:
             failed += 1
             print(f"error: {art.id}: attachment {collision.name} already exists in the vault "
-                  "with different content (use --force to overwrite)", file=sys.stderr)
+                  "with different content (use --overwrite-notes to overwrite)", file=sys.stderr)
             continue
         out_dir.mkdir(parents=True, exist_ok=True)
         (vault / "attachments").mkdir(parents=True, exist_ok=True)
         for img in art.images:
             dest = vault / "attachments" / img.name
-            if not dest.exists() or (args.force and dest.read_bytes() != img.read_bytes()):
+            if not dest.exists() or (args.overwrite_notes and dest.read_bytes() != img.read_bytes()):
                 shutil.copyfile(img, dest)
         note = out_dir / f"{slug}.md"
-        if not analysis_path(note).exists() or (args.force or not note.exists()):
+        if not analysis_path(note).exists() or (args.overwrite_notes or not note.exists()):
             shutil.copyfile(analysis_path(art.path), analysis_path(note))
-        if note.exists() and not args.force:
-            print(f"kept existing note (use --force to overwrite): {note}")
+        if note.exists() and not args.overwrite_notes:
+            print(f"kept existing note (use --overwrite-notes to overwrite): {note}")
             continue
         md = art.path.read_text(encoding="utf-8")
         _write_text_atomic(note, render_note(md, _front_matter(md), analysis))
         print(f"wrote {note}")
     if failed:
-        print(f"error: {failed} of {len(articles)} articles failed", file=sys.stderr)
+        print(f"error: {failed} of {len(selected)} articles failed", file=sys.stderr)
         return 1
     return 0
+
+
+def _skip_summary(skipped: list[str], args) -> str:
+    short = sum("--min-chars" in s for s in skipped)
+    other = len(skipped) - short
+    parts = ([f"{short} under {args.min_chars} chars"] if short else []) + (
+        [f"{other} not selected by --only/--limit"] if other else [])
+    return ", ".join(parts)
 
 
 def cmd_convert(args) -> int:
@@ -111,7 +196,7 @@ def cmd_convert(args) -> int:
         raise CliError(f"invalid --issue-date {args.issue_date!r}; expected YYYY-MM-DD")
     if not args.pdf.is_file():
         raise CliError(f"PDF not found: {args.pdf}")
-    articles = convert_pdf(args.pdf, args.out_dir, args.issue_date)
+    articles = _convert_and_report(args.pdf, args.out_dir, args.issue_date)
     for art in articles:
         print(f"wrote {art.path}")
     print(f"converted {len(articles)} articles into {args.out_dir}")
@@ -127,6 +212,7 @@ def cmd_approve(args) -> int:
     if not analysis.is_file():
         raise CliError(f"analysis JSON not found: {analysis}")
     text = note.read_text(encoding="utf-8")
+    _check_note_front_matter(text, note, args.article_id)
     images = sorted(set(_EMBED.findall(text)))
     for name in images:
         if not (args.vault / "attachments" / name).is_file():
@@ -162,31 +248,31 @@ def cmd_approve(args) -> int:
     return 0
 
 
-_ORIGINAL = re.compile(r"\n## Original Text\n\n(.*?)\n\n## Mind Tree\n", re.DOTALL)
-
-
 def cmd_render(args) -> int:
-    """Render a reviewed vault note into the wechat/zsxq scene file next to it."""
+    """Turn the reviewed vault note itself into the wechat/zsxq file next to it."""
     issue, slug = parse_article_id(args.article_id)
     note = args.vault / issue / f"{slug}.md"
-    analysis = args.vault / issue / f"{slug}.analysis.json"
     if not note.is_file():
         raise CliError(f"reviewed note not found: {note}")
-    if not analysis.is_file():
-        raise CliError(f"analysis JSON not found: {analysis}")
-    text = note.read_text(encoding="utf-8")
-    m = _ORIGINAL.search(text)
-    if not m:
-        raise CliError(f"{note} has no '## Original Text' section followed by '## Mind Tree'")
-    try:
-        data = json.loads(analysis.read_text(encoding="utf-8"))
-        out = render_note(m.group(1), _front_matter(text), data, scene=args.scene)
-    except (ValueError, KeyError, TypeError) as e:
-        raise CliError(f"cannot render {args.article_id}: {e}") from e
+    out = scene_from_note(note.read_text(encoding="utf-8"), args.scene)
     dest = note.with_name(f"{slug}.{args.scene}.md")
     _write_text_atomic(dest, out)
     print(f"wrote {dest}")
     return 0
+
+
+def _non_negative(text: str) -> int:
+    value = int(text)
+    if value < 0:
+        raise argparse.ArgumentTypeError("must be >= 0")
+    return value
+
+
+def _positive(text: str) -> int:
+    value = int(text)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be >= 1")
+    return value
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -196,10 +282,19 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("pdf", type=Path)
     r.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
     r.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
-    r.add_argument("--config", type=Path, default=Path("config/ai.yaml"))
+    r.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
+                   help="default: <repo>/config/ai.yaml")
     r.add_argument("--work-dir", type=Path, default=None, help="default: <repo>/work")
-    r.add_argument("--force", action="store_true",
-                   help="re-run analysis and overwrite existing vault notes")
+    r.add_argument("--only", action="append", metavar="SLUG",
+                   help="analyze only this article (repeatable)")
+    r.add_argument("--limit", type=_positive, metavar="N", help="analyze at most N articles")
+    r.add_argument("--min-chars", type=_non_negative, default=DEFAULT_MIN_CHARS, metavar="N",
+                   help=f"skip articles with a shorter body (contents stubs); default "
+                        f"{DEFAULT_MIN_CHARS}, 0 disables")
+    r.add_argument("--reanalyze", action="store_true",
+                   help="re-run the model for the selected articles even if cached")
+    r.add_argument("--overwrite-notes", action="store_true",
+                   help="overwrite existing vault notes and attachments of the selected articles")
     c = sub.add_parser("convert", help="stage 1 only: convert a PDF to Markdown (no AI)")
     c.add_argument("pdf", type=Path)
     c.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
@@ -227,7 +322,7 @@ def main(argv=None, client=None) -> int:
     except (CliError, ConfigError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
-    except OSError as e:
+    except Exception as e:  # noqa: BLE001 - last resort: a clean line instead of a traceback
         print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
 

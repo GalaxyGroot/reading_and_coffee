@@ -106,3 +106,9 @@ def test_natural_title_does_not_collide_with_generated_suffix(tmp_path):
     slugs = [a.path.stem for a in arts]
     assert slugs == ["foo", "foo-2", "foo-2-2"]
     assert len(set(a.id for a in arts)) == 3
+
+
+def test_result_is_a_list_with_issue_level_skipped_pages(synthetic_pdf, tmp_path):
+    result = convert_pdf(synthetic_pdf, tmp_path / "out", "2026-11-01")
+    assert isinstance(result, list) and len(result) == 2
+    assert result.skipped_pages == [] and result.all_skipped_pages() == [4]
