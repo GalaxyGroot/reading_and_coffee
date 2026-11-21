@@ -11,6 +11,7 @@ Make an issue a first-class unit. A GitHub Action fetches the source PDF and cov
 - Per issue, stored in the repo: `cover.jpg`, text-only Markdown of every article, and per-series folders.
 - Site: home page listing issues (cover thumbnails), an issue page (cover, approved articles), a reader page with table of contents, font-size control, dark/light theme and a reading-progress bar, plus SEO basics (title, description, canonical, Open Graph, sitemap) and a build check for broken links and duplicate titles.
 - Local command to bring a series from an issue into the vault and analyze it.
+- Two reader editions per issue (added after owner review of the reference site): **Weekly headlines** (`/issues/<date>/headlines/`, the approved series articles with their AI analysis, the same notes made for 公众号 and 知识星球) and **Full Text Edition** (`/issues/<date>/full/`, the source Markdown `full.md` rendered in magazine order with table of contents and reader controls). The reference site renders Markdown into pages; it does not embed the PDF.
 
 ## Non-goals
 - Downloadable PDF or EPUB on the site (owner decision: do not republish the source PDF).
@@ -27,6 +28,7 @@ Make an issue a first-class unit. A GitHub Action fetches the source PDF and cov
 - The Action commits to `main` with `contents: write` only on that workflow. Pushes by the workflow token do not trigger other workflows; deployment relies on the owner's Cloudflare build reacting to any push to `main`.
 - All earlier constraints hold: English-only, vault is the review stage, `approve` is the only path into `content/`, private repo, commit messages of 10 words or fewer.
 - Site keeps `noindex` until the owner decides on Access / indexing.
+- **Full Text Edition is off by default.** It is built only when the build setting `SITE_FULL_EDITION=true` is set. It contains the whole issue's unreviewed text, so the owner first puts a Cloudflare Access policy on the path `/issues/*/full/*` (headlines, covers and approved articles stay public), then turns the setting on. No Markdown or PDF download links are offered; if a Markdown download is added later it sits under the same path rule.
 
 ## Approaches considered
 - **A. Action stores raw output in `issues/`, site renders only approved content (chosen).** Keeps the review gate; the cover and issue list still appear automatically.
@@ -46,7 +48,7 @@ It commits only `issues/<date>/`, with a message of 10 words or fewer, directly 
 
 **Local import.** `python -m scripts.cli run` gains a way to read articles from `issues/<date>/series/<slug>/` instead of converting a PDF, then analyzes and writes vault notes exactly as today (same `--only`, `--limit`, `--min-chars`, review and `approve` flow). The vault note and images keep today's layout.
 
-**Site.** Home lists issues (newest first) with cover thumbnails. The issue page shows the cover and, per series and section, the approved articles as links; unapproved ones are not listed. The reader page adds the table of contents, font-size control, dark/light theme and progress bar, written as our own code in Astro (the reference site has no license, so no code is copied). A `check` step fails the build on duplicate titles, broken internal links, missing covers for listed issues, and unrendered front matter.
+**Site.** Home lists issues (newest first) with cover thumbnails. The issue page shows the cover, links to the two editions, and, per series and section, the approved articles as links; unapproved ones are not listed. Weekly headlines is the series view of approved articles with takeaways; Full Text Edition is a single reader page from `issues/<date>/full.md` (flag-gated). The reader page adds the table of contents, font-size control, dark/light theme and progress bar, written as our own code in Astro (the reference site has no license, so no code is copied). A `check` step fails the build on duplicate titles, broken internal links, missing covers for listed issues, and unrendered front matter.
 
 ## Left to the builder
 Exact visual design and CSS, the cover thumbnail size and format, how the cover is copied into the site build, the matcher syntax in `series.yaml`, the file names and test fixtures, the Action's git author name.
