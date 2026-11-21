@@ -121,7 +121,22 @@
 - [ ] **Step 3:** Build, run `check_site.py` and the new test; take a headless-browser screenshot of the home, issue and reader pages at desktop and mobile widths if a browser tool is available, otherwise note it as "visual check pending user".
 - [ ] **Step 4: Commit** `feat: reader styles and scripts`.
 
-### Task 6: Docs and agent rules
+### Task 6: Mind tree PNG
+
+**Files:**
+- Create: `scripts/mindtree.py`, `tests/test_mindtree.py`
+- Modify: `scripts/render.py` (Mind Tree section), `scripts/cli.py` (`run` writes the PNG, `render`/`approve` carry it), `pyproject.toml` (add `matplotlib`), `docs/usage.md`
+
+**Interfaces:**
+- Consumes: the analysis `mind_tree` (`{label, children[]}`, depth <= 4, long English sentence labels up to ~200 characters).
+- Produces: `render_mindtree(tree: dict, title: str, out_path: Path) -> Path` drawing a left-to-right tree with matplotlib (Agg backend, no display): central rounded root box at the left, curved Bezier branches, one colour per top-level branch inherited by its descendants, nodes as text with a coloured underline (the style of the owner's example image: root box, coloured smooth branches, level-1 labels bold), labels wrapped to about 38 characters per line, canvas size computed from the node and line counts (no overlapping text), 200 dpi PNG with white background, deterministic output for identical input. `mindtree_filename(issue_date: str, slug: str) -> str` returns `<issue_date>_<slug>-mindtree.png`. `run` writes the PNG to `<vault>/attachments/<filename>` (same same-name-different-bytes protection as other images) and the vault note's Mind Tree section shows `![[attachments/<filename>]]` ABOVE the existing nested bullet list (the list stays for text search and accessibility); the wechat and zsxq scenes show `![](attachments/<filename>)` above the list; `approve` copies the PNG because it is an embedded image; the Astro site shows it through the existing wiki-image plugin.
+
+- [ ] **Step 1: Write failing tests**: `test_png_is_written_and_valid` (PNG magic, width > height * 0.8, size > 20 KB), `test_deterministic_for_same_input` (bytes equal), `test_long_labels_wrapped_no_overflow` (wrapped lines <= 40 chars; assert via a helper `wrap_label`), `test_branch_colors_inherited` (helper `assign_colors(tree)` gives all descendants of a top-level branch the same colour, different branches different colours), `test_single_node_tree_ok`, `test_filename_format`, `test_render_note_embeds_image_above_bullets` (vault scene `![[attachments/..-mindtree.png]]` before the first `- ` bullet of the Mind Tree section; wechat/zsxq standard link), `test_run_writes_mindtree_png_to_vault_attachments`, `test_rerun_does_not_rewrite_identical_png`.
+- [ ] **Step 2-4:** FAIL, implement, PASS (full suite).
+- [ ] **Step 5: Real check:** render the PNG for the two real analyses in the owner's vault (`politics.analysis.json`, `business.analysis.json` under `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles6-11-14\`) into `work/mindtree-check/` (NOT the vault), open the PNGs with the Read tool to inspect them visually, and fix overlap or unreadable text; report what you saw.
+- [ ] **Step 6: Commit** `feat: mind tree PNG for notes`.
+
+### Task 7: Docs and agent rules
 
 **Files:**
 - Modify: `AGENT.md` (and its copy `D:/02-AITools/magazine_wechat_xinqiu/AGENT.md`), `docs/usage.md`, `docs/index.md`, `spec/README.md`, `docs/experience_library/` (one entry if a real problem occurred)
