@@ -12,3 +12,5 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [AI config example](../config/ai.example.yaml) - provider settings template
 - [PDF splitting lessons](experience_library/pdf-splitting.md) - Stage 1 findings on a real Economist PDF
 - [Analysis JSON schema](../spec/analysis.schema.json) - schema for per-article AI analysis (validated by scripts/analysis_schema.py)
+- [AI configuration](ai-config.md) - how to set up config/ai.yaml and run the analysis client
+- [Analysis prompt](../scripts/prompts/analysis.md) - prompt template used by scripts/analyze.py
