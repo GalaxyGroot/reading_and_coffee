@@ -12,3 +12,9 @@ site/dist/
 # leftover aside/staging dirs from approve (e.g. content/<date>/.slug.old)
 content/*/.*
 content/*/*/.*
+
+# private material: never commit (also enforced by scripts/check_private.py hooks)
+*.pdf
+.env.*
+*.pem
+*.key
