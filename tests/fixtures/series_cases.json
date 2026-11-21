@@ -1,0 +1,14 @@
+[
+  {"title": "Politics", "expected_slugs": ["the-world-this-week"]},
+  {"title": "BUSINESS", "expected_slugs": ["the-world-this-week"]},
+  {"title": "  business  ", "expected_slugs": ["the-world-this-week"]},
+  {"title": "The world this week", "expected_slugs": ["the-world-this-week"]},
+  {"title": "The world this week: Politics", "expected_slugs": ["the-world-this-week"]},
+  {"title": "THE WORLD THIS WEEK", "expected_slugs": ["the-world-this-week"]},
+  {"title": "KAL's cartoon", "expected_slugs": []},
+  {"title": "KAL’s cartoon", "expected_slugs": []},
+  {"title": "kal’s CARTOON", "expected_slugs": []},
+  {"title": "Politics and money", "expected_slugs": []},
+  {"title": "Leaders", "expected_slugs": []},
+  {"title": "", "expected_slugs": []}
+]

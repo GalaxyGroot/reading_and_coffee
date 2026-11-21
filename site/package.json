@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test test/"
   },
   "dependencies": {
-    "astro": "5.14.1"
+    "astro": "5.14.1",
+    "yaml": "^2.9.1"
   }
 }
