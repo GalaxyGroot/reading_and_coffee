@@ -1,0 +1,65 @@
+# AGENT.md
+
+Guidance for AI agents working in this repository. Use English for development, docs, and code. Article content is English-only: **no Chinese translation**.
+
+## 1. Goal
+
+Design a magazine reading platform that uses AI to help a reader read The Economist quickly and deeply, and present each article in a polished format on three channels: **微信公众号 (WeChat Official Account)**, **知识星球 (Zsxq / Knowledge Planet)**, and a **website on Cloudflare**. All three are rendered from the same approved article record, so they stay in sync.
+
+Each article gives the reader:
+
+- The **English original**.
+- AI-generated **key takeaways** and **key points** for fully understanding the article.
+- **Background and related topics** to broaden knowledge.
+- A **mind tree** (claims -> evidence -> hidden assumptions) and **questions** that prompt the reader to rephrase the content, building critical thinking, reading depth, and breadth.
+
+Use: personal study, v1 is publish-only (no reader input collected).
+
+## 2. Repo Structure
+
+| Folder | Purpose |
+|---|---|
+| `spec/` | Current version, product specification, and product release criteria. |
+| `assets/` | Resources used by the product. Must contain a `README.md` explaining each asset in detail. |
+| `docs/` | All product-related documents, recorded here. **Whenever a new file is generated, update `docs/index.md`.** |
+| `docs/experience_library/` | Development experience, fixed problems, **recurrence-prevention rules (复发规则)**, and lessons learned. |
+| `scripts/` | Scripts, testing interfaces, and testing scripts. |
+| `scenes/` | Templates for 微信公众号 and 知识星球 (and website) output. |
+
+Rules:
+
+- Keep `docs/index.md` current. Every new doc, spec, or experience entry must be linked there.
+- When a bug is fixed, record the problem, root cause, fix, and a recurrence rule in `docs/experience_library/`.
+- Update `assets/README.md` whenever an asset is added, changed, or removed.
+- The approved design is in `docs/superpowers/specs/2026-11-21-magazine-reading-platform-design.md`.
+
+## 3. Implementation Constraints
+
+### Data source
+- Magazine data: **The Economist (TE) 2026 PDF files** from the GitHub repo `Monkfishare/The_Economist`.
+- Output style reference: `sorrow233/economist-zh-archive` (https://github.com/sorrow233/economist-zh-archive/tree/main). Use it for Markdown layout only; we do not translate.
+
+### Pipeline
+1. **PDF -> Markdown, no AI.** Use **PyMuPDF** to split each issue into one Markdown file per article and extract images. No tokens or secrets, so it runs in **GitHub Actions** or locally.
+2. **AI analysis (post-processing).** Only this stage uses AI. It produces JSON: takeaways, key points, background, mind tree, questions. It runs **locally**.
+3. **Render.** Templates in `scenes/` turn article Markdown + analysis JSON into the final notes. Output is **Markdown and JSON**.
+
+### AI configuration
+- The user sets the AI configuration (`config/ai.yaml`): provider, base URL, model, and the **name** of the environment variable holding the key.
+- API keys are read from environment variables only. **Never commit keys.**
+
+### Review and release workflow
+1. Generate Markdown into the Obsidian vault `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles`. This is the **review stage**: the developer reviews each article here.
+2. Once approved, copy the article into the release repo `GalaxyGroot/reading_and_coffee` (local clone: `github_personal/reading_and_coffee`, branch `main`) under `content/`, keyed by a stable ID (`<issue-date>/<slug>`). Nothing unreviewed is released.
+3. Push triggers **GitHub Actions**: build the static site and deploy to **Cloudflare Pages**, and produce the 公众号 / 知识星球 files.
+4. 微信公众号: the Obsidian plugin **"Weixin MP Publisher"** generates the 公众号 format; the user reviews before publishing. Never auto-publish.
+5. 知识星球: the Obsidian plugin **"Obsidian to Publish"** lays out the articles.
+
+### Access
+- The GitHub repo is **private**. The website is gated by **Cloudflare Access**, controlled by the user.
+
+### Images
+- Save **all article images** in `wechat_xinqiu_articles/attachments/` (inside the vault) so every output format can reference them.
+
+### Done criteria
+- Actions are only "working" after a green run on a sample issue.

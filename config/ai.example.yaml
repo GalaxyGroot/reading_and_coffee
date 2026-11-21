@@ -1,0 +1,5 @@
+# Copy to config/ai.yaml (git-ignored). Never put a real key here.
+provider: openai_compatible   # openai_compatible | anthropic
+base_url: https://api.example.com/v1
+model: your-model-name
+api_key_env: AI_API_KEY       # name of the environment variable holding the key

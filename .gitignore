@@ -1,0 +1,9 @@
+input/
+work/
+.env
+config/ai.yaml
+node_modules/
+.superpowers/
+__pycache__/
+*.pyc
+.pytest_cache/

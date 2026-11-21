@@ -1,0 +1,12 @@
+# Docs Index
+
+Keep this current: every new doc, spec, or experience entry must be linked here.
+
+- [AGENT.md](../AGENT.md) - guidance for AI agents working in this repo
+- [Design spec](superpowers/specs/2026-11-21-magazine-reading-platform-design.md) - approved platform design
+- [Implementation plan](superpowers/plans/2026-11-21-magazine-reading-platform.md) - task-by-task plan
+- [Experience library](experience_library/README.md) - lessons and recurrence rules
+- [Spec and release criteria](../spec/README.md) - current version 0.1.0
+- [Assets](../assets/README.md) - asset descriptions
+- [Scenes](../scenes/README.md) - output templates
+- [AI config example](../config/ai.example.yaml) - provider settings template

@@ -1,0 +1,19 @@
+[project]
+name = "reading-and-coffee"
+version = "0.1.0"
+description = "Economist reading platform pipeline: PDF to Markdown, AI analysis, render."
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf",
+    "pyyaml",
+    "jsonschema",
+    "jinja2",
+    "pytest",
+]
+
+[tool.setuptools]
+packages = ["scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
