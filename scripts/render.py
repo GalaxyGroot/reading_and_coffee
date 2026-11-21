@@ -32,7 +32,7 @@ def _inline(text: str, scene: str = "vault") -> str:
     """
     s = " ".join(str(text).split())
     s = s.replace("[[", "\\[\\[").replace("]]", "\\]\\]") if scene == "vault" else _plain_links(s)
-    return "\\" + s if s[:1] in "#>" else s
+    return "\\" + s if s and s[0] in "#>" else s
 
 
 def _tree(node: dict, scene: str, depth: int = 0) -> list[dict]:

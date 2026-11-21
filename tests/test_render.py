@@ -126,3 +126,9 @@ def test_vault_scene_keeps_wikilinks_in_text_and_escapes_analysis():
     assert "Intro [[x]] and [[x|label]] and ![[some note]]." in note
     assert "![[attachments/x.png|300]]" in note
     assert "- see \\[\\[x\\]\\]\n" in note
+
+
+def test_empty_inline_renders_no_lone_backslash():
+    from scripts.render import _inline
+    assert _inline("") == "" and _inline("   ") == ""
+    assert _inline("# x") == "\\# x" and _inline("> q") == "\\> q"

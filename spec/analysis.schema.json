@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Article analysis",
-  "description": "Per-article AI analysis. mind_tree depth max 4 (root = depth 1).",
+  "description": "Per-article AI analysis. mind_tree depth max 4 (root = depth 1). source_sha256 is optional: the sha256 of the article text the analysis was made from.",
   "type": "object",
   "required": [
     "takeaways",
@@ -23,28 +23,35 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/text"
-      }
+      },
+      "minItems": 1
     },
     "background": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/text"
-      }
+      },
+      "minItems": 1
     },
     "questions": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/text"
-      }
+      },
+      "minItems": 1
     },
     "mind_tree": {
       "$ref": "#/$defs/node1"
+    },
+    "source_sha256": {
+      "type": "string"
     }
   },
   "$defs": {
     "text": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "\\S"
     },
     "node1": {
       "type": "object",
@@ -60,7 +67,8 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/node2"
-          }
+          },
+          "minItems": 1
         }
       },
       "additionalProperties": false
