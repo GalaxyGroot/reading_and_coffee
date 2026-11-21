@@ -7,11 +7,25 @@ export async function getStaticPaths() {
   return articles.map((a) => ({ params: { id: a.id }, props: { article: a } }));
 }
 const { article } = Astro.props;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const date = article.data.issue_date;
 ---
-<Layout title={article.data.title}>
-  <p><a href="/">&larr; All issues</a></p>
+<Layout
+  title={`${article.data.title} (${date}) - Reading and Coffee`}
+  description={`${article.data.title}: takeaways and notes, ${article.data.section}, issue ${date}.`}
+>
+  <p><a href={`/issues/${date}/`}>&larr; Issue {date}</a> &middot; <a href="/">All issues</a></p>
   <h1>{article.data.title}</h1>
-  <p class="meta">{article.data.section} &middot; Issue {article.data.issue_date}</p>
-  <Content />
+  <p class="meta">{article.data.section} &middot; Issue {date}</p>
+  {toc.length > 0 && (
+    <nav data-toc aria-label="Table of contents">
+      <ol>
+        {toc.map((h) => <li class={`toc-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+  )}
+  <article data-reader>
+    <Content />
+  </article>
 </Layout>

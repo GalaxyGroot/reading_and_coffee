@@ -1,0 +1,30 @@
+---
+import Layout from "../../../layout.astro";
+import { getIssues, seriesGroups } from "../../../lib/issues";
+
+export async function getStaticPaths() {
+  return (await getIssues()).map((issue) => ({ params: { date: issue.date }, props: { issue } }));
+}
+const { issue } = Astro.props;
+const groups = seriesGroups(issue.articles);
+---
+<Layout
+  title={`Weekly headlines ${issue.date} - Reading and Coffee`}
+  description={`Takeaways from the weekly series articles of the issue of ${issue.date}.`}
+>
+  <p><a href={`/issues/${issue.date}/`}>&larr; Issue {issue.date}</a></p>
+  <h1>Weekly headlines</h1>
+  <p class="meta">Issue {issue.date}</p>
+  {groups.length === 0 && <p>No approved series articles for this issue yet.</p>}
+  {groups.map((g) => (
+    <section>
+      <h2>{g.series.name}</h2>
+      {g.items.map(({ article, takeaways }) => (
+        <article>
+          <h3><a href={`/${article.id}/`}>{article.data.title}</a></h3>
+          {takeaways.length > 0 && <ul>{takeaways.map((t) => <li>{t}</li>)}</ul>}
+        </article>
+      ))}
+    </section>
+  ))}
+</Layout>

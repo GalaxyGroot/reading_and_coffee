@@ -1,0 +1,36 @@
+---
+import Layout from "../../../layout.astro";
+import { getIssues, groupBySection, issueCountLabel } from "../../../lib/issues";
+import { fullEdition } from "../../../lib/paths.mjs";
+
+export async function getStaticPaths() {
+  return (await getIssues()).map((issue) => ({ params: { date: issue.date }, props: { issue } }));
+}
+const { issue } = Astro.props;
+const groups = groupBySection(issue.articles);
+---
+<Layout
+  title={`Issue ${issue.date} - Reading and Coffee`}
+  description={`Approved reading notes for the issue of ${issue.date}.`}
+  image={issue.hasCover ? `/issues/${issue.date}/cover.jpg` : undefined}
+>
+  <p><a href="/">&larr; All issues</a></p>
+  <h1>Issue {issue.date}</h1>
+  {issue.hasCover && <img src={`/issues/${issue.date}/cover.jpg`} alt={`Cover of the issue of ${issue.date}`} width="240" />}
+  <p class="meta">{issueCountLabel(issue.articles.length)}</p>
+  <nav aria-label="Editions">
+    <ul>
+      <li><a href={`/issues/${issue.date}/headlines/`}>Weekly headlines</a></li>
+      {fullEdition && <li><a href={`/issues/${issue.date}/full/`}>Full Text Edition</a></li>}
+    </ul>
+  </nav>
+  {groups.length === 0 && <p>No approved articles for this issue yet.</p>}
+  {groups.map(([section, items]) => (
+    <section>
+      <h2>{section}</h2>
+      <ul>
+        {items.map((a) => <li><a href={`/${a.id}/`}>{a.data.title}</a></li>)}
+      </ul>
+    </section>
+  ))}
+</Layout>

@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../../layout.astro";
+import { fullEdition } from "../../../lib/paths.mjs";
+
+// Built only when SITE_FULL_EDITION=true; otherwise no paths and no pages.
+export async function getStaticPaths() {
+  if (!fullEdition) return [];
+  const entries = await getCollection("full");
+  return entries.map((e) => ({ params: { date: e.id }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const date = Astro.params.date;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+<Layout
+  title={`Full Text Edition ${date} - Reading and Coffee`}
+  description={`Full text of the issue of ${date}.`}
+>
+  <p><a href={`/issues/${date}/`}>&larr; Issue {date}</a></p>
+  <h1>Full Text Edition</h1>
+  <p class="meta">Issue {date}</p>
+  {toc.length > 0 && (
+    <nav data-toc aria-label="Table of contents">
+      <ol>
+        {toc.map((h) => <li class={`toc-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+  )}
+  <article data-reader>
+    <Content />
+  </article>
+</Layout>

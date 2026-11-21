@@ -1,5 +1,8 @@
 ---
-const { title } = Astro.props;
+import { siteUrl } from "./lib/paths.mjs";
+const { title, description = "Reading and Coffee: an English reading room for weekly magazine issues.", image } = Astro.props;
+const canonical = new URL(Astro.url.pathname, siteUrl + "/").href;
+const ogImage = image ? new URL(image, siteUrl + "/").href : undefined;
 ---
 <html lang="en">
   <head>
@@ -7,14 +10,34 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Reading and Coffee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
     <style>
       body { font-family: Georgia, serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
       img { max-width: 100%; height: auto; }
       a { color: #b00020; }
       .meta { color: #666; font-size: 0.9rem; }
+      .controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+      .issue-list { list-style: none; padding: 0; }
+      .issue-list li { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
+      .issue-list img { width: 5rem; }
+      [data-progress] { height: 3px; width: 0; background: #b00020; position: sticky; top: 0; }
     </style>
   </head>
   <body>
+    <div data-progress role="progressbar" aria-label="Reading progress"></div>
+    <div class="controls">
+      <button type="button" data-theme-toggle>Theme</button>
+      <button type="button" data-font="down" aria-label="Smaller text">A-</button>
+      <button type="button" data-font="up" aria-label="Larger text">A+</button>
+    </div>
     <slot />
+    <button type="button" data-back-to-top>Back to top</button>
   </body>
 </html>
