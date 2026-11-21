@@ -58,11 +58,6 @@ def test_analysis_strings_cannot_break_structure():
     assert [l for l in body.splitlines() if l.startswith("## ")].count("## Takeaways") == 1
 
 
-def test_unknown_scene_raises():
-    with pytest.raises(ValueError):
-        render_note(ARTICLE, FM, ANALYSIS, scene="wechat")
-
-
 def test_wechat_scene_has_no_obsidian_wikilinks():
     note = render_note(ARTICLE, FM, ANALYSIS, scene="wechat")
     assert "[[" not in note and "![[" not in note
@@ -100,4 +95,34 @@ def test_scenes_escape_analysis_strings(scene):
     a = {**ANALYSIS, "takeaways": ["x\n## Injected\ny", "# lead", "z"]}
     _, body = _split(render_note(ARTICLE, FM, a, scene=scene))
     assert not any(l.startswith("## Injected") for l in body.splitlines())
-    assert "- \# lead\n" in body
+    assert "- \\# lead\n" in body
+
+
+LINKY = ("Intro [[x]] and [[x|label]] and ![[some note]].\n\n![[attachments/x.png|300]]\n\n"
+         "![[attachments/y.png#top]]\n\n![[attachments/z.png|alias|300]]\n")
+
+
+@pytest.mark.parametrize("scene", ["wechat", "zsxq"])
+def test_wikilinks_in_original_text_flattened(scene):
+    note = render_note(LINKY, FM, ANALYSIS, scene=scene)
+    assert "[[" not in note and "]]" not in note
+    assert "Intro x and label and some note." in note
+    for f in ("x", "y", "z"):
+        assert f"![](attachments/{f}.png)" in note
+
+
+@pytest.mark.parametrize("scene", ["wechat", "zsxq"])
+def test_wikilinks_in_analysis_flattened(scene):
+    a = {**ANALYSIS, "takeaways": ["see [[x]]", "[[x|label]]", "z"],
+         "mind_tree": {"label": "[[Root]]", "children": []}}
+    note = render_note(ARTICLE, FM, a, scene=scene)
+    assert "[[" not in note
+    assert "- see x\n" in note and "- label\n" in note and "- Root\n" in note
+
+
+def test_vault_scene_keeps_wikilinks_in_text_and_escapes_analysis():
+    a = {**ANALYSIS, "takeaways": ["see [[x]]", "b", "c"]}
+    note = render_note(LINKY, FM, a, scene="vault")
+    assert "Intro [[x]] and [[x|label]] and ![[some note]]." in note
+    assert "![[attachments/x.png|300]]" in note
+    assert "- see \\[\\[x\\]\\]\n" in note

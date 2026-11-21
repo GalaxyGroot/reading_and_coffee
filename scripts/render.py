@@ -14,19 +14,31 @@ _ENV = Environment(loader=FileSystemLoader(SCENES_DIR), autoescape=False,
                    undefined=StrictUndefined, keep_trailing_newline=True)
 _FRONT = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n", re.DOTALL)
 _IMAGE = re.compile(r"!\[[^\]]*\]\(\s*<?(?:\./)?(attachments/[^)>\s]+)>?\s*\)")
-_EMBED = re.compile(r"!\[\[(attachments/[^\]|#]+)\]\]")
+_EMBED = re.compile(r"!\[\[(attachments/[^\]|#]+)(?:[|#][^\]]*)?\]\]")  # also sized/aliased/heading
+_WIKILINK = re.compile(r"!?\[\[([^\[\]]*)\]\]")
 
 
-def _inline(text: str) -> str:
-    """One physical line: collapse whitespace, neutralise a leading block marker."""
+def _plain_links(text: str) -> str:
+    """Wikilinks and non-image embeds become plain text: [[t|label]] -> label, [[t]] -> t."""
+    text = _WIKILINK.sub(lambda m: m.group(1).split("|", 1)[-1], text)
+    return text.replace("[[", "").replace("]]", "")
+
+
+def _inline(text: str, scene: str = "vault") -> str:
+    """One physical line: collapse whitespace, neutralise a leading block marker.
+
+    Wikilink brackets are escaped in the vault scene (no live links from analysis text)
+    and flattened to plain text in the other scenes.
+    """
     s = " ".join(str(text).split())
+    s = s.replace("[[", "\\[\\[").replace("]]", "\\]\\]") if scene == "vault" else _plain_links(s)
     return "\\" + s if s[:1] in "#>" else s
 
 
-def _tree(node: dict, depth: int = 0) -> list[dict]:
-    out = [{"depth": depth, "label": _inline(node["label"])}]
+def _tree(node: dict, scene: str, depth: int = 0) -> list[dict]:
+    out = [{"depth": depth, "label": _inline(node["label"], scene)}]
     for child in node.get("children", []):
-        out += _tree(child, depth + 1)
+        out += _tree(child, scene, depth + 1)
     return out
 
 
@@ -34,17 +46,18 @@ def _body(article_md: str, scene: str) -> str:
     body = _FRONT.sub("", article_md, count=1).strip()
     if scene == "vault":
         return _IMAGE.sub(lambda m: f"![[{m.group(1)}]]", body)
-    # Other scenes: standard Markdown links with vault-relative paths, no wikilinks.
+    # Other scenes: standard Markdown image links with vault-relative paths, and any other
+    # wikilink flattened to plain text. These are the only alterations to the original text.
     body = _EMBED.sub(lambda m: f"![]({m.group(1)})", body)
-    return _IMAGE.sub(lambda m: f"![]({m.group(1)})", body)
+    return _plain_links(_IMAGE.sub(lambda m: f"![]({m.group(1)})", body))
 
 
 def render_note(article_md: str, front_matter: dict, analysis: dict, scene: str = "vault") -> str:
     if scene not in SCENES:
         raise ValueError(f"unknown scene {scene!r}; valid: {sorted(SCENES)}")
-    lines = lambda key: [_inline(t) for t in analysis[key]]  # noqa: E731
+    lines = lambda key: [_inline(t, scene) for t in analysis[key]]  # noqa: E731
     return _ENV.get_template(SCENES[scene]).render(
         front_matter_yaml=yaml.safe_dump(front_matter, allow_unicode=True, sort_keys=False),
         takeaways=lines("takeaways"), key_points=lines("key_points"),
         background=lines("background"), questions=lines("questions"),
-        mind_tree=_tree(analysis["mind_tree"]), body=_body(article_md, scene))
+        mind_tree=_tree(analysis["mind_tree"], scene), body=_body(article_md, scene))
