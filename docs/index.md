@@ -16,3 +16,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Analysis prompt](../scripts/prompts/analysis.md) - prompt template used by scripts/analyze.py
 - [Render module](../scripts/render.py) - renders article note from analysis (vault scene)
 - [Article note template](../scenes/article.md.j2) - Jinja2 template for the vault scene
+- [Usage guide](usage.md) - run the pipeline, review notes in the vault, approve into content/

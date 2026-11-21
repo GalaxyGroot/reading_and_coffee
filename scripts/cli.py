@@ -1,0 +1,163 @@
+"""Pipeline CLI: `run` (PDF -> reviewed-in-vault notes) and `approve` (vault -> content/)."""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+from scripts.ai_config import AIConfig, ConfigError, load_ai_config
+from scripts.analyze import AnalysisFailed, analysis_path, analyze_article, make_client
+from scripts.pdf_to_md import convert_pdf
+from scripts.render import render_note
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_VAULT = Path(r"D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles")
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+_EMBED = re.compile(r"!\[\[attachments/([^\]|#/\\]+)\]\]")
+_FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
+
+
+class CliError(Exception):
+    """Expected failure; the message is safe to print."""
+
+
+def _write_text_atomic(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _front_matter(md: str) -> dict:
+    m = _FRONT.match(md)
+    data = yaml.safe_load(m.group(1)) if m else None
+    return data if isinstance(data, dict) else {}
+
+
+def parse_article_id(art_id: str) -> tuple[str, str]:
+    parts = art_id.split("/")
+    if (".." in art_id or len(parts) != 2 or not _DATE.fullmatch(parts[0])
+            or not _SLUG.fullmatch(parts[1])):
+        raise CliError(f"invalid article id {art_id!r}; expected YYYY-MM-DD/slug")
+    return parts[0], parts[1]
+
+
+def cmd_run(args, client) -> int:
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid --issue-date {args.issue_date!r}; expected YYYY-MM-DD")
+    if not args.pdf.is_file():
+        raise CliError(f"PDF not found: {args.pdf}")
+    if client is None:
+        cfg = load_ai_config(args.config)
+        client = make_client(cfg)
+    else:
+        cfg = AIConfig("openai_compatible", "", "", "")
+    work = (args.work_dir or REPO_ROOT / "work") / args.issue_date
+    vault = args.vault
+    out_dir = vault / args.issue_date
+    articles = convert_pdf(args.pdf, work, args.issue_date)
+    failed = 0
+    for art in articles:
+        slug = art.path.stem
+        try:
+            analysis = analyze_article(art.path, cfg, client, force=args.force)
+        except AnalysisFailed as e:
+            failed += 1
+            print(f"error: {art.id}: {e}", file=sys.stderr)
+            continue
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (vault / "attachments").mkdir(parents=True, exist_ok=True)
+        for img in art.images:
+            dest = vault / "attachments" / img.name
+            if args.force or not dest.exists():
+                shutil.copyfile(img, dest)
+        note = out_dir / f"{slug}.md"
+        if note.exists() and not args.force:
+            print(f"kept existing note (use --force to overwrite): {note}")
+            continue
+        md = art.path.read_text(encoding="utf-8")
+        _write_text_atomic(note, render_note(md, _front_matter(md), analysis))
+        shutil.copyfile(analysis_path(art.path), analysis_path(note))
+        print(f"wrote {note}")
+    if failed:
+        print(f"error: {failed} of {len(articles)} articles failed", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_approve(args) -> int:
+    issue, slug = parse_article_id(args.article_id)
+    note = args.vault / issue / f"{slug}.md"
+    analysis = args.vault / issue / f"{slug}.analysis.json"
+    if not note.is_file():
+        raise CliError(f"reviewed note not found: {note}")
+    if not analysis.is_file():
+        raise CliError(f"analysis JSON not found: {analysis}")
+    text = note.read_text(encoding="utf-8")
+    images = sorted(set(_EMBED.findall(text)))
+    for name in images:
+        if not (args.vault / "attachments" / name).is_file():
+            raise CliError(f"referenced image not found: {args.vault / 'attachments' / name}")
+    target = args.repo / "content" / issue / slug
+    if target.exists() and not args.force:
+        raise CliError(f"{target} already exists; use --force to overwrite")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    stage = Path(tempfile.mkdtemp(prefix=f".{slug}.", dir=target.parent))
+    try:
+        shutil.copyfile(note, stage / "index.md")
+        shutil.copyfile(analysis, stage / "analysis.json")
+        if images:
+            (stage / "attachments").mkdir()
+            for name in images:
+                shutil.copyfile(args.vault / "attachments" / name, stage / "attachments" / name)
+        if target.exists():
+            shutil.rmtree(target)
+        os.replace(stage, target)
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+    print(f"approved {args.article_id} -> {target}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(prog="python -m scripts.cli")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="convert a PDF, analyze articles, write notes into the vault")
+    r.add_argument("pdf", type=Path)
+    r.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
+    r.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
+    r.add_argument("--config", type=Path, default=Path("config/ai.yaml"))
+    r.add_argument("--work-dir", type=Path, default=None, help="default: <repo>/work")
+    r.add_argument("--force", action="store_true",
+                   help="re-run analysis and overwrite existing vault notes")
+    a = sub.add_parser("approve", help="copy a reviewed note into content/")
+    a.add_argument("article_id", metavar="YYYY-MM-DD/slug")
+    a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
+    a.add_argument("--repo", type=Path, default=REPO_ROOT)
+    a.add_argument("--force", action="store_true", help="overwrite an existing approved article")
+    return ap
+
+
+def main(argv=None, client=None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        return cmd_run(args, client) if args.cmd == "run" else cmd_approve(args)
+    except (CliError, ConfigError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
