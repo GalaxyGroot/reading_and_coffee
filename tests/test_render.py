@@ -54,7 +54,7 @@ def test_analysis_strings_cannot_break_structure():
     _, body = _split(render_note(ARTICLE, FM, a))
     assert not any(l.startswith("## Injected") for l in body.splitlines())
     assert "- line one ## Injected line two\n" in body
-    assert "- \# lead\n" in body
+    assert "- \\# lead\n" in body
     assert [l for l in body.splitlines() if l.startswith("## ")].count("## Takeaways") == 1
 
 
