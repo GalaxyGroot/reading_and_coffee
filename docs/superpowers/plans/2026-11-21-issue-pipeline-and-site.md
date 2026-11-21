@@ -133,7 +133,7 @@
 
 - [ ] **Step 1: Write failing tests**: `test_png_is_written_and_valid` (PNG magic, width > height * 0.8, size > 20 KB), `test_deterministic_for_same_input` (bytes equal), `test_long_labels_wrapped_no_overflow` (wrapped lines <= 40 chars; assert via a helper `wrap_label`), `test_branch_colors_inherited` (helper `assign_colors(tree)` gives all descendants of a top-level branch the same colour, different branches different colours), `test_single_node_tree_ok`, `test_filename_format`, `test_render_note_embeds_image_above_bullets` (vault scene `![[attachments/..-mindtree.png]]` before the first `- ` bullet of the Mind Tree section; wechat/zsxq standard link), `test_run_writes_mindtree_png_to_vault_attachments`, `test_rerun_does_not_rewrite_identical_png`.
 - [ ] **Step 2-4:** FAIL, implement, PASS (full suite).
-- [ ] **Step 5: Real check:** render the PNG for the two real analyses in the owner's vault (`politics.analysis.json`, `business.analysis.json` under `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles6-11-14\`) into `work/mindtree-check/` (NOT the vault), open the PNGs with the Read tool to inspect them visually, and fix overlap or unreadable text; report what you saw.
+- [ ] **Step 5: Real check:** render the PNG for the two real analyses in the owner's vault (`politics.analysis.json`, `business.analysis.json` under `D:/PersonalNotes/ProjectsNotes/wechat_xinqiu_articles/2026-11-14/`) into `work/mindtree-check/` (NOT the vault), open the PNGs with the Read tool to inspect them visually, and fix overlap or unreadable text; report what you saw.
 - [ ] **Step 6: Commit** `feat: mind tree PNG for notes`.
 
 ### Task 7: Docs and agent rules
