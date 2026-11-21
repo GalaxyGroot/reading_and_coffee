@@ -6,6 +6,7 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Design spec](superpowers/specs/2026-11-21-magazine-reading-platform-design.md) - approved platform design
 - [Issue pipeline and site design](superpowers/specs/2026-11-21-issue-pipeline-and-site-design.md) - issue folders, cover, series, reading site
 - [Implementation plan](superpowers/plans/2026-11-21-magazine-reading-platform.md) - task-by-task plan
+- [Issue pipeline and site plan](superpowers/plans/2026-11-21-issue-pipeline-and-site.md) - 6 tasks: issue builder, fetch, series import, site, reader, docs
 - [Experience library](experience_library/README.md) - lessons and recurrence rules
 - [Spec and release criteria](../spec/README.md) - current version 0.1.0
 - [Assets](../assets/README.md) - asset descriptions
