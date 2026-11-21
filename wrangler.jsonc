@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deployment for the built Astro site.
+  // `wrangler deploy` (run by .github/workflows/deploy.yml) uploads site/dist
+  // to the Worker named below: https://reading-and-coffee.<account>.workers.dev
+  "name": "reading-and-coffee",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site/dist"
+  }
+}

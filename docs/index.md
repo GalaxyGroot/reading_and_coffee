@@ -18,7 +18,7 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Article note template](../scenes/article.md.j2) - Jinja2 template for the vault scene
 - [Usage guide](usage.md) - run the pipeline, review notes in the vault, approve into content/
 - [Reading site](../site/README.md) - Astro static site built from content/; `scripts/check_site.py` verifies the build
-- [Deploy guide](deploy.md) - GitHub Actions workflows, Cloudflare Pages secrets and first-run checks
+- [Deploy guide](deploy.md) - GitHub Actions workflows, Cloudflare Workers secrets, `wrangler.jsonc` and first-run checks
 - [Publishing guide](publishing.md) - manual 公众号 (Weixin MP Publisher) and 知识星球 (Obsidian to Publish) steps; `cli render --scene wechat|zsxq`
 - [Pipeline CLI](../scripts/cli.py) - `run` (scoped with `--only`/`--limit`/`--min-chars`), `convert`, `approve`, `render`
 - [Wechat scene template](../scenes/wechat.md.j2) - Jinja2 template for the wechat scene (initial render)
