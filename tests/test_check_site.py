@@ -34,3 +34,99 @@ def test_missing_heading(tmp_path):
     c, d = _content(tmp_path), tmp_path / "dist"
     _page(d, "<h2>Key Points</h2>")
     assert "Takeaways" in check(c, d)[0]
+
+
+# --- issue pages, covers, editions, link integrity ---
+
+def _site(tmp_path, with_full=False):
+    """A minimal healthy dist plus matching content/ and issues/ folders."""
+    c, d, i = _content(tmp_path), tmp_path / "dist", tmp_path / "issues"
+    _page(d, "<title>Article A</title><h2>Takeaways</h2>")
+    (i / "2026-01-03").mkdir(parents=True)
+    (i / "2026-01-03" / "full.md").write_text("## A\n\ntext\n")
+    (d / "issues" / "2026-01-03").mkdir(parents=True)
+    (d / "issues" / "2026-01-03" / "cover.jpg").write_bytes(b"\xff\xd8\xff\xd9")
+    (d / "issues" / "2026-01-03" / "index.html").write_text(
+        "<title>Issue</title><a href='/'>home</a>", encoding="utf-8")
+    (d / "index.html").write_text(
+        "<title>Home</title><a href='/issues/2026-01-03/'>x</a>"
+        "<img src='/issues/2026-01-03/cover.jpg'>", encoding="utf-8")
+    if with_full:
+        f = d / "issues" / "2026-01-03" / "full"
+        f.mkdir()
+        (f / "index.html").write_text("<title>Full</title>", encoding="utf-8")
+    return c, d, i
+
+
+def _run(c, d, i, full=False):
+    return check(c, d, issues=i, full_edition=full)
+
+
+def test_healthy_site_ok(tmp_path):
+    c, d, i = _site(tmp_path)
+    assert _run(c, d, i) == []
+
+
+def test_raw_issue_text_must_not_be_published(tmp_path):
+    c, d, i = _site(tmp_path)
+    for seg in ("articles", "series"):
+        p = d / "issues" / "2026-01-03" / seg
+        p.mkdir()
+        (p / "x.html").write_text("raw")
+    problems = _run(c, d, i)
+    assert any("articles" in p for p in problems)
+    assert any("series" in p for p in problems)
+
+
+def test_missing_cover_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "issues" / "2026-01-03" / "cover.jpg").unlink()
+    assert any("cover" in p for p in _run(c, d, i))
+
+
+def test_duplicate_title_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "issues" / "2026-01-03" / "index.html").write_text(
+        "<title>Home</title>", encoding="utf-8")
+    assert any("duplicate <title>" in p for p in _run(c, d, i))
+
+
+def test_broken_internal_link_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "issues" / "2026-01-03" / "index.html").write_text(
+        "<title>Issue</title><a href='/nowhere/'>x</a><a href='https://example.com/'>ok</a>",
+        encoding="utf-8")
+    problems = _run(c, d, i)
+    assert any("broken link" in p and "/nowhere/" in p for p in problems)
+    assert not any("example.com" in p for p in problems)
+
+
+def test_full_edition_absent_by_default(tmp_path):
+    c, d, i = _site(tmp_path, with_full=True)
+    assert any("full" in p for p in _run(c, d, i))
+
+
+def test_full_edition_present_when_flag_given(tmp_path):
+    c, d, i = _site(tmp_path, with_full=True)
+    assert _run(c, d, i, full=True) == []
+    # flag on but an issue with full.md lacks its page
+    c, d, i = _site(tmp_path / "b")
+    assert any("full" in p for p in _run(c, d, i, full=True))
+
+
+def test_download_files_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "issue.pdf").write_bytes(b"%PDF")
+    (d / "full.md").write_text("x")
+    problems = _run(c, d, i)
+    assert any("issue.pdf" in p for p in problems)
+    assert any("full.md" in p for p in problems)
+
+
+def test_front_matter_and_undefined_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "issues" / "2026-01-03" / "index.html").write_text(
+        "<title>Issue</title><p>---\ntitle: x</p><p>undefined</p>", encoding="utf-8")
+    problems = _run(c, d, i)
+    assert any("front matter" in p for p in problems)
+    assert any("undefined" in p for p in problems)
