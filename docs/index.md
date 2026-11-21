@@ -18,3 +18,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Article note template](../scenes/article.md.j2) - Jinja2 template for the vault scene
 - [Usage guide](usage.md) - run the pipeline, review notes in the vault, approve into content/
 - [Reading site](../site/README.md) - Astro static site built from content/; `scripts/check_site.py` verifies the build
+- [Deploy guide](deploy.md) - GitHub Actions workflows, Cloudflare Pages secrets and first-run checks

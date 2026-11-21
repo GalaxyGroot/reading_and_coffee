@@ -228,3 +228,15 @@ def test_approve_force_keeps_old_article_if_swap_fails(env, monkeypatch, capsys)
     assert approve(env, art, "--force") != 0
     assert (target / "index.md").read_text(encoding="utf-8") == "OLD"
     assert [p.name for p in target.parent.iterdir()] == ["tea-and-sympathy"]
+
+
+def test_convert_only_needs_no_ai_config(env, capsys):
+    out = env["work"] / "out"
+    rc = main(["convert", str(env["pdf"]), "--issue-date", DATE, "--out-dir", str(out)])
+    assert rc == 0
+    assert list(out.rglob("*.md"))
+
+
+def test_convert_rejects_bad_date(env):
+    assert main(["convert", str(env["pdf"]), "--issue-date", "2026-1-1",
+                 "--out-dir", str(env["work"])]) == 1

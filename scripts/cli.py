@@ -104,6 +104,19 @@ def cmd_run(args, client) -> int:
     return 0
 
 
+def cmd_convert(args) -> int:
+    """Stage 1 only: PDF -> Markdown + attachments. Needs no AI config or secret."""
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid --issue-date {args.issue_date!r}; expected YYYY-MM-DD")
+    if not args.pdf.is_file():
+        raise CliError(f"PDF not found: {args.pdf}")
+    articles = convert_pdf(args.pdf, args.out_dir, args.issue_date)
+    for art in articles:
+        print(f"wrote {art.path}")
+    print(f"converted {len(articles)} articles into {args.out_dir}")
+    return 0
+
+
 def cmd_approve(args) -> int:
     issue, slug = parse_article_id(args.article_id)
     note = args.vault / issue / f"{slug}.md"
@@ -159,6 +172,10 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--work-dir", type=Path, default=None, help="default: <repo>/work")
     r.add_argument("--force", action="store_true",
                    help="re-run analysis and overwrite existing vault notes")
+    c = sub.add_parser("convert", help="stage 1 only: convert a PDF to Markdown (no AI)")
+    c.add_argument("pdf", type=Path)
+    c.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
+    c.add_argument("--out-dir", type=Path, required=True)
     a = sub.add_parser("approve", help="copy a reviewed note into content/")
     a.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -170,7 +187,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv=None, client=None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return cmd_run(args, client) if args.cmd == "run" else cmd_approve(args)
+        if args.cmd == "run":
+            return cmd_run(args, client)
+        return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)
     except (CliError, ConfigError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
