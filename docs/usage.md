@@ -30,6 +30,17 @@ Re-running is safe: cached analyses are reused (no model calls, as long as the a
 
 Image files are named `<issue-date>_<slug>-p<page>-<n>.png` so issues never collide in the shared `attachments/` folder. If a same-named image with different bytes already exists in the vault, that article is reported as failed unless `--overwrite-notes` is given.
 
+### Import a series from an issue folder
+
+Issues built by the `issue` command (and pushed to the repo) carry per-series folders. To review one series without converting a PDF again:
+
+```
+git pull
+python -m scripts.cli run --from-dir issues/2026-11-14/series/the-world-this-week --issue-date 2026-11-14
+```
+
+`--from-dir` replaces the `pdf` argument (give exactly one of them; both or neither is an error). All other options and behaviour are as above (`--only`, `--limit`, `--min-chars`, `--reanalyze`, `--overwrite-notes`, cache, vault layout). Images come from the series folder's own `attachments/`, falling back to `issues/<date>/articles/attachments/`; an article whose image is missing in both, or whose front matter `issue_date` differs from `--issue-date`, is reported as failed and skipped (exit 1 at the end). Nothing under `issues/` or `work/` is written. Then review in Obsidian and approve as below.
+
 ## 3. Review
 
 Open the vault in Obsidian and edit the notes. Nothing is published yet.

@@ -15,7 +15,7 @@ from scripts.ai_config import AIConfig, ConfigError, load_ai_config
 from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, analyze_article,
                              make_client)
 from scripts.issue import IssueError, build_issue
-from scripts.pdf_to_md import convert_pdf
+from scripts.pdf_to_md import Article, convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
 from scripts.source import SourceError, fetch_issue
 
@@ -26,6 +26,7 @@ DEFAULT_MIN_CHARS = 800
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _EMBED = re.compile(r"!\[\[attachments/([^\]|#/\\:]+)\]\]")  # no ':' (Windows drive-relative)
+_IMG = re.compile(r"!\[[^\]]*\]\(\s*<?(?:\./)?attachments/([^)>\s/\\:]+)>?\s*\)")
 _FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 _REQUIRED_FRONT = ("title", "section", "issue_date", "id")  # what site/src/content.config.ts needs
 
@@ -120,20 +121,82 @@ def _select(articles, args) -> tuple[list, list[str]]:
     return chosen, skipped
 
 
+def _load_series_dir(src: Path, stage: Path, vault: Path, issue_date: str):
+    """Read a series folder written by `issue` into `stage` (a scratch copy; src is never written).
+
+    Returns (articles, errors). The analysis cache is seeded from the vault so reruns reuse it.
+    """
+    if not src.is_dir():
+        raise CliError(f"series folder not found: {src}")
+    paths = sorted(src.glob("*.md"))
+    if not paths:
+        raise CliError(f"no articles (*.md) in {src}")
+    (stage / "attachments").mkdir(parents=True)
+    articles, errors = [], []
+    for md_path in paths:
+        slug = md_path.stem
+        text = md_path.read_text(encoding="utf-8")
+        fm = _front_matter(text)
+        art_id = f"{issue_date}/{slug}"
+        if str(fm.get("issue_date")) != issue_date:
+            errors.append(f"{art_id}: front matter issue_date {fm.get('issue_date')!r} "
+                          f"does not match --issue-date {issue_date}")
+            continue
+        if not all(isinstance(fm.get(k), str) and fm[k].strip() for k in ("title", "section")):
+            errors.append(f"{art_id}: front matter needs non-empty title and section")
+            continue
+        images, missing = [], None
+        for name in dict.fromkeys(_IMG.findall(text)):
+            for folder in (src / "attachments", src.parent.parent / "articles" / "attachments"):
+                if (folder / name).is_file():
+                    dest = stage / "attachments" / name
+                    shutil.copyfile(folder / name, dest)
+                    images.append(dest)
+                    break
+            else:
+                missing = name
+                break
+        if missing:
+            errors.append(f"{art_id}: embedded image {missing} not found in {src / 'attachments'} "
+                          "or the issue's articles/attachments")
+            continue
+        staged = stage / md_path.name
+        shutil.copyfile(md_path, staged)
+        seeded = analysis_path(vault / issue_date / f"{slug}.md")
+        if seeded.is_file():
+            shutil.copyfile(seeded, analysis_path(staged))
+        articles.append(Article(art_id, fm["title"], fm["section"], staged, images))
+    return articles, errors
+
+
 def cmd_run(args, client) -> int:
     if not _DATE.fullmatch(args.issue_date):
         raise CliError(f"invalid --issue-date {args.issue_date!r}; expected YYYY-MM-DD")
-    if not args.pdf.is_file():
+    if args.from_dir is None and not args.pdf.is_file():
         raise CliError(f"PDF not found: {args.pdf}")
+    if args.from_dir is not None and not args.from_dir.is_dir():
+        raise CliError(f"series folder not found: {args.from_dir}")
     if client is None:
         cfg = load_ai_config(args.config)
         client = make_client(cfg)
     else:
         cfg = AIConfig("openai_compatible", "", "", "")
+    if args.from_dir is not None:
+        with tempfile.TemporaryDirectory(prefix="series-import-") as stage:
+            articles, errors = _load_series_dir(args.from_dir, Path(stage), args.vault,
+                                                args.issue_date)
+            return _analyze_and_write(articles, errors, args, cfg, client)
     work = (args.work_dir or REPO_ROOT / "work") / args.issue_date
+    articles = _convert_and_report(args.pdf, work, args.issue_date)
+    return _analyze_and_write(articles, [], args, cfg, client)
+
+
+def _analyze_and_write(articles, errors, args, cfg, client) -> int:
+    """Select, analyze and write vault notes; `errors` are articles that could not be loaded."""
     vault = args.vault
     out_dir = vault / args.issue_date
-    articles = _convert_and_report(args.pdf, work, args.issue_date)
+    for msg in errors:
+        print(f"error: {msg}", file=sys.stderr)
     selected, skipped = _select(articles, args)
     for reason in skipped:
         print(f"skipped {reason}")
@@ -142,7 +205,7 @@ def cmd_run(args, client) -> int:
           + (f" ({_skip_summary(skipped, args)})" if skipped else ""))
     if not selected:
         raise CliError("nothing to analyze (see --min-chars, --only, --limit)")
-    failed = 0
+    failed = len(errors)
     for art in selected:
         slug = art.path.stem
         try:
@@ -179,7 +242,7 @@ def cmd_run(args, client) -> int:
         _write_text_atomic(note, render_note(md, _front_matter(md), analysis))
         print(f"wrote {note}")
     if failed:
-        print(f"error: {failed} of {len(selected)} articles failed", file=sys.stderr)
+        print(f"error: {failed} of {len(selected) + len(errors)} articles failed", file=sys.stderr)
         return 1
     return 0
 
@@ -316,7 +379,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m scripts.cli")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="convert a PDF, analyze articles, write notes into the vault")
-    r.add_argument("pdf", type=Path)
+    r.add_argument("pdf", type=Path, nargs="?", help="issue PDF (or use --from-dir)")
+    r.add_argument("--from-dir", type=Path, metavar="DIR",
+                   help="import issues/<date>/series/<slug> instead of converting a PDF")
     r.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
     r.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     r.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
@@ -359,7 +424,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None, client=None) -> int:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.cmd == "run" and (args.pdf is None) == (args.from_dir is None):
+        parser.error("run needs exactly one of: pdf, --from-dir")
     try:
         if args.cmd == "run":
             return cmd_run(args, client)

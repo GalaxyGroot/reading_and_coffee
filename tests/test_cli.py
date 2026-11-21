@@ -515,3 +515,99 @@ def test_image_extraction_failure_is_skipped_and_reported(env, monkeypatch, caps
     cap = capsys.readouterr()
     assert "skipped image" in cap.err and "bad image" in cap.err
     assert not list(out.rglob("*.png"))
+
+
+# ---- run --from-dir (series folders written by `issue`) ----
+
+def _series_dir(tmp_path, date=DATE, with_series_img=True, with_fallback_img=False, fm_date=None):
+    issue = tmp_path / "issues" / date
+    sdir = issue / "series" / "world"
+    (sdir / "attachments").mkdir(parents=True)
+    (issue / "articles" / "attachments").mkdir(parents=True)
+    img = f"{date}_one-p1-1.png"
+    if with_series_img:
+        (sdir / "attachments" / img).write_bytes(b"PNG-bytes")
+    if with_fallback_img:
+        (issue / "articles" / "attachments" / img).write_bytes(b"PNG-bytes")
+    for slug, body in (("one", f"Body one. ![](attachments/{img})\n"), ("two", "Body two.\n")):
+        fm = (f"---\ntitle: Title {slug}\nsection: WORLD\nissue_date: '{fm_date or date}'\n"
+              f"id: {date}/{slug}\nsource: x.pdf\n---\n\n")
+        (sdir / f"{slug}.md").write_text(fm + body, encoding="utf-8")
+    return sdir
+
+
+def run_dir(tmp_path, sdir, client, *extra, date=DATE):
+    return main(["run", "--from-dir", str(sdir), "--issue-date", date, "--vault",
+                 str(tmp_path / "vault"), "--min-chars", "0", *extra], client=client)
+
+
+def snapshot(root):
+    return {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+
+def test_run_from_dir_writes_vault_notes(tmp_path):
+    sdir = _series_dir(tmp_path)
+    before = snapshot(tmp_path / "issues")
+    client = FakeClient()
+    assert run_dir(tmp_path, sdir, client) == 0
+    out = tmp_path / "vault" / DATE
+    assert sorted(p.name for p in out.glob("*.md")) == ["one.md", "two.md"]
+    assert (out / "one.analysis.json").is_file()
+    assert "## Takeaways" in (out / "one.md").read_text(encoding="utf-8")
+    assert client.calls == 2
+    assert snapshot(tmp_path / "issues") == before  # nothing written under issues/
+
+
+def test_from_dir_and_pdf_are_mutually_exclusive(tmp_path, env):
+    sdir = _series_dir(tmp_path)
+    with pytest.raises(SystemExit) as both:
+        main(["run", str(env["pdf"]), "--from-dir", str(sdir), "--issue-date", DATE])
+    assert both.value.code == 2
+    with pytest.raises(SystemExit) as neither:
+        main(["run", "--issue-date", DATE])
+    assert neither.value.code == 2
+
+
+def test_from_dir_missing_folder_clear_error(tmp_path, capsys):
+    assert run_dir(tmp_path, tmp_path / "nope", FakeClient()) == 1
+    assert "not found" in capsys.readouterr().err
+
+
+def test_from_dir_copies_referenced_images(tmp_path):
+    sdir = _series_dir(tmp_path)
+    assert run_dir(tmp_path, sdir, FakeClient()) == 0
+    name = f"{DATE}_one-p1-1.png"
+    assert (tmp_path / "vault" / "attachments" / name).read_bytes() == b"PNG-bytes"
+    assert f"![[attachments/{name}]]" in (tmp_path / "vault" / DATE / "one.md").read_text(encoding="utf-8")
+
+
+def test_from_dir_image_falls_back_to_articles_attachments(tmp_path):
+    sdir = _series_dir(tmp_path, with_series_img=False, with_fallback_img=True)
+    assert run_dir(tmp_path, sdir, FakeClient()) == 0
+    assert (tmp_path / "vault" / "attachments" / f"{DATE}_one-p1-1.png").is_file()
+
+
+def test_from_dir_missing_image_fails_that_article(tmp_path, capsys):
+    sdir = _series_dir(tmp_path, with_series_img=False)
+    assert run_dir(tmp_path, sdir, FakeClient()) == 1
+    err = capsys.readouterr().err
+    assert "one" in err and "image" in err
+    assert not (tmp_path / "vault" / DATE / "one.md").exists()
+    assert (tmp_path / "vault" / DATE / "two.md").is_file()
+
+
+def test_from_dir_issue_date_mismatch_fails(tmp_path, capsys):
+    sdir = _series_dir(tmp_path, fm_date="2026-10-01")
+    assert run_dir(tmp_path, sdir, FakeClient()) == 1
+    assert "issue_date" in capsys.readouterr().err
+    assert not (tmp_path / "vault" / DATE).exists()
+
+
+def test_from_dir_rerun_idempotent(tmp_path):
+    sdir = _series_dir(tmp_path)
+    client = FakeClient()
+    assert run_dir(tmp_path, sdir, client) == 0
+    first = snapshot(tmp_path / "vault")
+    assert run_dir(tmp_path, sdir, client) == 0
+    assert client.calls == 2  # cache reused from the vault
+    assert snapshot(tmp_path / "vault") == first
