@@ -14,7 +14,9 @@ Options: `--vault PATH` (default `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_a
 
 The PDF is split into `work/<issue-date>/`, each article is analyzed, and notes are written to `<vault>/<issue-date>/<slug>.md` with `<slug>.analysis.json` beside them and images in `<vault>/attachments/`. A failed article is reported on stderr and skipped; the command exits 1 at the end.
 
-Re-running is safe: cached analyses are reused (no model calls) and existing vault notes are kept, so your review edits survive. `--force` re-analyzes and overwrites.
+Re-running is safe: cached analyses are reused (no model calls) and existing vault notes are kept, so your review edits survive. `--force` re-analyzes and overwrites; it is required to pick up new analysis on an already-rendered note.
+
+Image files are named `<issue-date>_<slug>-p<page>-<n>.png` so issues never collide in the shared `attachments/` folder. If a same-named image with different bytes already exists in the vault, that article is reported as failed unless `--force` is given.
 
 ## 3. Review
 

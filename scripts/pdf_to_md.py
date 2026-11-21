@@ -209,7 +209,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]
                 pix = pymupdf.Pixmap(doc, xref)
                 if pix.colorspace and pix.colorspace.n > 3 or pix.alpha:
                     pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-                ipath = attach / f"{slug}-p{pno}-{n}.png"
+                ipath = attach / f"{issue_date}_{slug}-p{pno}-{n}.png"
                 pix.save(ipath)
                 images.append(ipath)
             art_id = f"{issue_date}/{slug}"  # id only; file path stays <slug>.md

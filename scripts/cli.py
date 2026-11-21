@@ -74,19 +74,29 @@ def cmd_run(args, client) -> int:
             failed += 1
             print(f"error: {art.id}: {e}", file=sys.stderr)
             continue
+        collision = next((img for img in art.images
+                          if (vault / "attachments" / img.name).is_file()
+                          and (vault / "attachments" / img.name).read_bytes() != img.read_bytes()),
+                         None)
+        if collision is not None and not args.force:
+            failed += 1
+            print(f"error: {art.id}: attachment {collision.name} already exists in the vault "
+                  "with different content (use --force to overwrite)", file=sys.stderr)
+            continue
         out_dir.mkdir(parents=True, exist_ok=True)
         (vault / "attachments").mkdir(parents=True, exist_ok=True)
         for img in art.images:
             dest = vault / "attachments" / img.name
-            if args.force or not dest.exists():
+            if not dest.exists() or (args.force and dest.read_bytes() != img.read_bytes()):
                 shutil.copyfile(img, dest)
         note = out_dir / f"{slug}.md"
+        if not analysis_path(note).exists() or (args.force or not note.exists()):
+            shutil.copyfile(analysis_path(art.path), analysis_path(note))
         if note.exists() and not args.force:
             print(f"kept existing note (use --force to overwrite): {note}")
             continue
         md = art.path.read_text(encoding="utf-8")
         _write_text_atomic(note, render_note(md, _front_matter(md), analysis))
-        shutil.copyfile(analysis_path(art.path), analysis_path(note))
         print(f"wrote {note}")
     if failed:
         print(f"error: {failed} of {len(articles)} articles failed", file=sys.stderr)
@@ -119,9 +129,19 @@ def cmd_approve(args) -> int:
             (stage / "attachments").mkdir()
             for name in images:
                 shutil.copyfile(args.vault / "attachments" / name, stage / "attachments" / name)
+        backup = None
         if target.exists():
-            shutil.rmtree(target)
-        os.replace(stage, target)
+            backup = target.with_name(f".{slug}.old")
+            shutil.rmtree(backup, ignore_errors=True)
+            os.replace(target, backup)
+        try:
+            os.replace(stage, target)
+        except OSError:
+            if backup is not None:
+                os.replace(backup, target)
+            raise
+        if backup is not None:
+            shutil.rmtree(backup, ignore_errors=True)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
     print(f"approved {args.article_id} -> {target}")

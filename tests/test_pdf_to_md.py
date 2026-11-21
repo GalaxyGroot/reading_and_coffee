@@ -50,6 +50,7 @@ def test_image_only_page_reported_skipped(synthetic_pdf, tmp_path):
     assert arts[1].skipped_pages == [4]
     assert len(arts[1].images) == 1 and arts[1].images[0].exists()
     assert arts[1].images[0].parent.name == "attachments"
+    assert arts[1].images[0].name == "2026-11-01_dragons-and-data-p4-1.png"
 
 
 def test_rerun_does_not_duplicate_articles(synthetic_pdf, tmp_path):

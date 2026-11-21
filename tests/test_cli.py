@@ -1,4 +1,6 @@
 import json
+import os
+import re
 
 import pytest
 
@@ -90,9 +92,7 @@ def test_approve_copies_into_content(env):
     target = env["repo"] / "content" / DATE / "tea-and-sympathy"
     assert (target / "index.md").read_bytes() == vnote.read_bytes()
     assert json.loads((target / "analysis.json").read_text(encoding="utf-8")) == GOOD
-    # the image-only page belongs to the last article, so just check consistency
-    for img in (target / "attachments").glob("*") if (target / "attachments").exists() else []:
-        assert img.is_file()
+    assert not (target / "attachments").exists()  # this article embeds no images
 
 
 def test_approve_copies_referenced_images(env):
@@ -104,7 +104,10 @@ def test_approve_copies_referenced_images(env):
     assert approve(env, f"{DATE}/{slug}") == 0
     target = env["repo"] / "content" / DATE / slug
     imgs = list((target / "attachments").glob("*.png"))
-    assert imgs and f"![[attachments/{imgs[0].name}]]" in (target / "index.md").read_text(encoding="utf-8")
+    embedded = set(re.findall(r"!\[\[attachments/([^\]]+)\]\]", text))
+    assert embedded and {i.name for i in imgs} == embedded
+    for i in imgs:
+        assert i.read_bytes() == (env["vault"] / "attachments" / i.name).read_bytes()
 
 
 def test_approve_refuses_overwrite_without_force(env, capsys):
@@ -148,3 +151,80 @@ def test_run_bad_issue_date_and_missing_pdf(env, capsys):
     assert main(["run", "nope.pdf", "--issue-date", DATE, "--vault", str(env["vault"])],
                 client=FakeClient()) != 0
     assert capsys.readouterr().err.count("error:") == 2
+
+
+def _other_issue(env, tmp_path, date, color):
+    import pymupdf
+    from tests.conftest import FOOTER, _page
+    doc = pymupdf.open()
+    _page(doc, "BRITAIN", "Tea and sympathy", "LEFTONE a b.", "RIGHTONE c d.", 1)
+    _page(doc, "CHINA", "Dragons and data", "LEFTTHREE one.", "RIGHTTHREE two.", 2)
+    page = doc.new_page(width=612, height=792)
+    pix = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 40), False)
+    pix.set_rect(pix.irect, color)
+    page.insert_image(pymupdf.Rect(100, 100, 500, 500), pixmap=pix)
+    page.insert_textbox(pymupdf.Rect(50, 760, 450, 775), FOOTER, fontsize=8, fontname="helv")
+    page.insert_textbox(pymupdf.Rect(520, 760, 560, 775), "3", fontsize=8, fontname="helv")
+    pdf = tmp_path / f"{date}.pdf"
+    doc.save(pdf)
+    doc.close()
+    return pdf
+
+
+def test_cross_issue_same_slug_images_do_not_collide(env, tmp_path):
+    assert run(env, FakeClient()) == 0
+    pdf2 = _other_issue(env, tmp_path, "2026-11-08", (10, 20, 230))
+    assert main(["run", str(pdf2), "--issue-date", "2026-11-08", "--vault", str(env["vault"]),
+                 "--work-dir", str(env["work"])], client=FakeClient()) == 0
+    embeds = []
+    for d in (DATE, "2026-11-08"):
+        t = (env["vault"] / d / "dragons-and-data.md").read_text(encoding="utf-8")
+        embeds.append(re.findall(r"!\[\[attachments/([^\]]+)\]\]", t))
+    assert embeds[0] and embeds[1] and not set(embeds[0]) & set(embeds[1])
+    a, b = (env["vault"] / "attachments" / embeds[0][0], env["vault"] / "attachments" / embeds[1][0])
+    assert a.read_bytes() != b.read_bytes()
+    # each file still holds its own issue's bytes
+    assert a.read_bytes() == (env["work"] / DATE / "attachments" / embeds[0][0]).read_bytes()
+    assert b.read_bytes() == (env["work"] / "2026-11-08" / "attachments" / embeds[1][0]).read_bytes()
+
+
+def test_image_name_collision_with_different_bytes_errors(env, capsys):
+    assert run(env, FakeClient()) == 0
+    img = next((env["vault"] / "attachments").glob("*.png"))
+    img.write_bytes(b"different")
+    (env["vault"] / DATE / "dragons-and-data.md").unlink()
+    assert run(env, FakeClient()) != 0
+    assert img.read_bytes() == b"different"
+    assert "differ" in capsys.readouterr().err
+    assert not (env["vault"] / DATE / "dragons-and-data.md").exists()
+    assert run(env, FakeClient(), "--force") == 0
+    assert img.read_bytes() != b"different"
+
+
+def test_analysis_json_restored_when_note_kept(env):
+    run(env, FakeClient())
+    aj = env["vault"] / DATE / "tea-and-sympathy.analysis.json"
+    aj.unlink()
+    run(env, FakeClient())
+    assert aj.is_file()
+
+
+def test_approve_force_keeps_old_article_if_swap_fails(env, monkeypatch, capsys):
+    run(env, FakeClient())
+    art = f"{DATE}/tea-and-sympathy"
+    assert approve(env, art) == 0
+    target = env["repo"] / "content" / DATE / "tea-and-sympathy"
+    (target / "index.md").write_text("OLD", encoding="utf-8")
+    real = os.replace
+    state = {"n": 0}
+
+    def flaky(src, dst):
+        if os.path.basename(str(dst)) == "tea-and-sympathy" and state["n"] == 0:
+            state["n"] += 1
+            raise OSError("boom")
+        return real(src, dst)
+
+    monkeypatch.setattr(os, "replace", flaky)
+    assert approve(env, art, "--force") != 0
+    assert (target / "index.md").read_text(encoding="utf-8") == "OLD"
+    assert [p.name for p in target.parent.iterdir()] == ["tea-and-sympathy"]
