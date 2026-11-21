@@ -44,3 +44,23 @@ def test_missing_file_and_missing_field(tmp_path):
     p.write_text("provider: anthropic\n", encoding="utf-8")
     with pytest.raises(ConfigError, match="base_url"):
         load_ai_config(p)
+
+
+def test_optional_temperature_and_max_tokens(tmp_path, monkeypatch):
+    monkeypatch.setenv("MY_TEST_KEY", "sk-secret")
+    cfg = load_ai_config(_write(tmp_path))
+    assert cfg.temperature is None and cfg.max_tokens is None
+    p = _write(tmp_path)
+    p.write_text(p.read_text(encoding="utf-8") + "temperature: 0.2\nmax_tokens: 4000\n", encoding="utf-8")
+    cfg = load_ai_config(p)
+    assert cfg.temperature == 0.2 and cfg.max_tokens == 4000
+
+
+@pytest.mark.parametrize("extra", ["temperature: hot\n", "max_tokens: 0\n", "max_tokens: 1.5\n",
+                                   "max_tokens: true\n"])
+def test_bad_temperature_or_max_tokens_rejected(tmp_path, monkeypatch, extra):
+    monkeypatch.setenv("MY_TEST_KEY", "sk-secret")
+    p = _write(tmp_path)
+    p.write_text(p.read_text(encoding="utf-8") + extra, encoding="utf-8")
+    with pytest.raises(ConfigError):
+        load_ai_config(p)

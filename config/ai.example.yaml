@@ -3,3 +3,6 @@ provider: openai_compatible   # openai_compatible | anthropic
 base_url: https://api.example.com/v1
 model: your-model-name
 api_key_env: AI_API_KEY       # name of the environment variable holding the key
+# Optional. Omit both unless you need them; omitted fields are not sent to the model.
+# temperature: 0.2            # sampling temperature
+# max_tokens: 8192            # output limit; anthropic always sends a value (default 8192)

@@ -18,6 +18,8 @@ class AIConfig:
     base_url: str
     model: str
     api_key: str = field(repr=False)
+    temperature: float | None = None  # omitted from requests when None
+    max_tokens: int | None = None  # omitted when None (anthropic then uses 8192)
 
 
 def load_ai_config(path: Path) -> AIConfig:
@@ -39,4 +41,12 @@ def load_ai_config(path: Path) -> AIConfig:
     key = os.environ.get(env_name)
     if not key:
         raise ConfigError(f"environment variable {env_name} is not set (it must hold the API key)")
-    return AIConfig(data["provider"], data["base_url"].strip(), data["model"].strip(), key)
+    temperature, max_tokens = data.get("temperature"), data.get("max_tokens")
+    if temperature is not None and (isinstance(temperature, bool)
+                                    or not isinstance(temperature, (int, float))):
+        raise ConfigError(f"{path}: temperature must be a number")
+    if max_tokens is not None and (isinstance(max_tokens, bool) or not isinstance(max_tokens, int)
+                                   or max_tokens < 1):
+        raise ConfigError(f"{path}: max_tokens must be a positive integer")
+    return AIConfig(data["provider"], data["base_url"].strip(), data["model"].strip(), key,
+                    temperature, max_tokens)

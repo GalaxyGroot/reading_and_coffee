@@ -91,7 +91,8 @@ def test_approve_copies_into_content(env):
     assert approve(env, f"{DATE}/tea-and-sympathy") == 0
     target = env["repo"] / "content" / DATE / "tea-and-sympathy"
     assert (target / "index.md").read_bytes() == vnote.read_bytes()
-    assert json.loads((target / "analysis.json").read_text(encoding="utf-8")) == GOOD
+    saved = json.loads((target / "analysis.json").read_text(encoding="utf-8"))
+    assert len(saved.pop("source_sha256")) == 64 and saved == GOOD
     assert not (target / "attachments").exists()  # this article embeds no images
 
 
