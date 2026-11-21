@@ -25,9 +25,19 @@ The Worker `reading-and-coffee` already exists (placeholder "Hello world"); the 
 |---|---|---|
 | `ci.yml` | pull request, push to any branch | `pip install -e .`, `python -m pytest -q`, `npm ci && npm run build` in `site/`, `python scripts/check_site.py`. No secrets. |
 | `deploy.yml` | push to `main`, manual (Actions > Deploy > Run workflow) | Build, check, then `wrangler deploy` (reads `wrangler.jsonc`, uploads `site/dist` to the `reading-and-coffee` Worker). Uses the two secrets. |
-| `convert-issue.yml` | manual only | Inputs `pdf_url` (https) and `issue_date` (YYYY-MM-DD). Downloads the PDF (at most 300 MB, 10 minutes), runs stage 1 only (`python -m scripts.cli convert`), uploads the Markdown and attachments as an artifact `issue-<date>-markdown` kept for 7 days. No secrets, no AI. Jobs time out after 20 minutes. |
+| `convert-issue.yml` | manual only, on `main` only | Input `issue_date` (YYYY-MM-DD). Fetches the PDF and cover from the source in `config/source.yaml` (https only, at most 300 MB, 10 minutes), runs `python -m scripts.cli issue`, uploads `issues/<date>` as an artifact for 7 days, then commits only `issues/<date>/` to `main` as `data: add issue <date>` (nothing is committed if nothing changed). `permissions: contents: write` for this workflow only; no secrets, no AI; 20 minute timeout. |
 
 To run a manual workflow: GitHub > Actions > pick the workflow > Run workflow, fill the inputs.
+
+### Running Convert issue
+
+GitHub > Actions > Convert issue > Run workflow (branch `main`) > `issue_date` = e.g. `2026-11-14`. The workflow commits the result directly to `main`; on any other branch the job is skipped. The source location is `config/source.yaml` (`source_base_url`), which currently reads:
+
+```yaml
+source_base_url: https://raw.githubusercontent.com/Monkfishare/The_Economist/main
+```
+
+Deployment relies on **Cloudflare's own build reacting to the push** to `main`. `deploy.yml` is **not** triggered by that commit: GitHub does not start workflows for pushes made with the workflow's `GITHUB_TOKEN`. To deploy through `deploy.yml` instead, run it manually (Actions > Deploy > Run workflow).
 
 ## Manual verification on first run
 
@@ -36,5 +46,5 @@ To run a manual workflow: GitHub > Actions > pick the workflow > Run workflow, f
 3. Decide access: either create the Cloudflare Access application for the `workers.dev` hostname now, or knowingly leave it public while only the sample article exists (see Requirements). Do not approve real articles until this is decided.
 4. Merge to `main`; confirm `deploy.yml` is green.
 5. Open `https://reading-and-coffee.<account>.workers.dev`; confirm the site (not "Hello world") loads, and that Access prompts for login if you enabled it.
-6. Run `convert-issue.yml` with a sample issue; download the artifact (kept 7 days) and confirm it contains article Markdown.
+6. Run `convert-issue.yml` with a real issue date; confirm the artifact (kept 7 days) and the `data: add issue <date>` commit on `main` containing only `issues/<date>/`.
 7. Record failures and fixes in `docs/experience_library/actions.md`.

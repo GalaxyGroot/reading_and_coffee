@@ -28,8 +28,10 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Site check script](../scripts/check_site.py) - verifies the built site (used by CI and deploy)
 - [CI workflow](../.github/workflows/ci.yml) - tests, site build and check on pull requests and pushes
 - [Deploy workflow](../.github/workflows/deploy.yml) - build, check and deploy to Cloudflare Pages on push to main
-- [Convert-issue workflow](../.github/workflows/convert-issue.yml) - manual stage-1 PDF conversion, uploads an artifact
+- [Convert-issue workflow](../.github/workflows/convert-issue.yml) - manual: fetch source, build `issues/<date>/`, commit to main
 - [Pipeline lessons](experience_library/pipeline.md) - image collisions, approve swap, wikilink guarantee, degenerate analysis (with recurrence rules)
 - [Actions lessons](experience_library/actions.md) - where GitHub Actions and Cloudflare findings are recorded
 - [Issue builder](../scripts/issue.py) - `cli issue` builds `issues/<date>/` (cover, articles, full.md, series copies, meta.json)
 - [Series config](../config/series.yaml) - recurring series matched by article title
+- [Source config](../config/source.yaml) - `source_base_url` for downloading issue PDFs and covers
+- [Source fetcher](../scripts/source.py) - `cli fetch` downloads PDF and cover (https only, size cap, magic-byte checks)
