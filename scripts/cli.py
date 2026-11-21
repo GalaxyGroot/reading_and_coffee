@@ -17,6 +17,7 @@ from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, ana
 from scripts.issue import IssueError, build_issue
 from scripts.pdf_to_md import convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
+from scripts.source import SourceError, fetch_issue
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VAULT = Path(r"D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles")
@@ -220,6 +221,25 @@ def cmd_issue(args) -> int:
     return 0
 
 
+def cmd_fetch(args) -> int:
+    """Download the issue PDF and cover from the configured source."""
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid --issue-date {args.issue_date!r}; expected YYYY-MM-DD")
+    try:
+        cfg = yaml.safe_load(args.source.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as e:
+        raise CliError(f"cannot read source config {args.source}: {e}") from None
+    base = cfg.get("source_base_url") if isinstance(cfg, dict) else None
+    if not isinstance(base, str) or not base:
+        raise CliError(f"{args.source}: missing string 'source_base_url'")
+    try:
+        pdf, cover = fetch_issue(args.issue_date, args.out_dir, base)
+    except SourceError as e:
+        raise CliError(str(e)) from None
+    print(f"fetched {pdf} and {cover}")
+    return 0
+
+
 def cmd_approve(args) -> int:
     issue, slug = parse_article_id(args.article_id)
     note = args.vault / issue / f"{slug}.md"
@@ -322,6 +342,10 @@ def build_parser() -> argparse.ArgumentParser:
     i.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
     i.add_argument("--out-root", type=Path, default=Path("issues"))
     i.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
+    f = sub.add_parser("fetch", help="download the issue PDF and cover from the source")
+    f.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
+    f.add_argument("--out-dir", type=Path, required=True)
+    f.add_argument("--source", type=Path, default=REPO_ROOT / "config" / "source.yaml")
     a = sub.add_parser("approve", help="copy a reviewed note into content/")
     a.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -339,6 +363,8 @@ def main(argv=None, client=None) -> int:
     try:
         if args.cmd == "run":
             return cmd_run(args, client)
+        if args.cmd == "fetch":
+            return cmd_fetch(args)
         if args.cmd == "issue":
             return cmd_issue(args)
         if args.cmd == "render":
