@@ -1,10 +1,12 @@
 """Load AI provider settings. The API key comes only from an environment variable."""
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
+_ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 PROVIDERS = ("openai_compatible", "anthropic")
 
 
@@ -38,6 +40,9 @@ def load_ai_config(path: Path) -> AIConfig:
     if data["provider"] not in PROVIDERS:
         raise ConfigError(f"{path}: provider must be one of {', '.join(PROVIDERS)}")
     env_name = data["api_key_env"].strip()
+    if not _ENV_NAME.fullmatch(env_name) or env_name.startswith("sk-"):
+        raise ConfigError(f"{path}: api_key_env must be the NAME of an environment variable "
+                          "(letters, digits, underscore), not the key itself")
     key = os.environ.get(env_name)
     if not key:
         raise ConfigError(f"environment variable {env_name} is not set (it must hold the API key)")

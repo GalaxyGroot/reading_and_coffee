@@ -4,7 +4,7 @@ Article analysis (`scripts/analyze.py`) calls a model you configure.
 
 1. Copy `config/ai.example.yaml` to `config/ai.yaml` (git-ignored).
 2. Set `provider` (`openai_compatible` or `anthropic`), `base_url`, `model`.
-3. Set `api_key_env` to the NAME of an environment variable, e.g. `AI_API_KEY`. Never write the key itself into any file.
+3. Set `api_key_env` to the NAME of an environment variable, e.g. `AI_API_KEY`. Never write the key itself into any file; a value that is not a plain variable name (letters, digits, underscore) is rejected, and the error never echoes it.
 4. Optional: `temperature` (number) and `max_tokens` (positive integer). They are not sent unless set, except that `anthropic` always sends `max_tokens` (default 8192, because that API requires it). Raise `max_tokens` if replies are reported as truncated.
 5. Export the variable in your shell, then run:
 

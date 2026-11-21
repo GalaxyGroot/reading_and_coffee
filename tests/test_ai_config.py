@@ -64,3 +64,27 @@ def test_bad_temperature_or_max_tokens_rejected(tmp_path, monkeypatch, extra):
     p.write_text(p.read_text(encoding="utf-8") + extra, encoding="utf-8")
     with pytest.raises(ConfigError):
         load_ai_config(p)
+
+
+FAKE_KEY = "sk-ant-FAKE-not-a-real-key-123"
+
+
+@pytest.mark.parametrize("bad", [FAKE_KEY, "sk-abc", "has space", "1STARTS_WITH_DIGIT", "A-B", "a.b"])
+def test_key_shaped_api_key_env_rejected_without_echo(tmp_path, monkeypatch, bad):
+    monkeypatch.setenv(bad, "x")  # even if such a variable existed
+    p = _write(tmp_path)
+    p.write_text(p.read_text(encoding="utf-8").replace("MY_TEST_KEY", f"'{bad}'"), encoding="utf-8")
+    with pytest.raises(ConfigError) as ei:
+        load_ai_config(p)
+    assert bad not in str(ei.value) and "NAME of an environment variable" in str(ei.value)
+
+
+def test_cli_never_prints_a_key_pasted_into_api_key_env(tmp_path, synthetic_pdf, capsys):
+    from scripts.cli import main
+    p = _write(tmp_path)
+    p.write_text(p.read_text(encoding="utf-8").replace("MY_TEST_KEY", FAKE_KEY), encoding="utf-8")
+    rc = main(["run", str(synthetic_pdf), "--issue-date", "2026-11-01", "--config", str(p),
+               "--vault", str(tmp_path / "v"), "--work-dir", str(tmp_path / "w")])
+    cap = capsys.readouterr()
+    assert rc == 1 and "NAME of an environment variable" in cap.err
+    assert FAKE_KEY not in cap.out + cap.err
