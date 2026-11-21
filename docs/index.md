@@ -20,3 +20,12 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Reading site](../site/README.md) - Astro static site built from content/; `scripts/check_site.py` verifies the build
 - [Deploy guide](deploy.md) - GitHub Actions workflows, Cloudflare Pages secrets and first-run checks
 - [Publishing guide](publishing.md) - manual 公众号 (Weixin MP Publisher) and 知识星球 (Obsidian to Publish) steps; `cli render --scene wechat|zsxq`
+- [Pipeline CLI](../scripts/cli.py) - `run` (scoped with `--only`/`--limit`/`--min-chars`), `convert`, `approve`, `render`
+- [Wechat scene template](../scenes/wechat.md.j2) - Jinja2 template for the wechat scene (initial render)
+- [Zsxq scene template](../scenes/zsxq.md.j2) - Jinja2 template for the zsxq scene (initial render)
+- [Site check script](../scripts/check_site.py) - verifies the built site (used by CI and deploy)
+- [CI workflow](../.github/workflows/ci.yml) - tests, site build and check on pull requests and pushes
+- [Deploy workflow](../.github/workflows/deploy.yml) - build, check and deploy to Cloudflare Pages on push to main
+- [Convert-issue workflow](../.github/workflows/convert-issue.yml) - manual stage-1 PDF conversion, uploads an artifact
+- [Pipeline lessons](experience_library/pipeline.md) - image collisions, approve swap, wikilink guarantee, degenerate analysis (with recurrence rules)
+- [Actions lessons](experience_library/actions.md) - where GitHub Actions and Cloudflare findings are recorded

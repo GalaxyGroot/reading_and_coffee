@@ -51,7 +51,7 @@ Rules:
 ### Review and release workflow
 1. Generate Markdown into the Obsidian vault `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles`. This is the **review stage**: the developer reviews each article here.
 2. Once approved, copy the article into the release repo `GalaxyGroot/reading_and_coffee` (local clone: `github_personal/reading_and_coffee`, branch `main`) under `content/`, keyed by a stable ID (`<issue-date>/<slug>`). Nothing unreviewed is released.
-3. Push triggers **GitHub Actions**: build the static site and deploy to **Cloudflare Pages**, and produce the 公众号 / 知识星球 files.
+3. Push triggers **GitHub Actions**: build the static site and deploy to **Cloudflare Pages**. Actions does not produce the 公众号 / 知识星球 files; those are produced locally with `python -m scripts.cli render <id> --scene wechat|zsxq`.
 4. 微信公众号: the Obsidian plugin **"Weixin MP Publisher"** generates the 公众号 format; the user reviews before publishing. Never auto-publish.
 5. 知识星球: the Obsidian plugin **"Obsidian to Publish"** lays out the articles.
 

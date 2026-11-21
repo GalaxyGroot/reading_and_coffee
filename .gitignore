@@ -9,3 +9,6 @@ __pycache__/
 .pytest_cache/
 site/dist/
 .astro/
+# leftover aside/staging dirs from approve (e.g. content/<date>/.slug.old)
+content/*/.*
+content/*/*/.*

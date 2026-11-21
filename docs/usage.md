@@ -10,13 +10,25 @@ Copy `config/ai.example.yaml` to `config/ai.yaml` and export the API key env var
 python -m scripts.cli run input/issue.pdf --issue-date 2026-11-01
 ```
 
-Options: `--vault PATH` (default `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles`), `--config PATH` (default `config/ai.yaml`), `--work-dir PATH` (default `work/`, git-ignored), `--force`.
+Options: `--vault PATH` (default `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles`), `--config PATH` (default `<repo>/config/ai.yaml`, independent of the current directory), `--work-dir PATH` (default `work/`, git-ignored), `--only SLUG` (repeatable), `--limit N`, `--min-chars N`, `--reanalyze`, `--overwrite-notes`.
+
+A real issue has dozens of articles, so scope the run and check the cost first:
+
+- `--only SLUG` (repeatable) analyzes and renders just those articles; `--limit N` caps the count.
+- Articles whose body is shorter than `--min-chars` (default 800; `0` disables) are skipped and listed: they are contents-page stubs, not articles.
+- Before any model call the command prints `N articles found, M to analyze (~M model calls), K skipped (reason)`. Cached analyses make no call, so M is an upper bound.
+- Image-only pages with no text layer are reported as `skipped page N (no text layer)`. A PDF with no articles at all (for example a scanned one) exits 1.
+- Credentials rejected by the model endpoint (HTTP 401/403) stop the whole run at once.
 
 The PDF is split into `work/<issue-date>/`, each article is analyzed, and notes are written to `<vault>/<issue-date>/<slug>.md` with `<slug>.analysis.json` beside them and images in `<vault>/attachments/`. A failed article is reported on stderr and skipped; the command exits 1 at the end.
 
-Re-running is safe: cached analyses are reused (no model calls) and existing vault notes are kept, so your review edits survive. `--force` re-analyzes and overwrites; it is required to pick up new analysis on an already-rendered note.
+Re-running is safe: cached analyses are reused (no model calls, as long as the article text is unchanged) and existing vault notes are kept, so your review edits survive.
 
-Image files are named `<issue-date>_<slug>-p<page>-<n>.png` so issues never collide in the shared `attachments/` folder. If a same-named image with different bytes already exists in the vault, that article is reported as failed unless `--force` is given.
+- `--reanalyze` re-runs the model for the selected articles. It does not touch vault notes.
+- `--overwrite-notes` overwrites the selected articles' existing vault notes, analysis JSON and attachments. A reviewed note is never overwritten without it.
+- Both apply only to the articles selected by `--only`/`--limit`/`--min-chars`; without `--only` that is every selected article. To refresh one article: `--only SLUG --reanalyze --overwrite-notes`.
+
+Image files are named `<issue-date>_<slug>-p<page>-<n>.png` so issues never collide in the shared `attachments/` folder. If a same-named image with different bytes already exists in the vault, that article is reported as failed unless `--overwrite-notes` is given.
 
 ## 3. Review
 
@@ -28,4 +40,4 @@ Open the vault in Obsidian and edit the notes. Nothing is published yet.
 python -m scripts.cli approve 2026-11-01/tea-and-sympathy
 ```
 
-Copies the note (as `index.md`), `analysis.json` and referenced images into `content/<issue-date>/<slug>/`. It refuses to overwrite an existing target unless `--force` is given. Only approved articles appear in `content/`.
+Copies the note (as `index.md`), `analysis.json` and referenced images into `content/<issue-date>/<slug>/`. Before copying it checks the note's front matter: valid YAML with non-empty string `title`, `section`, `issue_date` (quote it, `'2026-11-01'`) and `id`, and `id` equal to the approved id; otherwise nothing is copied. It refuses to overwrite an existing target unless `--force` is given. Only approved articles appear in `content/`.

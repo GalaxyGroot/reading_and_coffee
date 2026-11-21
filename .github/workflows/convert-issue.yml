@@ -18,6 +18,7 @@ permissions:
 jobs:
   convert:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       PDF_URL: ${{ inputs.pdf_url }}
       ISSUE_DATE: ${{ inputs.issue_date }}
@@ -39,7 +40,7 @@ jobs:
       - name: Install Python package
         run: pip install -e .
       - name: Download PDF
-        run: curl --fail --silent --show-error --location --proto '=https' --output issue.pdf -- "$PDF_URL"
+        run: curl --fail --silent --show-error --location --proto '=https' --max-filesize 300000000 --max-time 600 --output issue.pdf -- "$PDF_URL"
       - name: Convert (stage 1)
         run: python -m scripts.cli convert issue.pdf --issue-date "$ISSUE_DATE" --out-dir "out/$ISSUE_DATE"
       - uses: actions/upload-artifact@v4
@@ -47,3 +48,4 @@ jobs:
           name: issue-${{ env.ISSUE_DATE }}-markdown
           path: out/
           if-no-files-found: error
+          retention-days: 7

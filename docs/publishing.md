@@ -11,11 +11,10 @@ python -m scripts.cli render <YYYY-MM-DD>/<slug> --scene wechat [--vault PATH]
 python -m scripts.cli render <YYYY-MM-DD>/<slug> --scene zsxq   [--vault PATH]
 ```
 
-This writes `<vault>/<issue-date>/<slug>.wechat.md` or `<slug>.zsxq.md` next to the vault note. The reviewed note and analysis JSON are not modified. Both scenes keep the same six sections (Takeaways, Key Points, Background, Original Text, Mind Tree, Questions) and contain no `[[` wikilinks or `![[` embeds.
+This writes `<vault>/<issue-date>/<slug>.wechat.md` or `<slug>.zsxq.md` next to the vault note. The file is produced from the reviewed vault note itself (the analysis JSON is not read), so all three channels carry the same text, including every edit you made in Obsidian. The note is not modified. The file keeps the front matter and the same six sections (Takeaways, Key Points, Background, Original Text, Mind Tree, Questions) and contains no `[[` wikilinks or `![[` embeds.
 
-- Only the Original Text is read from the reviewed vault note (including your edits there). Takeaways, Key Points, Background, Mind Tree and Questions come from the analysis JSON, so edits to those sections in the vault note are not carried over.
-- The Original Text is copied unchanged except for these conversions, which apply only to the wechat and zsxq files (the vault note is never touched): image embeds `![[attachments/<file>]]` (also with a `|size`, `|alias` or `#heading` suffix) become `![](attachments/<file>)` with vault-relative paths; `[[target|label]]` becomes `label`; `[[target]]` becomes `target`; a non-image embed `![[note]]` becomes `note`.
-- The same wikilink flattening applies to analysis text in these two scenes.
+- The only alterations to the note are link conversions, applied to the whole file (front matter included); nothing else is rewritten: image embeds `![[attachments/<file>]]` (also with a `|size`, `|alias` or `#heading` suffix) become `![](attachments/<file>)` with vault-relative paths; `[[target|label]]` becomes `label`; `[[target]]` becomes `target`; a non-image embed `![[note]]` becomes `note`.
+- Any stray `[[` or `]]` left over (for example an unmatched bracket pair) is also removed, so none survives in the output.
 
 ## 2. 公众号: Weixin MP Publisher (Obsidian plugin)
 
