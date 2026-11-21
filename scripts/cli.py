@@ -14,6 +14,7 @@ import yaml
 from scripts.ai_config import AIConfig, ConfigError, load_ai_config
 from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, analyze_article,
                              make_client)
+from scripts.issue import IssueError, build_issue
 from scripts.pdf_to_md import convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
 
@@ -203,6 +204,22 @@ def cmd_convert(args) -> int:
     return 0
 
 
+def cmd_issue(args) -> int:
+    """Build issues/<date>/ (cover, articles, full text, series copies); no AI needed."""
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid --issue-date {args.issue_date!r}; expected YYYY-MM-DD")
+    try:
+        result = build_issue(args.pdf, args.cover, args.issue_date, args.out_root, args.series)
+    except IssueError as e:
+        raise CliError(str(e)) from None
+    print(f"built {args.out_root / args.issue_date}: {result.article_count} articles")
+    for slug, count in result.series_counts.items():
+        print(f"series {slug}: {count}")
+        if count == 0:
+            print(f"series {slug}: 0 articles matched")
+    return 0
+
+
 def cmd_approve(args) -> int:
     issue, slug = parse_article_id(args.article_id)
     note = args.vault / issue / f"{slug}.md"
@@ -299,6 +316,12 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("pdf", type=Path)
     c.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
     c.add_argument("--out-dir", type=Path, required=True)
+    i = sub.add_parser("issue", help="build an issue folder (cover, articles, full text, series)")
+    i.add_argument("pdf", type=Path)
+    i.add_argument("--cover", type=Path, required=True, help="cover JPEG")
+    i.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
+    i.add_argument("--out-root", type=Path, default=Path("issues"))
+    i.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
     a = sub.add_parser("approve", help="copy a reviewed note into content/")
     a.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -316,6 +339,8 @@ def main(argv=None, client=None) -> int:
     try:
         if args.cmd == "run":
             return cmd_run(args, client)
+        if args.cmd == "issue":
+            return cmd_issue(args)
         if args.cmd == "render":
             return cmd_render(args)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)

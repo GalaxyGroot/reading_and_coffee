@@ -1,0 +1,9 @@
+# Recurring series: an article joins a series when its title equals an entry in
+# `titles` (case-insensitive) or starts with an entry in `title_prefixes`.
+# `exclude_titles` never match. Curly apostrophes are normalised before comparing.
+series:
+  - slug: the-world-this-week
+    name: The world this week
+    titles: ["Politics", "Business"]
+    title_prefixes: ["The world this week"]
+    exclude_titles: ["KAL's cartoon", "KAL’s cartoon"]

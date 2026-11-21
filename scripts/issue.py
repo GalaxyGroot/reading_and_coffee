@@ -1,0 +1,149 @@
+"""Build an issue folder (cover, articles, full text, series copies) from a PDF and a cover."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import tempfile
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from scripts.pdf_to_md import convert_pdf
+
+_FRONT = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n", re.DOTALL)
+_IMG = re.compile(r"!\[\]\(attachments/([^)\s]+)\)")
+
+
+class IssueError(Exception):
+    """Expected failure; the message is safe to print."""
+
+
+@dataclass
+class Series:
+    slug: str
+    name: str
+    titles: list[str] = field(default_factory=list)
+    title_prefixes: list[str] = field(default_factory=list)
+    exclude_titles: list[str] = field(default_factory=list)
+
+
+@dataclass
+class IssueResult:
+    article_count: int
+    series_counts: dict[str, int]
+
+
+def load_series(path: Path) -> list[Series]:
+    try:
+        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as e:
+        raise IssueError(f"cannot read series config {path}: {e}") from None
+    entries = data.get("series") if isinstance(data, dict) else data
+    if not isinstance(entries, list):
+        raise IssueError(f"{path}: expected a list of series (under a 'series' key)")
+    out = []
+    for e in entries:
+        if not isinstance(e, dict) or not e.get("slug") or not e.get("name"):
+            raise IssueError(f"{path}: each series needs a slug and a name")
+        out.append(Series(str(e["slug"]), str(e["name"]),
+                          [str(t) for t in e.get("titles") or []],
+                          [str(t) for t in e.get("title_prefixes") or []],
+                          [str(t) for t in e.get("exclude_titles") or []]))
+    return out
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.replace("’", "'").replace("‘", "'").casefold().split())
+
+
+def match_series(title: str, series: list[Series]) -> list[str]:
+    t = _norm(title)
+    slugs = []
+    for s in series:
+        if t in {_norm(x) for x in s.exclude_titles}:
+            continue
+        if t in {_norm(x) for x in s.titles} or any(
+                t.startswith(_norm(p)) for p in s.title_prefixes if _norm(p)):
+            slugs.append(s.slug)
+    return slugs
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _check_cover(cover: Path) -> None:
+    try:
+        with open(cover, "rb") as f:
+            head = f.read(3)
+    except OSError as e:
+        raise IssueError(f"cannot read cover {cover}: {e.strerror or e}") from None
+    if head != b"\xff\xd8\xff":
+        raise IssueError(f"cover {cover} is not a JPEG (bad or missing image)")
+
+
+def _build(pdf_path: Path, cover_path: Path, issue_date: str, series: list[Series],
+           dest: Path) -> IssueResult:
+    articles = convert_pdf(pdf_path, dest / "articles", issue_date)
+    if not articles:
+        raise IssueError(f"no articles found in {pdf_path}")
+    shutil.copyfile(cover_path, dest / "cover.jpg")
+    parts, members = [], {s.slug: [] for s in series}
+    for art in articles:
+        text = art.path.read_text(encoding="utf-8")
+        body = _FRONT.sub("", text, count=1).strip()
+        body = _IMG.sub(lambda m: f"![](articles/attachments/{m.group(1)})", body)
+        parts.append(f"## {art.title}\n\n{body}\n")
+        for slug in match_series(art.title, series):
+            members[slug].append(art)
+            sdir = dest / "series" / slug
+            sdir.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(art.path, sdir / art.path.name)
+            for img in art.images:
+                (sdir / "attachments").mkdir(exist_ok=True)
+                shutil.copyfile(img, sdir / "attachments" / img.name)
+    (dest / "full.md").write_text("\n".join(parts), encoding="utf-8")
+    meta = {
+        "issue_date": issue_date,
+        "article_count": len(articles),
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": {"pdf_sha256": _sha256(pdf_path), "cover_sha256": _sha256(cover_path)},
+        "series": {slug: [a.path.stem for a in arts] for slug, arts in members.items()},
+    }
+    (dest / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return IssueResult(len(articles), {slug: len(arts) for slug, arts in members.items()})
+
+
+def build_issue(pdf_path: Path, cover_path: Path, issue_date: str, out_root: Path,
+                series_path: Path) -> IssueResult:
+    pdf_path, cover_path, out_root = Path(pdf_path), Path(cover_path), Path(out_root)
+    if not pdf_path.is_file():
+        raise IssueError(f"PDF not found: {pdf_path}")
+    _check_cover(cover_path)
+    series = load_series(series_path)
+    out_root.mkdir(parents=True, exist_ok=True)
+    final = out_root / issue_date
+    stage = Path(tempfile.mkdtemp(prefix=f".{issue_date}.new-", dir=out_root))
+    backup = out_root / f".{issue_date}.old"
+    try:
+        result = _build(pdf_path, cover_path, issue_date, series, stage)
+        shutil.rmtree(backup, ignore_errors=True)
+        moved = False
+        if final.exists():
+            os.replace(final, backup)
+            moved = True
+        try:
+            os.replace(stage, final)
+        except OSError:
+            if moved:
+                os.replace(backup, final)
+            raise
+        shutil.rmtree(backup, ignore_errors=True)
+        return result
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)

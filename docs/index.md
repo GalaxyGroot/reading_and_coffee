@@ -31,3 +31,5 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Convert-issue workflow](../.github/workflows/convert-issue.yml) - manual stage-1 PDF conversion, uploads an artifact
 - [Pipeline lessons](experience_library/pipeline.md) - image collisions, approve swap, wikilink guarantee, degenerate analysis (with recurrence rules)
 - [Actions lessons](experience_library/actions.md) - where GitHub Actions and Cloudflare findings are recorded
+- [Issue builder](../scripts/issue.py) - `cli issue` builds `issues/<date>/` (cover, articles, full.md, series copies, meta.json)
+- [Series config](../config/series.yaml) - recurring series matched by article title
