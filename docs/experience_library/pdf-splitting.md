@@ -19,3 +19,6 @@ Checked against `TE/2026/2026-11-14/TE_2026-11-14.pdf` from Monkfishare/The_Econ
 - Pull quotes and captions are not distinguished from body text.
 - Footnote marks appear as stray middle dots.
 - The `section` comes from the section cover page; the per-article rubric (e.g. "Our cover") is currently discarded.
+
+## Recurrence rule
+Before trusting the splits of a new issue, re-check `TITLE_RATIO` and the `NOISE` regex against 3 sample articles from that issue (headline detected, no nav/URL/dateline text, paragraphs joined across pages). Article ids are `<issue_date>/<slug>`; file paths use only `<slug>.md`, never the id.

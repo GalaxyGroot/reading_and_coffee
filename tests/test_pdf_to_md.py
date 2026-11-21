@@ -23,7 +23,8 @@ def test_front_matter_has_id_and_issue_date(synthetic_pdf, tmp_path):
     fm, _ = _split(arts[0].path)
     assert set(fm) >= {"title", "section", "issue_date", "id", "source"}
     assert str(fm["issue_date"]) == "2026-11-01"
-    assert fm["id"] == arts[0].id and fm["id"]
+    assert fm["id"] == arts[0].id == "2026-11-01/tea-and-sympathy"
+    assert arts[0].path.name == "tea-and-sympathy.md"
     assert fm["source"] == "issue.pdf"
 
 
@@ -64,3 +65,43 @@ def test_rerun_does_not_duplicate_articles(synthetic_pdf, tmp_path):
 def test_slugify_and_collisions(tmp_path):
     assert slugify("Tea & Sympathy!") == "tea-sympathy"
     assert slugify("???") == "untitled"
+
+
+# digits are normalised away by furniture detection, so make page text differ by letters
+_LETTERS = str.maketrans('0123456789', 'abcdefghij')
+
+
+def _dup_pdf(path, titles):
+    import pymupdf
+    from tests.conftest import _page
+    doc = pymupdf.open()
+    n = 0  # bodies must exceed the 800-char stub threshold of _prune_index_stubs
+    for i, t in enumerate(titles, start=1):
+        n += 1
+        _page(doc, "BRITAIN", t, f"LEFT{i} alpha beta.", f"RIGHT{i} gamma delta.", n)
+        for j in range(2):  # body pages keep the repeated title below the furniture threshold
+            n += 1
+            _page(doc, "", "", f"LEFT{i}{j}".translate(_LETTERS) + " " + "one two. " * 40, f"RIGHT{i}{j}".translate(_LETTERS) + " " + "three four. " * 40, n, with_head=False)
+    doc.save(path)
+    doc.close()
+    return path
+
+
+def test_slug_collisions_get_deterministic_suffixes(tmp_path):
+    pdf = _dup_pdf(tmp_path / "d.pdf", ["Same title"] * 3)
+    out = tmp_path / "out"
+    arts = convert_pdf(pdf, out, "2026-11-01")
+    slugs = ["same-title", "same-title-2", "same-title-3"]
+    assert [a.path.name for a in arts] == [s + ".md" for s in slugs]
+    assert [a.id for a in arts] == ["2026-11-01/" + s for s in slugs]
+    assert all(a.path.exists() for a in arts)
+    again = convert_pdf(pdf, out, "2026-11-01")
+    assert [a.path for a in again] == [a.path for a in arts]
+
+
+def test_natural_title_does_not_collide_with_generated_suffix(tmp_path):
+    pdf = _dup_pdf(tmp_path / "d.pdf", ["Foo", "Foo", "Foo 2"])
+    arts = convert_pdf(pdf, tmp_path / "out", "2026-11-01")
+    slugs = [a.path.stem for a in arts]
+    assert slugs == ["foo", "foo-2", "foo-2-2"]
+    assert len(set(a.id for a in arts)) == 3

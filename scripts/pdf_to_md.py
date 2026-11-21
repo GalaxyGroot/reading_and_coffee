@@ -107,14 +107,16 @@ def _prune_index_stubs(raw: list[dict]) -> list[dict]:
     """
     titles = [a["title"] for a in raw]
     kept, section = [], None
-    for a in raw:
+    for i, a in enumerate(raw):
         chars = sum(len(p) for p in a["paras"])
         if not a["paras"] and len(a["title"]) < 40 and not a["images"]:
             section = a["title"]
             continue
-        others = {w for t in titles if t is not a["title"] for w in t.lower().split()}
+        others = {w for j, t in enumerate(titles) if j != i and t != a["title"]
+                  for w in t.lower().split()}
         listing = chars < 800 and (
-            any(t is not a["title"] and len(t) >= 8 and t in a["title"] for t in titles)
+            any(j != i and t != a["title"] and len(t) >= 8 and t in a["title"]
+                for j, t in enumerate(titles))
             or set(a["title"].lower().split()) <= others)
         if not a["paras"] or listing:
             continue
@@ -192,12 +194,15 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]
         raw = _prune_index_stubs(raw)
 
         out_dir.mkdir(parents=True, exist_ok=True)
-        used: Counter = Counter()
+        used: set[str] = set()
         articles = []
         for a in raw:
             base = slugify(a["title"])
-            used[base] += 1
-            slug = base if used[base] == 1 else f"{base}-{used[base]}"
+            slug, n_dup = base, 1
+            while slug in used:  # also guards a natural title like "foo 2" vs generated "foo-2"
+                n_dup += 1
+                slug = f"{base}-{n_dup}"
+            used.add(slug)
             images = []
             for pno, n, xref in a["images"]:
                 attach.mkdir(parents=True, exist_ok=True)
@@ -207,7 +212,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> list[Article]
                 ipath = attach / f"{slug}-p{pno}-{n}.png"
                 pix.save(ipath)
                 images.append(ipath)
-            art_id = f"{issue_date}-{slug}"
+            art_id = f"{issue_date}/{slug}"  # id only; file path stays <slug>.md
             fm = {"title": a["title"], "section": a["section"], "issue_date": issue_date,
                   "id": art_id, "source": pdf_path.name}
             md = ("---\n" + yaml.safe_dump(fm, allow_unicode=True, sort_keys=False) + "---\n\n"
