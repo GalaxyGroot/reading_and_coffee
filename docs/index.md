@@ -11,3 +11,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Scenes](../scenes/README.md) - output templates
 - [AI config example](../config/ai.example.yaml) - provider settings template
 - [PDF splitting lessons](experience_library/pdf-splitting.md) - Stage 1 findings on a real Economist PDF
+- [Analysis JSON schema](../spec/analysis.schema.json) - schema for per-article AI analysis (validated by scripts/analysis_schema.py)

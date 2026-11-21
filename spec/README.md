@@ -10,3 +10,7 @@ Product specification lives in `../docs/superpowers/specs/2026-11-21-magazine-re
 - Analysis JSON for sample articles validates against the schema.
 - A green GitHub Actions run on the sample issue.
 - The site loads behind Cloudflare Access.
+
+## Analysis schema
+
+Analysis JSON format is defined by `analysis.schema.json` (takeaways 3-5, key_points, background, questions, mind_tree max depth 4) and validated with `scripts/analysis_schema.py`.

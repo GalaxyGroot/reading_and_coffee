@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article analysis",
+  "description": "Per-article AI analysis. mind_tree depth max 4 (root = depth 1).",
+  "type": "object",
+  "required": [
+    "takeaways",
+    "key_points",
+    "background",
+    "mind_tree",
+    "questions"
+  ],
+  "properties": {
+    "takeaways": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "key_points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "background": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "mind_tree": {
+      "$ref": "#/$defs/node1"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "node1": {
+      "type": "object",
+      "required": [
+        "label",
+        "children"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node2"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "node2": {
+      "type": "object",
+      "required": [
+        "label",
+        "children"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node3"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "node3": {
+      "type": "object",
+      "required": [
+        "label",
+        "children"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node4"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "node4": {
+      "type": "object",
+      "required": [
+        "label",
+        "children"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "children": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
