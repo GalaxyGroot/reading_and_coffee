@@ -1,0 +1,27 @@
+---
+{{ front_matter_yaml }}---
+
+## Takeaways
+
+{% for t in takeaways %}- {{ t }}
+{% endfor %}
+## Key Points
+
+{% for t in key_points %}- {{ t }}
+{% endfor %}
+## Background
+
+{% for t in background %}- {{ t }}
+{% endfor %}
+## Original Text
+
+{{ body }}
+
+## Mind Tree
+
+{% for line in mind_tree %}{{ "  " * line.depth }}- {{ line.label }}
+{% endfor %}
+## Questions
+
+{% for t in questions %}- {{ t }}
+{% endfor %}
