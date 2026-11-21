@@ -10,3 +10,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Assets](../assets/README.md) - asset descriptions
 - [Scenes](../scenes/README.md) - output templates
 - [AI config example](../config/ai.example.yaml) - provider settings template
+- [PDF splitting lessons](experience_library/pdf-splitting.md) - Stage 1 findings on a real Economist PDF
