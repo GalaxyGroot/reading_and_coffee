@@ -17,3 +17,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Render module](../scripts/render.py) - renders article note from analysis (vault scene)
 - [Article note template](../scenes/article.md.j2) - Jinja2 template for the vault scene
 - [Usage guide](usage.md) - run the pipeline, review notes in the vault, approve into content/
+- [Reading site](../site/README.md) - Astro static site built from content/; `scripts/check_site.py` verifies the build

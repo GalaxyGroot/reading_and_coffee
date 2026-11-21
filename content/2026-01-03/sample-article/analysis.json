@@ -1,0 +1,34 @@
+{
+  "takeaways": [
+    "SAMPLE: a town counts its lampposts.",
+    "The count exceeds the population.",
+    "The council must choose a response."
+  ],
+  "key_points": [
+    "Lampposts outnumber residents."
+  ],
+  "background": [
+    "This is invented background for a sample."
+  ],
+  "mind_tree": {
+    "label": "Lampposts",
+    "children": [
+      {
+        "label": "Census",
+        "children": [
+          {
+            "label": "More posts than people",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Council response",
+        "children": []
+      }
+    ]
+  },
+  "questions": [
+    "Should the town remove some lampposts?"
+  ]
+}

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layout.astro";
+
+const articles = await getCollection("articles");
+const issues = new Map<string, typeof articles>();
+for (const a of articles) {
+  const key = a.data.issue_date;
+  issues.set(key, [...(issues.get(key) ?? []), a]);
+}
+const sorted = [...issues.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+---
+<Layout title="Reading and Coffee">
+  <h1>Reading and Coffee</h1>
+  {sorted.length === 0 && <p>No issues yet.</p>}
+  {sorted.map(([date, items]) => (
+    <section>
+      <h2>Issue {date}</h2>
+      <ul>
+        {items.sort((x, y) => x.id.localeCompare(y.id)).map((a) => (
+          <li><a href={`/${a.id}/`}>{a.data.title}</a> <span class="meta">({a.data.section})</span></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>
