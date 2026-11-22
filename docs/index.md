@@ -41,3 +41,12 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Sample issue](../issues/2026-01-03/meta.json) - invented sample issue (cover, meta, full.md) so the site always builds
 - [Notice](../NOTICE.md) - reader CSS and JS adapted from the economist-zh-archive reference site (no license file; owner accepted 2026-11-21)
 - [Mind tree renderer](../scripts/mindtree.py) - draws the analysis mind tree as a PNG (matplotlib); `cli run` writes it to the vault attachments
+- [Issue pipeline lessons](experience_library/issue-pipeline.md) - drop-cap junk titles, Windows env vars, git credentials, Astro cache (with recurrence rules)
+- [Site config](../wrangler.jsonc) - Cloudflare Worker static-assets config for `site/dist`
+- [Site stylesheet](../site/public/site.css) - reader CSS (adapted, see Notice)
+- [Site script](../site/public/site.js) - reader JS (adapted, see Notice)
+- [Home page](../site/src/pages/index.astro) - issue covers grid
+- [Issue page](../site/src/pages/issues/[date]/index.astro) - cover and approved articles of one issue
+- [Weekly headlines page](../site/src/pages/issues/[date]/headlines.astro) - approved series articles per issue
+- [Full Text Edition page](../site/src/pages/issues/[date]/full.astro) - built only with `SITE_FULL_EDITION=true`
+- [Wiki image plugin](../site/plugins/remark-wiki-images.mjs) - remark plugin resolving Obsidian image embeds

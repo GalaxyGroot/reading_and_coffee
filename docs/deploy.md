@@ -17,7 +17,10 @@ GitHub repo > Settings > Secrets and variables > Actions > New repository secret
 - `CLOUDFLARE_API_TOKEN` (token with Workers Scripts: Edit permission for this account)
 - `CLOUDFLARE_ACCOUNT_ID`
 
-The Worker `reading-and-coffee` already exists (placeholder "Hello world"); the first deploy from `main` replaces it with the site. Do not also connect Cloudflare's own Git integration to this repo, or every push builds twice.
+The Worker `reading-and-coffee` already exists (placeholder "Hello world"); the first deploy from `main` replaces it with the site. **Choose one deployer.** Cloudflare's Git integration (Workers Builds) deploys the site on each push to `main`, including the data commits made by the Convert issue workflow (pushes made with the workflow token do not trigger `deploy.yml`). If you use it, `deploy.yml` is redundant and may fail without secrets. Otherwise use `deploy.yml` with the secrets above and do not connect the Cloudflare Git integration, or every push builds twice.
+
+- Cloudflare build command: `cd site && npm ci && npm run build`; deploy command: `npx wrangler deploy`.
+- Leave the build environment variable `SITE_FULL_EDITION` **unset** until an Access policy for `/issues/*/full/*` exists.
 
 ## Workflows
 
@@ -38,6 +41,10 @@ source_base_url: https://raw.githubusercontent.com/Monkfishare/The_Economist/mai
 ```
 
 Deployment relies on **Cloudflare's own build reacting to the push** to `main`. `deploy.yml` is **not** triggered by that commit: GitHub does not start workflows for pushes made with the workflow's `GITHUB_TOKEN`. To deploy through `deploy.yml` instead, run it manually (Actions > Deploy > Run workflow).
+
+## Full Text Edition and Access
+
+`SITE_FULL_EDITION=true` makes the build emit `/issues/<date>/full/` (the whole issue text). Default is off, and then `dist` has no such path. Before setting it: in Cloudflare Zero Trust > Access > Applications, add a self-hosted application for the site hostname with path `/issues/*/full/*` and an allow policy for yourself. Then set `SITE_FULL_EDITION=true` as a build variable (Cloudflare build) or in the deploy workflow environment, and rebuild. `python scripts/check_site.py --full-edition` mirrors the flag.
 
 ## Manual verification on first run
 

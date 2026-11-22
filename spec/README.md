@@ -9,6 +9,10 @@ Product specification lives in `../docs/superpowers/specs/2026-11-21-magazine-re
 - A sample issue converts from PDF to per-article Markdown with images.
 - Analysis JSON for sample articles validates against the schema.
 - A green GitHub Actions run on the sample issue.
+- The Convert issue Action produces `issues/<date>/` with the cover and series folders.
+- The site shows the issue cover and approved articles.
+- The Full Text Edition stays off (`SITE_FULL_EDITION` unset) until a Cloudflare Access rule for `/issues/*/full/*` is configured.
+- Vault notes embed the mind tree PNG.
 - The site loads behind Cloudflare Access.
 
 ## Analysis schema

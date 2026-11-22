@@ -1,5 +1,21 @@
 # Usage
 
+## 0. Walkthrough: a new issue, end to end
+
+1. GitHub > Actions > Convert issue > Run workflow on `main`, `issue_date` = `2026-11-14`. It commits `issues/2026-11-14/` (cover, articles, `full.md`, series folders) to `main`. `issues/` is raw storage; the site does not publish it as articles.
+2. `git pull` to get the new folder.
+3. Import one series into the vault (AI analysis runs here, locally). Scope it first:
+   ```
+   python -m scripts.cli run --from-dir issues/2026-11-14/series/the-world-this-week --issue-date 2026-11-14 --limit 3
+   ```
+   Use `--only SLUG` (repeatable) to pick articles and `--limit N` to cap the count.
+4. Review the notes in Obsidian (`<vault>/2026-11-14/`). Each note embeds its mind tree PNG (`<vault>/attachments/<date>_<slug>-mindtree.png`, drawn by `run`).
+5. Optional: `python -m scripts.cli render 2026-11-14/<slug> --scene wechat` (or `zsxq`), then try the Obsidian plugins (see [publishing.md](publishing.md)).
+6. `python -m scripts.cli approve 2026-11-14/<slug>`, then commit and push to `main`.
+7. On the site: the home page shows the issue cover, the issue page lists approved articles, and Weekly headlines lists approved series articles. The Full Text Edition appears only if the site was built with `SITE_FULL_EDITION=true` (see [deploy.md](deploy.md)).
+
+Flags when redoing work: `--reanalyze` re-runs the model for the selected articles and does not touch notes. `--overwrite-notes` overwrites the selected articles' vault notes, analysis JSON and attachments, so any review edits in that note are lost. The mind tree PNG is written without `--overwrite-notes`, but an existing note only embeds it when `--overwrite-notes` is given.
+
 ## 1. Configure AI
 
 Copy `config/ai.example.yaml` to `config/ai.yaml` and export the API key env var it names (see [ai-config.md](ai-config.md)).
