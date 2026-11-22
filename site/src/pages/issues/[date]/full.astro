@@ -1,12 +1,12 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../../layout.astro";
-import { fullEdition } from "../../../lib/paths.mjs";
+import { getIssues } from "../../../lib/issues";
 
 // Built only when SITE_FULL_EDITION=true; otherwise no paths and no pages.
 export async function getStaticPaths() {
-  if (!fullEdition) return [];
-  const entries = await getCollection("full");
+  const withFull = new Set((await getIssues()).filter((i) => i.hasFull).map((i) => i.date));
+  const entries = (await getCollection("full")).filter((e) => withFull.has(e.id));
   return entries.map((e) => ({ params: { date: e.id }, props: { entry: e } }));
 }
 const { entry } = Astro.props;

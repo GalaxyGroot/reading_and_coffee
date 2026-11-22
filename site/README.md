@@ -22,6 +22,8 @@ Environment variables (all optional):
 
 The site never publishes `issues/<date>/articles/` or `series/` text, and `dist` has no `.pdf`/`.md` files or download links. Series matching (`src/lib/series.mjs`) mirrors `scripts/issue.py::match_series`; both are tested against `tests/fixtures/series_cases.json` (`npm test` and `python -m pytest`).
 
+`sitemap.xml` lists page URLs even though the site is `noindex` and may sit behind Cloudflare Access; it is not a secret and carries no article text.
+
 Task 5 hooks in the markup: `data-reader` (article container), `data-toc` (table of contents `<nav>`), `data-theme-toggle`, `data-font="up|down"`, `data-progress`, `data-back-to-top`.
 
 - Obsidian embeds `![[attachments/x.png]]` become normal images (`plugins/remark-wiki-images.mjs`),

@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { contentDir, issuesDir, seriesConfig } from "./paths.mjs";
+import { contentDir, fullEdition, issuesDir, seriesConfig } from "./paths.mjs";
 import { loadSeries, matchSeries } from "./series.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -9,6 +9,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export interface Issue {
   date: string;
   hasCover: boolean;
+  /** True only when the flag is on AND issues/<date>/full.md exists. */
+  hasFull: boolean;
   meta: Record<string, any> | null;
   /** Approved articles only, sorted by id. */
   articles: any[];
@@ -24,7 +26,7 @@ export async function getIssues(): Promise<Issue[]> {
       }
     }
   }
-  for (const a of entries) dates.add(a.data.issue_date);
+  for (const a of entries) if (DATE.test(a.data.issue_date)) dates.add(a.data.issue_date);
   return [...dates]
     .sort((a, b) => b.localeCompare(a))
     .map((date) => {
@@ -32,6 +34,7 @@ export async function getIssues(): Promise<Issue[]> {
       return {
         date,
         hasCover: existsSync(join(issuesDir, date, "cover.jpg")),
+        hasFull: fullEdition && existsSync(join(issuesDir, date, "full.md")),
         meta: existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, "utf-8")) : null,
         articles: entries
           .filter((a) => a.data.issue_date === date)

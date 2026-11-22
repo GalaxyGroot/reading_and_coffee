@@ -8,6 +8,7 @@ export function norm(text) {
     .replace(/\u2019/g, "'")
     .replace(/\u2018/g, "'")
     .toLowerCase()
+    .replace(/ß/g, "ss")
     .split(/\s+/)
     .filter(Boolean)
     .join(" ");

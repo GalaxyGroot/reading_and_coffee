@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+from html import unescape
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -23,6 +24,7 @@ _SCRIPT = re.compile(r"<(script|style)\b.*?</\1>", re.IGNORECASE | re.DOTALL)
 _FRONT = re.compile(r"(?:^|>)\s*---\s*\n\s*[A-Za-z_]+:")
 _UNDEFINED = re.compile(r"\bundefined\b")
 _COVER = re.compile(r"/issues/(\d{4}-\d{2}-\d{2})/cover\.jpg")
+_LOC = re.compile(r"<loc>\s*([^<]*?)\s*</loc>")
 _RAW_SEGMENTS = {"articles", "series"}
 
 
@@ -100,6 +102,12 @@ def _check_issues(dist: Path, issues: Path | None, full_edition: bool) -> list[s
             page = issues_dist / md.parent.name / "full" / "index.html"
             if not page.is_file():
                 problems.append(f"missing Full Text Edition page for {md.parent.name}: {page}")
+    sitemap = dist / "sitemap.xml"
+    if sitemap.is_file():
+        for loc in _LOC.findall(sitemap.read_text(encoding="utf-8")):
+            path = urlsplit(unescape(loc)).path or "/"
+            if not _resolves(dist, dist / "index.html", path):
+                problems.append(f"broken sitemap entry {loc!r}")
     for path in sorted(dist.rglob("*")):
         if path.is_file() and path.suffix.lower() in {".pdf", ".md"}:
             problems.append(f"download file in dist: {path.relative_to(dist).as_posix()}")

@@ -103,7 +103,8 @@ def test_broken_internal_link_flagged(tmp_path):
 
 def test_full_edition_absent_by_default(tmp_path):
     c, d, i = _site(tmp_path, with_full=True)
-    assert any("full" in p for p in _run(c, d, i))
+    full = d / "issues" / "2026-01-03" / "full"
+    assert _run(c, d, i) == [f"Full Text Edition published without --full-edition: {full}"]
 
 
 def test_full_edition_present_when_flag_given(tmp_path):
@@ -130,3 +131,15 @@ def test_front_matter_and_undefined_flagged(tmp_path):
     problems = _run(c, d, i)
     assert any("front matter" in p for p in problems)
     assert any("undefined" in p for p in problems)
+
+
+def test_sitemap_entry_without_page_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "sitemap.xml").write_text(
+        "<urlset><url><loc>https://x.test/</loc></url>"
+        "<url><loc>https://x.test/issues/2026-01-03/full/</loc></url></urlset>", encoding="utf-8")
+    problems = _run(c, d, i)
+    assert len(problems) == 1 and "broken sitemap entry" in problems[0] and "/full/" in problems[0]
+    (d / "sitemap.xml").write_text(
+        "<urlset><url><loc>https://x.test/issues/2026-01-03/</loc></url></urlset>", encoding="utf-8")
+    assert _run(c, d, i) == []

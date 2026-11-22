@@ -3,11 +3,12 @@ from pathlib import Path
 
 import pytest
 
-from scripts.issue import load_series, match_series
+from scripts.issue import Series, match_series
 
 ROOT = Path(__file__).resolve().parent.parent
-CASES = json.loads((ROOT / "tests" / "fixtures" / "series_cases.json").read_text(encoding="utf-8"))
-SERIES = load_series(ROOT / "config" / "series.yaml")
+FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "series_cases.json").read_text(encoding="utf-8"))
+CASES = FIXTURE["cases"]
+SERIES = [Series(**s) for s in FIXTURE["series"]]
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: repr(c["title"]))

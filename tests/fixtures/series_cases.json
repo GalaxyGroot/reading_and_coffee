@@ -1,14 +1,30 @@
-[
-  {"title": "Politics", "expected_slugs": ["the-world-this-week"]},
-  {"title": "BUSINESS", "expected_slugs": ["the-world-this-week"]},
-  {"title": "  business  ", "expected_slugs": ["the-world-this-week"]},
-  {"title": "The world this week", "expected_slugs": ["the-world-this-week"]},
-  {"title": "The world this week: Politics", "expected_slugs": ["the-world-this-week"]},
-  {"title": "THE WORLD THIS WEEK", "expected_slugs": ["the-world-this-week"]},
-  {"title": "KAL's cartoon", "expected_slugs": []},
-  {"title": "KAL’s cartoon", "expected_slugs": []},
-  {"title": "kal’s CARTOON", "expected_slugs": []},
-  {"title": "Politics and money", "expected_slugs": []},
-  {"title": "Leaders", "expected_slugs": []},
-  {"title": "", "expected_slugs": []}
-]
+{
+  "series": [
+    {"slug": "the-world-this-week", "name": "The world this week",
+     "titles": ["Politics", "Business"],
+     "title_prefixes": ["The world this week"],
+     "exclude_titles": ["KAL's cartoon", "KAL’s cartoon", "The world this week: cartoon"]},
+    {"slug": "briefing", "name": "Briefing",
+     "titles": ["Business", "Strasse"],
+     "title_prefixes": ["The world this week: B"],
+     "exclude_titles": []}
+  ],
+  "cases": [
+    {"title": "Politics", "expected_slugs": ["the-world-this-week"]},
+    {"title": "BUSINESS", "expected_slugs": ["the-world-this-week", "briefing"]},
+    {"title": "  business  ", "expected_slugs": ["the-world-this-week", "briefing"]},
+    {"title": "The world this week", "expected_slugs": ["the-world-this-week"]},
+    {"title": "The world this week: Politics", "expected_slugs": ["the-world-this-week"]},
+    {"title": "The world this week: Business", "expected_slugs": ["the-world-this-week", "briefing"]},
+    {"title": "THE WORLD THIS WEEK", "expected_slugs": ["the-world-this-week"]},
+    {"title": "The world this week: cartoon", "expected_slugs": []},
+    {"title": "KAL's cartoon", "expected_slugs": []},
+    {"title": "KAL’s cartoon", "expected_slugs": []},
+    {"title": "kal’s CARTOON", "expected_slugs": []},
+    {"title": "Politics and money", "expected_slugs": []},
+    {"title": "Straße", "expected_slugs": ["briefing"]},
+    {"title": "STRASSE", "expected_slugs": ["briefing"]},
+    {"title": "Leaders", "expected_slugs": []},
+    {"title": "", "expected_slugs": []}
+  ]
+}
