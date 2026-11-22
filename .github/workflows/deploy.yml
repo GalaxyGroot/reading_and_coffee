@@ -1,8 +1,8 @@
 name: Deploy
 
+# Manual/backup deploy path only. Cloudflare's own Git build is the deployer for pushes to main;
+# this workflow needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

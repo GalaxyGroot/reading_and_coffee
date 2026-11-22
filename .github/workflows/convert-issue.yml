@@ -11,9 +11,13 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: convert-issue
+  cancel-in-progress: false
+
 jobs:
   convert:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -53,4 +57,5 @@ jobs:
             exit 0
           fi
           git commit -m "data: add issue $ISSUE_DATE" -- "issues/$ISSUE_DATE"
+          git pull --rebase origin main
           git push origin HEAD:main

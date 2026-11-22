@@ -36,9 +36,24 @@ def test_no_secrets():
 
 def test_main_only_and_timeout():
     job = next(iter(DOC["jobs"].values()))
-    assert job["if"] == "github.ref == 'refs/heads/main'"
+    assert "github.ref == 'refs/heads/main'" in job["if"]
     assert job["timeout-minutes"] == 20
 
 
 def test_source_repo_not_in_workflow():
     assert "Monkfishare" not in TEXT
+
+
+def test_private_repo_guard():
+    job = next(iter(DOC["jobs"].values()))
+    assert "github.event.repository.private" in job["if"]
+
+
+def test_concurrency_serialises_runs():
+    assert DOC["concurrency"] == {"group": "convert-issue", "cancel-in-progress": False}
+
+
+def test_pull_rebase_precedes_push():
+    commit = next(r for r in _runs() if "git push" in r)
+    assert "git pull --rebase origin main" in commit
+    assert commit.index("pull --rebase") < commit.index("git push")

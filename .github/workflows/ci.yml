@@ -30,5 +30,8 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Site unit tests
+        working-directory: site
+        run: npm test
       - name: Check built site
         run: python scripts/check_site.py
