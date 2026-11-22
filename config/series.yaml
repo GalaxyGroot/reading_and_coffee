@@ -7,3 +7,12 @@ series:
     titles: ["Politics", "Business"]
     title_prefixes: ["The world this week"]
     exclude_titles: ["KAL's cartoon", "KAL’s cartoon"]
+  # The cover story of each issue (usually the Leader plus the Briefing that match the cover).
+  # It cannot be found from the PDF automatically, so list its article titles per issue.
+  # A new issue with no entry here gets an empty cover-story series in the Convert issue log.
+  - slug: cover-story
+    name: Cover story
+    issues:
+      "2026-11-14":
+        - "Why you should expect an AI crash"
+        - "Can the AI boom make enough money to sustain itself?"

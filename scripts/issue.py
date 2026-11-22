@@ -30,6 +30,8 @@ class Series:
     titles: list[str] = field(default_factory=list)
     title_prefixes: list[str] = field(default_factory=list)
     exclude_titles: list[str] = field(default_factory=list)
+    # Per-issue picks, e.g. the cover story: {"2026-11-14": ["Title one", "Title two"]}
+    issue_titles: dict[str, list[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -55,7 +57,22 @@ def load_series(path: Path) -> list[Series]:
         out.append(Series(str(e["slug"]), str(e["name"]),
                           [str(t) for t in e.get("titles") or []],
                           [str(t) for t in e.get("title_prefixes") or []],
-                          [str(t) for t in e.get("exclude_titles") or []]))
+                          [str(t) for t in e.get("exclude_titles") or []],
+                          _issue_titles(e.get("issues"), path)))
+    return out
+
+
+def _issue_titles(raw, path) -> dict[str, list[str]]:
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise IssueError(f"{path}: 'issues' must map an issue date to a list of titles")
+    out = {}
+    for key, titles in raw.items():
+        date = str(key)  # YAML may read an unquoted 2026-11-14 as a date
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or not isinstance(titles, list):
+            raise IssueError(f"{path}: 'issues' entries must be YYYY-MM-DD: [titles]")
+        out[date] = [str(t) for t in titles]
     return out
 
 
@@ -63,13 +80,14 @@ def _norm(text: str) -> str:
     return " ".join(text.replace("’", "'").replace("‘", "'").casefold().split())
 
 
-def match_series(title: str, series: list[Series]) -> list[str]:
+def match_series(title: str, series: list[Series], issue_date: str | None = None) -> list[str]:
     t = _norm(title)
     slugs = []
     for s in series:
         if t in {_norm(x) for x in s.exclude_titles}:
             continue
-        if t in {_norm(x) for x in s.titles} or any(
+        if t in {_norm(x) for x in s.titles} or t in {
+                _norm(x) for x in s.issue_titles.get(issue_date or "", [])} or any(
                 t.startswith(_norm(p)) for p in s.title_prefixes if _norm(p)):
             slugs.append(s.slug)
     return slugs
@@ -101,7 +119,7 @@ def _build(pdf_path: Path, cover_path: Path, issue_date: str, series: list[Serie
         body = _FRONT.sub("", text, count=1).strip()
         body = _IMG.sub(lambda m: f"![](articles/attachments/{m.group(1)})", body)
         parts.append(f"## {art.title}\n\n{body}\n")
-        for slug in match_series(art.title, series):
+        for slug in match_series(art.title, series, issue_date):
             members[slug].append(art)
             sdir = dest / "series" / slug
             sdir.mkdir(parents=True, exist_ok=True)

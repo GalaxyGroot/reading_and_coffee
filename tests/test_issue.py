@@ -182,3 +182,32 @@ def test_rerun_keeps_reviewed_headlines(synthetic_pdf, cover, series_cfg, tmp_pa
     build_issue(synthetic_pdf, cover, DATE, out, series_cfg)
     assert (out / DATE / "headlines.md").read_text(encoding="utf-8") == "reviewed"
     assert (out / DATE / "headlines_images" / "m.png").read_bytes() == b"png"
+
+
+def test_per_issue_titles_match_only_for_that_issue(tmp_path):
+    cfg = tmp_path / "s.yaml"
+    cfg.write_text(
+        "series:\n  - slug: cover-story\n    name: Cover story\n    issues:\n"
+        "      2026-11-14:\n        - Why you should expect an AI crash\n", encoding="utf-8")
+    s = load_series(cfg)  # the unquoted YAML date key must still work
+    assert s[0].issue_titles == {"2026-11-14": ["Why you should expect an AI crash"]}
+    assert match_series("why you should expect an AI crash", s, "2026-11-14") == ["cover-story"]
+    assert match_series("why you should expect an AI crash", s, "2026-11-21") == []
+    assert match_series("why you should expect an AI crash", s) == []
+
+
+def test_bad_issues_mapping_rejected(tmp_path):
+    cfg = tmp_path / "s.yaml"
+    cfg.write_text("series:\n  - slug: c\n    name: C\n    issues:\n      soon: [A]\n", encoding="utf-8")
+    with pytest.raises(IssueError):
+        load_series(cfg)
+    cfg.write_text("series:\n  - slug: c\n    name: C\n    issues: [A]\n", encoding="utf-8")
+    with pytest.raises(IssueError):
+        load_series(cfg)
+
+
+def test_repo_config_has_cover_story_for_2026_11_14():
+    from scripts.issue import load_series as ls
+    from pathlib import Path
+    s = ls(Path(__file__).resolve().parent.parent / "config" / "series.yaml")
+    assert match_series("Why you should expect an AI crash", s, "2026-11-14") == ["cover-story"]

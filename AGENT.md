@@ -42,7 +42,7 @@ Rules:
 
 ### Pipeline
 1. **Issue build, no AI (GitHub Actions workflow "Convert issue").** Input `issue_date`. It fetches the source PDF and cover, converts the PDF with **PyMuPDF** (one Markdown file per article, images extracted), and builds `issues/<date>/` (cover, articles, `full.md`, per-series copies, `meta.json`), then commits it to `main`. `issues/` is **raw storage** and is never published by the site as articles. No tokens or secrets.
-2. **Series import (local).** `run --from-dir issues/<date>/series/<slug> --issue-date <date>` imports a series into the vault. **AI analysis** is the only stage that uses AI (takeaways, key points, background, mind tree, questions) and runs **locally**. `run` also draws the mind tree as a PNG (every node in its own box); the note shows only that image, no text outline.
+2. **Series import (local).** Series are defined in `config/series.yaml`: "The world this week" (Politics, Business) and "Cover story" (the cover article(s) of each issue, which cannot be detected from the PDF, so list their titles per issue under `issues:`). `run --from-dir issues/<date>/series/<slug> --issue-date <date>` imports a series into the vault. **AI analysis** is the only stage that uses AI (takeaways, key points, background, mind tree, questions) and runs **locally**. `run` also draws the mind tree as a PNG (every node in its own box); the note shows only that image, no text outline.
 3. **Render.** Templates in `scenes/` turn article Markdown + analysis JSON into the final notes. Output is **Markdown and JSON**.
 
 ### AI configuration

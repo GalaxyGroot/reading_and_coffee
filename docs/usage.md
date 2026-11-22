@@ -12,6 +12,7 @@
 4. Review the notes in Obsidian (`<vault>/2026-11-14/`). A note is analysis only: Takeaways, Key Points, Background, Mind Tree, Questions. Each note embeds its mind tree PNG (`<vault>/attachments/<date>_<slug>-mindtree.png`, drawn by `run`).
 5. Optional: `python -m scripts.cli render 2026-11-14/<slug> --scene wechat` (or `zsxq`), then try the Obsidian plugins (see [publishing.md](publishing.md)).
 6. `python -m scripts.cli approve 2026-11-14/<slug>`, then commit and push to `main`.
+6b. Each issue's cover story: add its article titles under the `cover-story` series in `config/series.yaml` (key = issue date), run Convert issue (its log shows the cover-story count), then analyze `issues/<date>/series/cover-story` like any series. It appears in the `headlines` picker as its own group.
 7. On the site: the home page shows the issue cover, the issue page lists approved articles, and Weekly headlines shows `issues/<date>/headlines.md`. The Full Text Edition appears for every issue that has `issues/<date>/full.md` (see [deploy.md](deploy.md)).
 
 Flags when redoing work: `--reanalyze` re-runs the model for the selected articles and does not touch notes. `--overwrite-notes` overwrites the selected articles' vault notes, analysis JSON and attachments, so any review edits in that note are lost. The mind tree PNG is written without `--overwrite-notes`, but an existing note only embeds it when `--overwrite-notes` is given.

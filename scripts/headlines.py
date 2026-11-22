@@ -75,7 +75,7 @@ def find_notes(vault: Path, issue_date: str, series: list[Series]) -> list[Note]
         title = data.get("title")
         if not isinstance(title, str) or not title.strip():
             raise HeadlinesError(f"{path}: front matter field 'title' must be a non-empty string")
-        slugs = match_series(title, series)
+        slugs = match_series(title, series, issue_date)
         if not slugs:
             continue
         if data.get("id") != f"{issue_date}/{path.stem}":
