@@ -8,8 +8,13 @@
   },
   "series": {
     "the-world-this-week": [
-      "politics",
-      "business"
+      "business",
+      "politics"
+    ],
+    "cover-story": [
+      "can-the-ai-boom-make-enough-money-to-sustain-itself-2",
+      "can-the-ai-boom-make-enough-money-to-sustain-itself",
+      "why-you-should-expect-an-ai-crash"
     ]
   }
 }

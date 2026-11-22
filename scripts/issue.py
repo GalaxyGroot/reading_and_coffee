@@ -19,6 +19,9 @@ _FRONT = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n", re.DOTALL)
 _IMG = re.compile(r"!\[\]\(attachments/([^)\s]+)\)")
 
 
+_FRONT_BLOCK = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
+
+
 class IssueError(Exception):
     """Expected failure; the message is safe to print."""
 
@@ -146,6 +149,51 @@ def _carry_over_headlines(old: Path, new: Path) -> None:
         shutil.copyfile(old / HEADLINES_FILE, new / HEADLINES_FILE)
     if (old / HEADLINES_IMAGES).is_dir():
         shutil.copytree(old / HEADLINES_IMAGES, new / HEADLINES_IMAGES)
+
+
+def rebuild_series(issue_dir: Path, series: list[Series]) -> IssueResult:
+    """Re-derive issues/<date>/series/ and meta.json's series list from the issue's own articles/.
+
+    Use it after editing config/series.yaml (for example a new cover story) without the PDF.
+    Nothing else in the issue folder (cover, full.md, headlines.md) is touched.
+    """
+    issue_dir = Path(issue_dir)
+    issue_date = issue_dir.name
+    arts_dir = issue_dir / "articles"
+    meta_path = issue_dir / "meta.json"
+    if not arts_dir.is_dir() or not meta_path.is_file():
+        raise IssueError(f"{issue_dir} is not a converted issue folder (articles/ or meta.json missing)")
+    stage = Path(tempfile.mkdtemp(prefix=".series.new-", dir=issue_dir))
+    members: dict[str, list[str]] = {s.slug: [] for s in series}
+    try:
+        for md in sorted(arts_dir.glob("*.md")):
+            text = md.read_text(encoding="utf-8")
+            m = _FRONT_BLOCK.match(text)
+            title = (yaml.safe_load(m.group(1)) or {}).get("title") if m else None
+            if not isinstance(title, str):
+                continue
+            for slug in match_series(title, series, issue_date):
+                members[slug].append(md.stem)
+                sdir = stage / slug
+                sdir.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(md, sdir / md.name)
+                for name in dict.fromkeys(_IMG.findall(text)):
+                    src = arts_dir / "attachments" / name
+                    if src.is_file():
+                        (sdir / "attachments").mkdir(exist_ok=True)
+                        shutil.copyfile(src, sdir / "attachments" / name)
+        final, backup = issue_dir / "series", issue_dir / ".series.old"
+        shutil.rmtree(backup, ignore_errors=True)
+        if final.exists():
+            os.replace(final, backup)
+        os.replace(stage, final)
+        shutil.rmtree(backup, ignore_errors=True)
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["series"] = members
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return IssueResult(meta.get("article_count", 0), {k: len(v) for k, v in members.items()})
 
 
 def build_issue(pdf_path: Path, cover_path: Path, issue_date: str, out_root: Path,

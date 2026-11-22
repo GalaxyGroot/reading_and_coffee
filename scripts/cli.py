@@ -16,7 +16,7 @@ from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, ana
                              make_client)
 from scripts.headlines import (HeadlinesError, choose, find_notes, parse_selection,
                                write_headlines)
-from scripts.issue import IssueError, build_issue, load_series
+from scripts.issue import IssueError, build_issue, load_series, rebuild_series
 from scripts.mindtree import mindtree_filename, render_mindtree
 from scripts.pdf_to_md import Article, convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
@@ -381,6 +381,17 @@ def _ask(prompt: str) -> str:
         raise CliError("no input available; pass --pick (e.g. --pick all) and --yes") from None
 
 
+def cmd_series(args) -> int:
+    """Rebuild issues/<date>/series from the issue's articles (after editing config/series.yaml)."""
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid issue date {args.issue_date!r}; expected YYYY-MM-DD")
+    result = rebuild_series(args.repo / "issues" / args.issue_date, load_series(args.series))
+    for slug, count in sorted(result.series_counts.items()):
+        print(f"series {slug}: {count} article(s)" + ("  <- none matched; check config/series.yaml" if count == 0 else ""))
+    print(f"Next: git add issues/{args.issue_date}, commit and push.")
+    return 0
+
+
 def cmd_headlines(args) -> int:
     """Ask which reviewed series notes to include, then write issues/<date>/headlines.md."""
     series = load_series(args.series)
@@ -475,6 +486,10 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     a.add_argument("--repo", type=Path, default=REPO_ROOT)
     a.add_argument("--force", action="store_true", help="overwrite an existing approved article")
+    se = sub.add_parser("series", help="rebuild issues/<date>/series from the issue's articles (no PDF)")
+    se.add_argument("issue_date", metavar="YYYY-MM-DD")
+    se.add_argument("--repo", type=Path, default=REPO_ROOT)
+    se.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
     hl = sub.add_parser("headlines", help="pick reviewed series notes and write issues/<date>/headlines.md")
     hl.add_argument("issue_date", metavar="YYYY-MM-DD")
     hl.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -505,6 +520,8 @@ def main(argv=None, client=None) -> int:
             return cmd_issue(args)
         if args.cmd == "render":
             return cmd_render(args)
+        if args.cmd == "series":
+            return cmd_series(args)
         if args.cmd == "headlines":
             return cmd_headlines(args)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)

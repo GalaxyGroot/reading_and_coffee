@@ -211,3 +211,42 @@ def test_repo_config_has_cover_story_for_2026_11_14():
     from pathlib import Path
     s = ls(Path(__file__).resolve().parent.parent / "config" / "series.yaml")
     assert match_series("Why you should expect an AI crash", s, "2026-11-14") == ["cover-story"]
+
+
+def test_rebuild_series_from_existing_articles(synthetic_pdf, cover, series_cfg, tmp_path):
+    from scripts.issue import rebuild_series
+    out = tmp_path / "issues"
+    build_issue(synthetic_pdf, cover, DATE, out, series_cfg)
+    issue_dir = out / DATE
+    (issue_dir / "headlines.md").write_text("keep", encoding="utf-8")
+    (issue_dir / "series" / "tea" / "old.md").write_text("stale", encoding="utf-8")
+    title = next(p for p in (issue_dir / "series" / "tea").glob("*.md") if p.name != "old.md").stem
+    # a new series that picks that article for this issue only
+    cfg = write_series(tmp_path, [{"slug": "pick", "name": "Pick", "issues": {DATE: [_title_of(issue_dir, title)]}}])
+    result = rebuild_series(issue_dir, load_series(cfg))
+    assert result.series_counts == {"pick": 1}
+    assert (issue_dir / "series" / "pick" / f"{title}.md").is_file()
+    assert not (issue_dir / "series" / "tea").exists()  # old series folders are replaced
+    assert (issue_dir / "headlines.md").read_text(encoding="utf-8") == "keep"
+    meta = json.loads((issue_dir / "meta.json").read_text(encoding="utf-8"))
+    assert meta["series"] == {"pick": [title]}
+    assert sorted(p.name for p in issue_dir.iterdir() if p.name.startswith(".")) == []
+
+
+def _title_of(issue_dir, stem):
+    import re
+    text = (issue_dir / "articles" / f"{stem}.md").read_text(encoding="utf-8")
+    return re.search(r"^title: (.*)$", text, re.M).group(1).strip("'\"")
+
+
+def test_rebuild_series_rejects_non_issue_folder(tmp_path, series_cfg):
+    from scripts.issue import rebuild_series
+    with pytest.raises(IssueError):
+        rebuild_series(tmp_path, load_series(series_cfg))
+
+
+def test_cli_series_command(synthetic_pdf, cover, series_cfg, tmp_path, capsys):
+    build_issue(synthetic_pdf, cover, DATE, tmp_path / "issues", series_cfg)
+    assert main(["series", DATE, "--repo", str(tmp_path), "--series", str(series_cfg)]) == 0
+    assert "series tea:" in capsys.readouterr().out
+    assert main(["series", "2026-01-01", "--repo", str(tmp_path), "--series", str(series_cfg)]) == 1
