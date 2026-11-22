@@ -40,3 +40,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Issue loader](../site/src/lib/issues.ts) - site data layer for issues, approved articles and series groups
 - [Sample issue](../issues/2026-01-03/meta.json) - invented sample issue (cover, meta, full.md) so the site always builds
 - [Notice](../NOTICE.md) - reader CSS and JS adapted from the economist-zh-archive reference site (no license file; owner accepted 2026-11-21)
+- [Mind tree renderer](../scripts/mindtree.py) - draws the analysis mind tree as a PNG (matplotlib); `cli run` writes it to the vault attachments

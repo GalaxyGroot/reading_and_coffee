@@ -19,7 +19,9 @@
 
 ## Mind Tree
 
-{% for line in mind_tree %}{{ "  " * line.depth }}- {{ line.label }}
+{% if mindtree_image %}![[attachments/{{ mindtree_image }}]]
+
+{% endif %}{% for line in mind_tree %}{{ "  " * line.depth }}- {{ line.label }}
 {% endfor %}
 ## Questions
 

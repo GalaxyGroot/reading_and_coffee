@@ -15,6 +15,7 @@ from scripts.ai_config import AIConfig, ConfigError, load_ai_config
 from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, analyze_article,
                              make_client)
 from scripts.issue import IssueError, build_issue
+from scripts.mindtree import mindtree_filename, render_mindtree
 from scripts.pdf_to_md import Article, convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
 from scripts.source import SourceError, fetch_issue
@@ -90,6 +91,17 @@ def _convert_and_report(pdf: Path, out_dir: Path, issue_date: str):
         hint = "; the PDF may be scanned (OCR it first)" if pages else ""
         raise CliError(f"no articles found in {pdf}{hint}")
     return result
+
+
+def _mindtree_png(analysis: dict, art, slug: str, issue_date: str):
+    """Render the mind tree to PNG bytes; a failure is a warning, never a failed article."""
+    try:
+        with tempfile.TemporaryDirectory(prefix="mindtree-") as tmp:
+            out = render_mindtree(analysis["mind_tree"], art.title, Path(tmp) / "t.png")
+            return mindtree_filename(issue_date, slug), out.read_bytes()
+    except Exception as e:  # noqa: BLE001 - the note is still useful without the picture
+        print(f"warning: {art.id}: mind tree PNG skipped ({type(e).__name__}: {e})", file=sys.stderr)
+        return None, None
 
 
 def _body_chars(path: Path) -> int:
@@ -217,6 +229,14 @@ def _analyze_and_write(articles, errors, args, cfg, client) -> int:
             failed += 1
             print(f"error: {art.id}: {e}", file=sys.stderr)
             continue
+        png_name, png_bytes = _mindtree_png(analysis, art, slug, args.issue_date)
+        png_dest = vault / "attachments" / png_name if png_name else None
+        if (png_dest is not None and png_dest.is_file() and png_dest.read_bytes() != png_bytes
+                and not args.overwrite_notes):
+            failed += 1
+            print(f"error: {art.id}: attachment {png_name} already exists in the vault "
+                  "with different content (use --overwrite-notes to overwrite)", file=sys.stderr)
+            continue
         collision = next((img for img in art.images
                           if (vault / "attachments" / img.name).is_file()
                           and (vault / "attachments" / img.name).read_bytes() != img.read_bytes()),
@@ -232,14 +252,19 @@ def _analyze_and_write(articles, errors, args, cfg, client) -> int:
             dest = vault / "attachments" / img.name
             if not dest.exists() or (args.overwrite_notes and dest.read_bytes() != img.read_bytes()):
                 shutil.copyfile(img, dest)
+        if png_dest is not None and (not png_dest.is_file() or png_dest.read_bytes() != png_bytes):
+            png_dest.write_bytes(png_bytes)
         note = out_dir / f"{slug}.md"
         if not analysis_path(note).exists() or (args.overwrite_notes or not note.exists()):
             shutil.copyfile(analysis_path(art.path), analysis_path(note))
         if note.exists() and not args.overwrite_notes:
             print(f"kept existing note (use --overwrite-notes to overwrite): {note}")
+            if png_name and png_name not in note.read_text(encoding="utf-8"):
+                print(f"mind tree PNG written to {png_dest}; --overwrite-notes is needed "
+                      "for the note to embed it")
             continue
         md = art.path.read_text(encoding="utf-8")
-        _write_text_atomic(note, render_note(md, _front_matter(md), analysis))
+        _write_text_atomic(note, render_note(md, _front_matter(md), analysis, mindtree_image=png_name))
         print(f"wrote {note}")
     if failed:
         print(f"error: {failed} of {len(selected) + len(errors)} articles failed", file=sys.stderr)

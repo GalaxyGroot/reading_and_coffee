@@ -52,7 +52,8 @@ def _body(article_md: str, scene: str) -> str:
     return _plain_links(_IMAGE.sub(lambda m: f"![]({m.group(1)})", body))
 
 
-def render_note(article_md: str, front_matter: dict, analysis: dict, scene: str = "vault") -> str:
+def render_note(article_md: str, front_matter: dict, analysis: dict, scene: str = "vault",
+                mindtree_image: str | None = None) -> str:
     if scene not in SCENES:
         raise ValueError(f"unknown scene {scene!r}; valid: {sorted(SCENES)}")
     lines = lambda key: [_inline(t, scene) for t in analysis[key]]  # noqa: E731
@@ -60,7 +61,8 @@ def render_note(article_md: str, front_matter: dict, analysis: dict, scene: str 
         front_matter_yaml=yaml.safe_dump(front_matter, allow_unicode=True, sort_keys=False),
         takeaways=lines("takeaways"), key_points=lines("key_points"),
         background=lines("background"), questions=lines("questions"),
-        mind_tree=_tree(analysis["mind_tree"], scene), body=_body(article_md, scene))
+        mind_tree=_tree(analysis["mind_tree"], scene), mindtree_image=mindtree_image,
+        body=_body(article_md, scene))
 
 
 def scene_from_note(note_md: str, scene: str) -> str:

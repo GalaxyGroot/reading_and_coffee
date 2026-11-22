@@ -93,7 +93,8 @@ def test_approve_copies_into_content(env):
     assert (target / "index.md").read_bytes() == vnote.read_bytes()
     saved = json.loads((target / "analysis.json").read_text(encoding="utf-8"))
     assert len(saved.pop("source_sha256")) == 64 and saved == GOOD
-    assert not (target / "attachments").exists()  # this article embeds no images
+    assert [p.name for p in (target / "attachments").iterdir()] == [  # only the mind tree
+        f"{DATE}_tea-and-sympathy-mindtree.png"]
 
 
 def test_approve_copies_referenced_images(env):

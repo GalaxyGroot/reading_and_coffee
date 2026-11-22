@@ -8,6 +8,7 @@ dependencies = [
     "pyyaml",
     "jsonschema",
     "jinja2",
+    "matplotlib",
     "pytest",
 ]
 
