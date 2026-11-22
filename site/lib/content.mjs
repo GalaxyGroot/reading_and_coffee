@@ -1,12 +1,11 @@
-// Site data: approved articles (content/), issues (issues/ metadata + cover only) and series groups.
+// Site data: approved articles and Weekly headlines (content/), issues (issues/ metadata + cover only).
 // Raw issue text (issues/<date>/articles, series) is never read; only full.md, and only
 // when the two-key guard is on.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, posix, relative } from "node:path";
 import { parse } from "yaml";
-import { contentDir, fullEdition, issuesDir, seriesConfig } from "./paths.mjs";
+import { contentDir, fullEdition, issuesDir } from "./paths.mjs";
 import { parseFrontMatter, renderMarkdown } from "./markdown.mjs";
-import { loadSeries, matchSeries } from "./series.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const REQUIRED = ["title", "section", "issue_date", "id"];
@@ -86,17 +85,29 @@ export function groupBySection(articles) {
   return [...map.entries()];
 }
 
-/** Approved articles grouped by series (config order); empty series are dropped. */
-export function seriesGroups(articles, series) {
-  return series
-    .map((s) => ({ series: s, items: articles.filter((a) => matchSeries(a.title, [s]).length > 0) }))
-    .filter((g) => g.items.length > 0);
+/** content/<date>/headlines.md (written by `python -m scripts.cli headlines`), or null. */
+export function loadHeadlines(date) {
+  const dir = join(contentDir, date);
+  const file = join(dir, "headlines.md");
+  if (!existsSync(file)) return null;
+  const { data, body } = parseFrontMatter(readFileSync(file, "utf-8"), parse);
+  const articles = Array.isArray(data.articles) ? data.articles.map(String) : [];
+  const rendered = renderMarkdown(body, {
+    baseDir: dir,
+    root: dir,
+    // The page is /issues/<date>/headlines/, so images sit under it.
+    place: (abs) => {
+      const rel = relative(dir, abs).split("\\").join("/");
+      return { src: rel, to: posix.join("issues", date, "headlines", rel) };
+    },
+  });
+  return { ...rendered, articleCount: articles.length };
 }
 
 export function loadSite() {
   const articles = loadArticles();
-  const series = loadSeries(seriesConfig);
   const dates = new Set(articles.map((a) => a.issueDate).filter((d) => DATE.test(d)));
+  for (const d of dirs(contentDir)) if (DATE.test(d) && existsSync(join(contentDir, d, "headlines.md"))) dates.add(d);
   for (const d of dirs(issuesDir)) if (DATE.test(d) && existsSync(join(issuesDir, d, "meta.json"))) dates.add(d);
   const issues = [...dates].sort((a, b) => b.localeCompare(a)).map((date) => {
     const mine = articles.filter((a) => a.issueDate === date).sort((x, y) => x.id.localeCompare(y.id));
@@ -105,9 +116,9 @@ export function loadSite() {
       date,
       hasCover: existsSync(join(issuesDir, date, "cover.jpg")),
       articles: mine,
-      groups: seriesGroups(mine, series),
+      headlines: loadHeadlines(date),
       full,
     };
   });
-  return { articles, issues, series };
+  return { articles, issues };
 }

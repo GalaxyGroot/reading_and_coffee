@@ -50,6 +50,10 @@ for (const issue of site.issues) {
   write(`issues/${issue.date}/headlines/index.html`, headlinesPage(issue));
   pages.push(`/issues/${issue.date}/`, `/issues/${issue.date}/headlines/`);
   if (issue.hasCover) copy(join(issuesDir, issue.date, "cover.jpg"), `issues/${issue.date}/cover.jpg`);
+  if (issue.headlines) {
+    place(issue.headlines.assets);
+    warnings.push(...issue.headlines.warnings.map((w) => `${issue.date} headlines: ${w}`));
+  }
   if (issue.full) {
     write(`issues/${issue.date}/full/index.html`, fullPage(issue));
     pages.push(`/issues/${issue.date}/full/`);

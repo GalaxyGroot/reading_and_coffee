@@ -37,6 +37,7 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Source fetcher](../scripts/source.py) - `cli fetch` downloads PDF and cover (https only, size cap, magic-byte checks)
 - [Series match cases](../tests/fixtures/series_cases.json) - shared fixture keeping Python and Node series matching aligned
 - [Series matcher (Node)](../site/lib/series.mjs) - site-side port of `match_series`; tested by `site/test/series.test.mjs`
+- [Headlines combiner](../scripts/headlines.py) - `headlines <date>` joins reviewed series notes from the vault into `content/<date>/headlines.md`
 - [Site data loader](../site/lib/content.mjs) - issues, approved articles, series groups and the flag-gated full text
 - [Markdown renderer](../site/lib/markdown.mjs) - markdown-it with Obsidian image embeds resolved and copied into `dist`
 - [Sample issue](../issues/2026-01-03/meta.json) - invented sample issue (cover, meta, full.md) so the site always builds

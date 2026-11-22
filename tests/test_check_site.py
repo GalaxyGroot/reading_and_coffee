@@ -169,3 +169,31 @@ def test_sitemap_entry_without_page_flagged(tmp_path):
     (d / "sitemap.xml").write_text(
         "<urlset><url><loc>https://x.test/issues/2026-01-03/</loc></url></urlset>", encoding="utf-8")
     assert _run(c, d, i) == []
+
+
+# --- Weekly headlines ---
+
+def _headlines_site(tmp_path, html):
+    c, d = _content(tmp_path), tmp_path / "dist"
+    _page(d, "<title>Article A</title><h2>Takeaways</h2>")
+    (c / "2026-01-03" / "headlines.md").write_text("## A\n")
+    if html is not None:
+        p = d / "issues" / "2026-01-03" / "headlines"
+        p.mkdir(parents=True)
+        (p / "index.html").write_text(html, encoding="utf-8")
+    return c, d
+
+
+def test_headlines_page_ok(tmp_path):
+    c, d = _headlines_site(tmp_path, "<title>H</title><h3>Takeaways</h3>")
+    assert check(c, d) == []
+
+
+def test_headlines_page_missing(tmp_path):
+    c, d = _headlines_site(tmp_path, None)
+    assert any("missing Weekly headlines page" in p for p in check(c, d))
+
+
+def test_headlines_page_without_takeaways(tmp_path):
+    c, d = _headlines_site(tmp_path, "<title>H</title><h3>Key Points</h3>")
+    assert any("no Takeaways heading" in p for p in check(c, d))

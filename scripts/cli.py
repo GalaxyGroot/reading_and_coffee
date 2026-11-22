@@ -14,7 +14,8 @@ import yaml
 from scripts.ai_config import AIConfig, ConfigError, load_ai_config
 from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, analyze_article,
                              make_client)
-from scripts.issue import IssueError, build_issue
+from scripts.headlines import HeadlinesError, write_headlines
+from scripts.issue import IssueError, build_issue, load_series
 from scripts.mindtree import mindtree_filename, render_mindtree
 from scripts.pdf_to_md import Article, convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
@@ -372,6 +373,14 @@ def cmd_approve(args) -> int:
     return 0
 
 
+def cmd_headlines(args) -> int:
+    """Combine the reviewed series notes of one issue into content/<date>/headlines.md."""
+    series = load_series(args.series)
+    dest = write_headlines(args.vault, args.repo, args.issue_date, series)
+    print(f"wrote {dest}")
+    return 0
+
+
 def cmd_render(args) -> int:
     """Turn the reviewed vault note itself into the wechat/zsxq file next to it."""
     issue, slug = parse_article_id(args.article_id)
@@ -440,6 +449,11 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     a.add_argument("--repo", type=Path, default=REPO_ROOT)
     a.add_argument("--force", action="store_true", help="overwrite an existing approved article")
+    hl = sub.add_parser("headlines", help="combine reviewed series notes into content/<date>/headlines.md")
+    hl.add_argument("issue_date", metavar="YYYY-MM-DD")
+    hl.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
+    hl.add_argument("--repo", type=Path, default=REPO_ROOT)
+    hl.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
     rn = sub.add_parser("render", help="render a reviewed note for 公众号 (wechat) or 知识星球 (zsxq)")
     rn.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     rn.add_argument("--scene", required=True, choices=sorted(set(SCENES) - {"vault"}))
@@ -461,8 +475,10 @@ def main(argv=None, client=None) -> int:
             return cmd_issue(args)
         if args.cmd == "render":
             return cmd_render(args)
+        if args.cmd == "headlines":
+            return cmd_headlines(args)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)
-    except (CliError, ConfigError) as e:
+    except (CliError, ConfigError, HeadlinesError, IssueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     except Exception as e:  # noqa: BLE001 - last resort: a clean line instead of a traceback

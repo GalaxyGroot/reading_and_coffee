@@ -84,10 +84,15 @@ function layout({ title, description, pathname, body, bodyClass = "", type = "we
 </html>`;
 }
 
+function headlineTitles(issue) {
+  return issue.headlines ? issue.headlines.toc.map((e) => e.label) : [];
+}
+
 function issueDescription(issue) {
-  if (issue.articles.length === 0) return "No approved articles for this issue yet.";
-  const series = issue.groups.map((g) => g.series.name);
-  return `${plural(issue.articles.length, "approved article")}${series.length ? `, including ${series.join(" and ")}` : ""}.`;
+  const parts = [];
+  if (issue.headlines) parts.push(`Weekly headlines: ${headlineTitles(issue).join(" and ")}`);
+  if (issue.articles.length) parts.push(plural(issue.articles.length, "approved article"));
+  return parts.length ? `${parts.join("; ")}.` : "Nothing published for this issue yet.";
 }
 
 function cover(issue, cls, lazy = true) {
@@ -130,7 +135,7 @@ function readerShell({ label, tag, toc, toolbar, html, end }) {
 
 export function homePage({ issues, articles }) {
   const latest = issues[0];
-  const takeawayCount = articles.reduce((n, a) => n + a.takeaways.length, 0);
+  const headlineCount = issues.reduce((n, i) => n + (i.headlines ? i.headlines.articleCount : 0), 0);
   const rows = issues.map((issue, index) => `<article class="archive-row reveal" style="--delay:${index * 45}ms">
     <div class="archive-date"><span>${compactDate(issue.date)}</span><small>${index === 0 ? "LATEST" : `ISSUE ${String(issues.length - index).padStart(2, "0")}`}</small></div>
     <div class="archive-cover">${cover(issue, "archive-thumb")}</div>
@@ -138,10 +143,10 @@ export function homePage({ issues, articles }) {
       <h3><a href="/issues/${issue.date}/">The issue of ${h(formatDate(issue.date))}</a></h3>
       <p>${h(issueDescription(issue))}</p>
     </div>
-    <div class="archive-meta"><span>${plural(issue.articles.length, "article")}</span>${issue.groups.length ? "<span>Weekly headlines</span>" : ""}${issue.full ? "<span>Full text</span>" : ""}</div>
+    <div class="archive-meta">${issue.headlines ? `<span>${plural(issue.headlines.articleCount, "headline article")}</span>` : ""}${issue.articles.length ? `<span>${plural(issue.articles.length, "approved article")}</span>` : ""}${issue.headlines ? "<span>Weekly headlines</span>" : ""}${issue.full ? "<span>Full text</span>" : ""}</div>
     <a class="row-arrow" href="/issues/${issue.date}/" aria-label="Open the issue of ${issue.date}">${icon("arrow")}</a>
   </article>`).join("");
-  const start = latest ? (latest.groups.length ? `/issues/${latest.date}/headlines/` : `/issues/${latest.date}/`) : "/#archive";
+  const start = latest ? (latest.headlines ? `/issues/${latest.date}/headlines/` : `/issues/${latest.date}/`) : "/#archive";
   const body = `<main id="content">
     <section class="hero" data-hero>
       <div class="hero-image" aria-hidden="true"></div>
@@ -158,8 +163,8 @@ export function homePage({ issues, articles }) {
 
     <section class="proof-band" aria-label="Archive at a glance">
       <p><strong>${issues.length}</strong><span>issues filed</span></p>
+      <p><strong>${headlineCount}</strong><span>headline articles</span></p>
       <p><strong>${articles.length}</strong><span>approved articles</span></p>
-      <p><strong>${takeawayCount}</strong><span>takeaways</span></p>
       <p><strong>100%</strong><span>built from Markdown</span></p>
     </section>
 
@@ -189,10 +194,9 @@ export function issuePage(issue) {
       <h2>${h(section)}</h2>
       <ul>${items.map((a) => `<li><a href="/${a.id}/">${h(a.title)}</a></li>`).join("")}</ul>
     </section>`).join("");
-  const seriesCount = issue.groups.reduce((n, g) => n + g.items.length, 0);
   const cards = [`<article>
         <p>01 · WEEKLY HEADLINES</p><h2>Weekly headlines</h2>
-        <p>${issue.groups.length ? `Takeaways from ${plural(seriesCount, "digest article")}: ${h(issue.groups.map((g) => g.series.name).join(", "))}.` : "No approved series articles for this issue yet."}</p>
+        <p>${issue.headlines ? `Takeaways, background, a mind tree and questions for ${h(headlineTitles(issue).join(" and "))}.` : "No weekly headlines for this issue yet."}</p>
         <a class="edition-read" href="/issues/${issue.date}/headlines/">Start reading ${icon("arrow")}</a>
       </article>`];
   if (issue.full) {
@@ -211,7 +215,7 @@ export function issuePage(issue) {
         <p class="issue-description">${h(issueDescription(issue))}</p>
         <dl class="issue-facts">
           <div><dt>Approved articles</dt><dd>${issue.articles.length}</dd></div>
-          <div><dt>Series</dt><dd>${issue.groups.length ? h(issue.groups.map((g) => g.series.name).join(", ")) : "None yet"}</dd></div>
+          <div><dt>Headline articles</dt><dd>${issue.headlines ? issue.headlines.articleCount : 0}</dd></div>
           <div><dt>Editions</dt><dd>${issue.full ? "Headlines · Full text" : "Headlines"}</dd></div>
         </dl>
       </div>
@@ -230,16 +234,10 @@ export function issuePage(issue) {
 }
 
 export function headlinesPage(issue) {
-  const toc = [];
-  const parts = issue.groups.map((g) => {
-    const sid = `series-${g.series.slug}`;
-    toc.push({ id: sid, label: g.series.name });
-    const items = g.items.map((a) => `<h3><a href="/${a.id}/">${h(a.title)}</a></h3>${a.takeaways.length ? `<ul>${a.takeaways.map((t) => `<li>${h(t)}</li>`).join("")}</ul>` : ""}`).join("");
-    return `<h2 id="${h(sid)}">${h(g.series.name)}</h2>${items}`;
-  }).join("");
+  const toc = issue.headlines ? issue.headlines.toc : [];
   const html = `<h1>Weekly headlines</h1>
 <p><em>The issue of ${h(formatDate(issue.date))}</em></p>
-${parts || '<p class="empty-state">No approved series articles for this issue yet.</p>'}`;
+${issue.headlines ? issue.headlines.html : '<p class="empty-state">No weekly headlines for this issue yet.</p>'}`;
   const body = readerShell({
     label: "Headlines",
     tag: compactDate(issue.date),
@@ -250,7 +248,7 @@ ${parts || '<p class="empty-state">No approved series articles for this issue ye
   });
   return layout({
     title: `Weekly headlines ${issue.date}`,
-    description: `Takeaways from the weekly series articles of the issue of ${formatDate(issue.date)}.`,
+    description: `Takeaways, background, mind trees and questions for the weekly headlines of the issue of ${formatDate(issue.date)}.`,
     pathname: `/issues/${issue.date}/headlines/`,
     body,
     bodyClass: "reader-page",
