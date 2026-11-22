@@ -56,8 +56,8 @@ def _split(text: str, path: Path) -> tuple[dict, str]:
     return data, text[m.end():]
 
 
-def _order_key(note: Note, series: list[Series]) -> tuple[int, int, str]:
-    titles = [_norm(t) for t in note.series.titles]
+def _order_key(note: Note, series: list[Series], issue_date: str) -> tuple[int, int, str]:
+    titles = [_norm(t) for t in note.series.titles + note.series.issue_titles.get(issue_date, [])]
     t = _norm(note.title)
     return (series.index(note.series), titles.index(t) if t in titles else len(titles), note.slug)
 
@@ -92,7 +92,7 @@ def find_notes(vault: Path, issue_date: str, series: list[Series]) -> list[Note]
                           matched, body, images))
     if not notes:
         raise HeadlinesError(f"no reviewed series notes for {issue_date} in {folder}")
-    return sorted(notes, key=lambda n: _order_key(n, series))
+    return sorted(notes, key=lambda n: _order_key(n, series, issue_date))
 
 
 def _demote(body: str) -> str:

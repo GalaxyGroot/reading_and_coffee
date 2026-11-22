@@ -167,3 +167,13 @@ def test_missing_vault_folder_and_missing_issue_folder(env, capsys):
 def test_bad_pick_value(env, capsys):
     assert run(env, "--pick", "0", "--yes") == 1
     assert "--pick" in capsys.readouterr().err
+
+
+def test_cover_story_listed_in_configured_order(env, capsys):
+    (env["series"]).write_text(
+        SERIES + "  - slug: cover-story\n    name: Cover story\n    issues:\n"
+        f"      '{DATE}':\n        - Other\n", encoding="utf-8")
+    assert run(env, "--pick", "all", "--yes") == 0
+    text = out_file(env).read_text(encoding="utf-8")
+    assert text.index("## Politics") < text.index("## Business") < text.index("## Other")
+    assert "articles:\n- 2026-11-14/politics\n- 2026-11-14/business\n- 2026-11-14/other" in text
