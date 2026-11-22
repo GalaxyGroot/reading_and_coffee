@@ -14,7 +14,7 @@ A push to `main` triggers **Cloudflare's own build**, which deploys the site. Gi
 
 Cloudflare's Git integration (Workers Builds) builds and deploys on each push to `main`, including the data commits made by the Convert issue workflow. The Worker `reading-and-coffee` already exists (placeholder "Hello world"); the first build from `main` replaces it with the site.
 
-- Build command: `cd site && npm ci && npm run build && cd .. && python3 scripts/check_site.py` (the check is stdlib-only Python). If the Cloudflare build image lacks `python3`, the check falls back to CI only (`ci.yml` runs it on every push).
+- Build command: `cd site && npm ci && npm run build && cd .. && python3 scripts/check_site.py` (the check is stdlib-only Python). Because the commands are chained with `&&`, a missing `python3` in the Cloudflare build image makes the whole build fail and nothing deploys; if that happens, remove the `&& cd .. && python3 scripts/check_site.py` part and rely on `ci.yml`, which runs the same check on every push.
 - Deploy command: `npx wrangler deploy`.
 - Leave the build variables `SITE_FULL_EDITION` and `SITE_FULL_EDITION_ACCESS` **unset** (see Full Text Edition and Access).
 
@@ -26,7 +26,7 @@ Cloudflare's Git integration (Workers Builds) builds and deploys on each push to
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `ci.yml` | pull request, push to any branch | `pip install -e .`, `python -m pytest -q`, `npm ci && npm run build` in `site/`, `python scripts/check_site.py`. No secrets. |
+| `ci.yml` | pull request, push to any branch | `pip install -e .`, `python -m pytest -q`, `npm ci && npm run build` and `npm test` in `site/`, `python scripts/check_site.py`. No secrets. |
 | `deploy.yml` | manual only (Actions > Deploy > Run workflow) | Build, check, then `wrangler deploy` (reads `wrangler.jsonc`, uploads `site/dist` to the `reading-and-coffee` Worker). Uses the two secrets. |
 | `convert-issue.yml` | manual only, on `main` only | Input `issue_date` (YYYY-MM-DD). Fetches the PDF and cover from the source in `config/source.yaml` (https only, at most 300 MB, 10 minutes per read; the 20 minute job timeout is the real cap), runs `python -m scripts.cli issue`, uploads `issues/<date>` as an artifact for 7 days, then commits only `issues/<date>/` to `main` as `data: add issue <date>` (a rerun for the same date always produces a commit, because `generated_at` is rewritten each run). `permissions: contents: write` for this workflow only; runs are serialised (`concurrency: convert-issue`), the job runs only on `main` and only if the repository is private, and it does `git pull --rebase origin main` before pushing; no secrets, no AI; 20 minute timeout. |
 
