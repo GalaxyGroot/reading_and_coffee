@@ -20,13 +20,13 @@ def test_ok(tmp_path):
     c, d = _content(tmp_path), tmp_path / "dist"
     _page(d, '<h2 id="takeaways">Takeaways</h2>')
     assert check(c, d) == []
-    assert main(["--dist", str(d), "--content", str(c)]) == 0
+    assert main(["--dist", str(d), "--content", str(c), "--issues", str(tmp_path / "issues")]) == 0
 
 
 def test_missing_page(tmp_path, capsys):
     c, d = _content(tmp_path), tmp_path / "dist"
     d.mkdir()
-    assert main(["--dist", str(d), "--content", str(c)]) == 1
+    assert main(["--dist", str(d), "--content", str(c), "--issues", str(tmp_path / "issues")]) == 1
     assert "missing page" in capsys.readouterr().err
 
 
