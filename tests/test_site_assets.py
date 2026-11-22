@@ -6,7 +6,7 @@ import pytest
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 DIST = SITE / "dist"
-PUBLIC = SITE / "public"
+ASSETS = SITE / "assets"
 
 pytestmark = pytest.mark.skipif(
     not DIST.is_dir(), reason="site/dist missing: run `cd site && npm ci && npm run build` first"
@@ -37,30 +37,24 @@ def test_hooks_present():
 
 def test_assets_referenced_and_present():
     html = _article_html()
-    assert 'href="/site.css"' in html
-    assert 'src="/site.js"' in html
-    assert (DIST / "site.css").is_file()
-    assert (DIST / "site.js").is_file()
+    assert 'href="/assets/styles.css"' in html
+    assert 'src="/assets/site.js"' in html
+    assert (DIST / "assets" / "styles.css").is_file()
+    assert (DIST / "assets" / "site.js").is_file()
 
 
 def test_theme_set_before_paint():
     html = _article_html()
-    assert html.index("reader-theme") < html.index('href="/site.css"')
+    assert html.index("reader-theme") < html.index('href="/assets/styles.css"')
 
 
-@pytest.mark.parametrize("name", ["site.css", "site.js"])
+@pytest.mark.parametrize("name", ["styles.css", "site.js"])
 def test_no_chinese_and_no_urls(name):
-    text = (PUBLIC / name).read_text(encoding="utf-8")
+    text = (ASSETS / name).read_text(encoding="utf-8")
     assert not CJK.search(text)
     assert not re.search(r"https?://", _strip_comments(text))
 
 
-@pytest.mark.parametrize("name", ["site.css", "site.js"])
+@pytest.mark.parametrize("name", ["styles.css", "site.js"])
 def test_header_credits_source(name):
-    assert "economist-zh-archive" in (PUBLIC / name).read_text(encoding="utf-8")[:800]
-
-
-def test_no_reference_images():
-    bad = [p for p in SITE.rglob("*") if "node_modules" not in p.parts
-           and ("editorial-hero" in p.name or "og-cover" in p.name)]
-    assert bad == []
+    assert "economist-zh-archive" in (ASSETS / name).read_text(encoding="utf-8")[:800]

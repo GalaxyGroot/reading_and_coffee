@@ -1,12 +1,14 @@
 # Notice
 
-## Reader styles and script adapted from economist-zh-archive
+## Site layout, styles and script adapted from economist-zh-archive
 
-`site/public/site.css` and `site/public/site.js` are adapted from `site/assets/styles.css` and `site/assets/site.js` of the economist-zh-archive reference site.
+The reading site copies the look and structure of the economist-zh-archive reference site, by the owner's decision (2026-11-21 for the styles and script, 2026-11-22 for the whole layout).
 
-- What was adapted: colour tokens, reader typography, the table of contents, progress bar, font-size control, theme toggle and back-to-top behaviour. Chinese text, the hero section, edition/format download links, RSS parts and image references were removed; new layout rules (cover grid, headlines, empty states, Full Text Edition) were written for this site.
-- Source licensing: the source repository has no license file.
-- Decision: the owner accepted copying and adapting these two files on 2026-11-21.
-- Not copied: images (`editorial-hero.png`, `og-cover.png`), page templates, `build.mjs` and any other build code.
+- `site/assets/styles.css`, `site/assets/site.js`: copied from the reference `site/assets/` and adapted (English fonts, no Chinese text, reveal animation only when JavaScript runs, cover and list additions).
+- `site/lib/templates.mjs`: the page structure and class names follow the reference `site/lib/templates.mjs`; the text is new and English, and the pages (Weekly headlines, Full Text Edition, article notes) are our own.
+- `site/build.mjs`: same idea as the reference build (plain Node, markdown-it, no framework); the code is written for this repository.
+- `site/assets/editorial-hero.png`, `site/assets/og-cover.png`: copied unchanged from the reference.
+- Source licensing: the source repository has no license file. The owner accepted the risk of copying these files.
+- Not copied: the reference articles, downloads (Markdown, EPUB, PDF), and Python scripts.
 
-Each adapted file carries a header comment stating the same.
+Adapted files carry a header comment stating the same.

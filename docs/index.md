@@ -19,7 +19,7 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Render module](../scripts/render.py) - renders article note from analysis (vault scene)
 - [Article note template](../scenes/article.md.j2) - Jinja2 template for the vault scene
 - [Usage guide](usage.md) - run the pipeline, review notes in the vault, approve into content/
-- [Reading site](../site/README.md) - Astro static site built from content/; `scripts/check_site.py` verifies the build
+- [Reading site](../site/README.md) - static site (no framework, `site/build.mjs`) built from content/; `scripts/check_site.py` verifies the build
 - [Deploy guide](deploy.md) - GitHub Actions workflows, Cloudflare Workers secrets, `wrangler.jsonc` and first-run checks
 - [Publishing guide](publishing.md) - manual 公众号 (Weixin MP Publisher) and 知识星球 (Obsidian to Publish) steps; `cli render --scene wechat|zsxq`
 - [Pipeline CLI](../scripts/cli.py) - `run` (scoped with `--only`/`--limit`/`--min-chars`), `convert`, `approve`, `render`
@@ -36,17 +36,15 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Source config](../config/source.yaml) - `source_base_url` for downloading issue PDFs and covers
 - [Source fetcher](../scripts/source.py) - `cli fetch` downloads PDF and cover (https only, size cap, magic-byte checks)
 - [Series match cases](../tests/fixtures/series_cases.json) - shared fixture keeping Python and Node series matching aligned
-- [Series matcher (Node)](../site/src/lib/series.mjs) - site-side port of `match_series`; tested by `site/test/series.test.mjs`
-- [Issue loader](../site/src/lib/issues.ts) - site data layer for issues, approved articles and series groups
+- [Series matcher (Node)](../site/lib/series.mjs) - site-side port of `match_series`; tested by `site/test/series.test.mjs`
+- [Site data loader](../site/lib/content.mjs) - issues, approved articles, series groups and the flag-gated full text
+- [Markdown renderer](../site/lib/markdown.mjs) - markdown-it with Obsidian image embeds resolved and copied into `dist`
 - [Sample issue](../issues/2026-01-03/meta.json) - invented sample issue (cover, meta, full.md) so the site always builds
 - [Notice](../NOTICE.md) - reader CSS and JS adapted from the economist-zh-archive reference site (no license file; owner accepted 2026-11-21)
 - [Mind tree renderer](../scripts/mindtree.py) - draws the analysis mind tree as a PNG (matplotlib); `cli run` writes it to the vault attachments
-- [Issue pipeline lessons](experience_library/issue-pipeline.md) - drop-cap junk titles, Windows env vars, git credentials, Astro cache (with recurrence rules)
+- [Issue pipeline lessons](experience_library/issue-pipeline.md) - drop-cap junk titles, Windows env vars, git credentials, the old Astro cache (with recurrence rules)
 - [Site config](../wrangler.jsonc) - Cloudflare Worker static-assets config for `site/dist`
-- [Site stylesheet](../site/public/site.css) - reader CSS (adapted, see Notice)
-- [Site script](../site/public/site.js) - reader JS (adapted, see Notice)
-- [Home page](../site/src/pages/index.astro) - issue covers grid
-- [Issue page](../site/src/pages/issues/[date]/index.astro) - cover and approved articles of one issue
-- [Weekly headlines page](../site/src/pages/issues/[date]/headlines.astro) - approved series articles per issue
-- [Full Text Edition page](../site/src/pages/issues/[date]/full.astro) - built only with `SITE_FULL_EDITION=true` and `SITE_FULL_EDITION_ACCESS=confirmed`
-- [Wiki image plugin](../site/plugins/remark-wiki-images.mjs) - remark plugin resolving Obsidian image embeds
+- [Site stylesheet](../site/assets/styles.css) - copied from the reference site and adapted (see Notice)
+- [Site script](../site/assets/site.js) - reader JS (adapted, see Notice)
+- [Page templates](../site/lib/templates.mjs) - home, issue, Weekly headlines, article, Full Text Edition, About and 404 pages (layout copied from the reference site, English text)
+- [Site build](../site/build.mjs) - writes `site/dist`

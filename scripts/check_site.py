@@ -133,7 +133,7 @@ def check(content: Path, dist: Path, issues: Path | None = None,
 
 
 def full_edition_from_env(env) -> bool:
-    """Two-key guard, same as site/src/lib/paths.mjs: both values must be exact."""
+    """Two-key guard, same as site/lib/paths.mjs: both values must be exact."""
     return env.get("SITE_FULL_EDITION") == "true" and env.get("SITE_FULL_EDITION_ACCESS") == "confirmed"
 
 

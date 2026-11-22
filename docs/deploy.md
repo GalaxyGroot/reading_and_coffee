@@ -46,9 +46,9 @@ Notes: the repository grows by each issue's images (`issues/<date>/articles/atta
 
 ## Full Text Edition and Access
 
-The build emits `/issues/<date>/full/` (the whole issue text) only when BOTH `SITE_FULL_EDITION=true` AND `SITE_FULL_EDITION_ACCESS=confirmed` are set (exact values; a two-key guard in `site/src/lib/paths.mjs`). With either missing, `dist` has no such path. `python scripts/check_site.py --full-edition` mirrors it (and defaults on when both variables are set).
+The build emits `/issues/<date>/full/` (the whole issue text) only when BOTH `SITE_FULL_EDITION=true` AND `SITE_FULL_EDITION_ACCESS=confirmed` are set (exact values; a two-key guard in `site/lib/paths.mjs`). With either missing, `dist` has no such path. `python scripts/check_site.py --full-edition` mirrors it (and defaults on when both variables are set).
 
-**The Access path rule `/issues/*/full/*` on the `workers.dev` hostname has never been exercised.** Path-scoped Access applications may require a hostname in a zone you control; `workers.dev` may only allow whole-hostname protection. Before setting either variable, verify from a logged-out browser that these are blocked: `/issues/<date>/full/`, `/issues/<date>/full` (no trailing slash), and the image URLs under `/_astro/`. Full-edition images are emitted to `/_astro/`, which is outside the `/issues/*/full/*` path rule. If only whole-hostname Access is possible, the site as a whole must be gated before enabling the edition.
+**The Access path rule `/issues/*/full/*` on the `workers.dev` hostname has never been exercised.** Path-scoped Access applications may require a hostname in a zone you control; `workers.dev` may only allow whole-hostname protection. Before setting either variable, verify from a logged-out browser that these are blocked: `/issues/<date>/full/`, `/issues/<date>/full` (no trailing slash), and an image URL under `/issues/<date>/full/attachments/`. Full-edition images are written under `/issues/<date>/full/attachments/`, inside the `/issues/*/full/*` path rule. If only whole-hostname Access is possible, the site as a whole must be gated before enabling the edition.
 
 ## Manual verification on first run
 

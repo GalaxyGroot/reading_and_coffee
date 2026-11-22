@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers static-assets deployment for the built Astro site.
+  // Cloudflare Workers static-assets deployment for the built static site.
   // `wrangler deploy` (run by .github/workflows/deploy.yml) uploads site/dist
   // to the Worker named below: https://reading-and-coffee.<account>.workers.dev
   "name": "reading-and-coffee",

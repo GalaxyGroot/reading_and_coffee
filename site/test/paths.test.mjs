@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fullEditionEnabled } from "../src/lib/paths.mjs";
+import { fullEditionEnabled } from "../lib/paths.mjs";
 
 test("full edition needs both exact keys", () => {
   assert.equal(fullEditionEnabled({}), false);

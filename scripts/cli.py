@@ -29,7 +29,7 @@ _SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 _EMBED = re.compile(r"!\[\[attachments/([^\]|#/\\:]+)\]\]")  # no ':' (Windows drive-relative)
 _IMG = re.compile(r"!\[[^\]]*\]\(\s*<?(?:\./)?attachments/([^)>\s/\\:]+)>?\s*\)")
 _FRONT = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
-_REQUIRED_FRONT = ("title", "section", "issue_date", "id")  # what site/src/content.config.ts needs
+_REQUIRED_FRONT = ("title", "section", "issue_date", "id")  # what site/lib/content.mjs needs
 
 
 class CliError(Exception):

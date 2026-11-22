@@ -1,6 +1,6 @@
 # Reading site
 
-Astro static site over `content/` (written by `python -m scripts.cli approve`).
+Plain Node static site (no framework) over `content/` (written by `python -m scripts.cli approve`). Layout and styles follow the economist-zh-archive reference site (see `../NOTICE.md`); text is English.
 
 Routes:
 
@@ -12,22 +12,22 @@ Routes:
 | `/issues/<date>/full/` | Full Text Edition rendered from `issues/<date>/full.md` with a table of contents; built ONLY when `SITE_FULL_EDITION=true` AND `SITE_FULL_EDITION_ACCESS=confirmed` |
 | `/<date>/<slug>/` | article reader (vault-note section order: Takeaways, Key Points, Background, Mind Tree, Questions; analysis only, no article text) |
 | `/issues/<date>/cover.jpg` | the issue cover copied from `issues/<date>/cover.jpg` |
+| `/about/` | what the site is and how the notes are made |
 | `/sitemap.xml` | all pages above that were built |
 
 Environment variables (all optional):
 
 - `SITE_FULL_EDITION=true` together with `SITE_FULL_EDITION_ACCESS=confirmed` builds the Full Text Edition pages (default off; with either missing `dist` has no `/issues/*/full/`). Verify Access first (see docs/deploy.md; images land in `/_astro/`, outside the path rule). `python scripts/check_site.py --full-edition` mirrors the flag.
 - `SITE_URL` canonical/Open Graph base (default `https://reading-and-coffee.daofa.workers.dev`).
-- `CONTENT_DIR`, `ISSUES_DIR`, `SERIES_CONFIG` override `../content`, `../issues`, `../config/series.yaml` (used to test the empty states). Astro caches the content store in `site/.astro` and `site/node_modules/.astro`; delete both when you change these paths between builds.
+- `CONTENT_DIR`, `ISSUES_DIR`, `SERIES_CONFIG` override `../content`, `../issues`, `../config/series.yaml` (used to test the empty states). 
 
-The site never publishes `issues/<date>/articles/` or `series/` text, and `dist` has no `.pdf`/`.md` files or download links. Series matching (`src/lib/series.mjs`) mirrors `scripts/issue.py::match_series`; both are tested against `tests/fixtures/series_cases.json` (`npm test` and `python -m pytest`).
+The site never publishes `issues/<date>/articles/` or `series/` text, and `dist` has no `.pdf`/`.md` files or download links. Series matching (`lib/series.mjs`) mirrors `scripts/issue.py::match_series`; both are tested against `tests/fixtures/series_cases.json` (`npm test` and `python -m pytest`).
 
 `sitemap.xml` lists page URLs even though the site is `noindex` and may sit behind Cloudflare Access; it is not a secret and carries no article text.
 
-Task 5 hooks in the markup: `data-reader` (article container), `data-toc` (table of contents `<nav>`), `data-theme-toggle`, `data-font="up|down"`, `data-progress`, `data-back-to-top`.
+Hooks in the markup: `data-reader` (article container), `data-toc` (table of contents `<nav>`), `data-theme-toggle`, `data-font="up|down"`, `data-progress`, `data-back-to-top`.
 
-- Obsidian embeds `![[attachments/x.png]]` become normal images (`plugins/remark-wiki-images.mjs`),
-  emitted under `dist/_astro/`.
+- Obsidian embeds `![[attachments/x.png]]` become normal images (`lib/markdown.mjs`), copied next to the page (`dist/<date>/<slug>/attachments/`; Full Text Edition images go to `dist/issues/<date>/full/attachments/`).
 - Dot-directories under `content/` (e.g. `.slug.old`) are ignored.
 - Every page carries `noindex, nofollow`; the site is meant to sit behind Cloudflare Access.
 

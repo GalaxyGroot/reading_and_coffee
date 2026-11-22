@@ -1,16 +1,18 @@
 {
   "name": "reading-and-coffee-site",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "build": "node build.mjs",
     "test": "node --test test/"
   },
   "dependencies": {
-    "astro": "5.14.1",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
     "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -4,7 +4,7 @@
  * (theme toggle, font-size control, progress bar, table-of-contents
  * highlighting, back-to-top). No license file exists in that repository;
  * copied and adapted by the owner's decision on 2026-11-21. See NOTICE.md.
- * Hero parallax and reveal animations were NOT carried over.
+ * Hero parallax and the reveal-on-scroll animation are included again (2026-11-22).
  * The first-paint theme is set by a tiny inline script in the layout head.
  */
 (function () {
@@ -59,7 +59,8 @@
     fontButtons.forEach(function (b) { b.hidden = true; });
   }
 
-  // Progress bar and back-to-top
+  // Progress bar, back-to-top and hero parallax
+  var hero = document.querySelector("[data-hero]");
   var progress = document.querySelector("[data-progress]");
   var backToTop = document.querySelector("[data-back-to-top]");
   var ticking = false;
@@ -72,6 +73,7 @@
       progress.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
     }
     if (backToTop) backToTop.classList.toggle("is-visible", top > 600);
+    if (hero && !reduceMotion) hero.style.setProperty("--hero-shift", Math.min(top * 0.08, 42) + "px");
     ticking = false;
   }
   window.addEventListener("scroll", function () {
@@ -104,5 +106,20 @@
   if (tocLinks.length) {
     window.addEventListener("scroll", function () { requestAnimationFrame(highlight); }, { passive: true });
     highlight();
+  }
+
+  // Reveal on scroll (CSS only hides .reveal elements when the page has the "js" class)
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-revealed");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-revealed"); });
   }
 })();
