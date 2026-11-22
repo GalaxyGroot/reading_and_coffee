@@ -14,7 +14,8 @@ import yaml
 from scripts.ai_config import AIConfig, ConfigError, load_ai_config
 from scripts.analyze import (AnalysisAborted, AnalysisFailed, analysis_path, analyze_article,
                              make_client)
-from scripts.headlines import HeadlinesError, write_headlines
+from scripts.headlines import (HeadlinesError, choose, find_notes, parse_selection,
+                               write_headlines)
 from scripts.issue import IssueError, build_issue, load_series
 from scripts.mindtree import mindtree_filename, render_mindtree
 from scripts.pdf_to_md import Article, convert_pdf
@@ -373,11 +374,36 @@ def cmd_approve(args) -> int:
     return 0
 
 
+def _ask(prompt: str) -> str:
+    try:
+        return input(prompt)
+    except EOFError:
+        raise CliError("no input available; pass --pick (e.g. --pick all) and --yes") from None
+
+
 def cmd_headlines(args) -> int:
-    """Combine the reviewed series notes of one issue into content/<date>/headlines.md."""
+    """Ask which reviewed series notes to include, then write issues/<date>/headlines.md."""
     series = load_series(args.series)
-    dest = write_headlines(args.vault, args.repo, args.issue_date, series)
-    print(f"wrote {dest}")
+    notes = find_notes(args.vault, args.issue_date, series)
+    if args.only_series:
+        notes = [n for n in notes if n.series.slug == args.only_series]
+        if not notes:
+            raise CliError(f"no reviewed notes for series {args.only_series!r}")
+    if args.pick is None:
+        chosen = choose(notes, args.issue_date, _ask, print)
+    else:
+        try:
+            chosen = [notes[i] for i in parse_selection(args.pick, len(notes))]
+        except ValueError as e:
+            raise CliError(f"--pick: {e}") from None
+    dest = args.repo / "issues" / args.issue_date / "headlines.md"
+    print(f"\nWeekly headlines for {args.issue_date}: " + ", ".join(n.title for n in chosen))
+    if not args.yes:
+        note = " It already exists and will be replaced." if dest.exists() else ""
+        if _ask(f"Write {dest}?{note} [y/N] ").strip().lower() not in ("y", "yes"):
+            raise CliError("cancelled; nothing written")
+    print(f"wrote {write_headlines(args.vault, args.repo, args.issue_date, chosen)}")
+    print("Next: review the file, then git add issues/%s, commit and push." % args.issue_date)
     return 0
 
 
@@ -449,11 +475,15 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     a.add_argument("--repo", type=Path, default=REPO_ROOT)
     a.add_argument("--force", action="store_true", help="overwrite an existing approved article")
-    hl = sub.add_parser("headlines", help="combine reviewed series notes into content/<date>/headlines.md")
+    hl = sub.add_parser("headlines", help="pick reviewed series notes and write issues/<date>/headlines.md")
     hl.add_argument("issue_date", metavar="YYYY-MM-DD")
     hl.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
     hl.add_argument("--repo", type=Path, default=REPO_ROOT)
     hl.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
+    hl.add_argument("--only-series", metavar="SLUG", help="list only this series")
+    hl.add_argument("--pick", metavar="LIST",
+                    help="skip the question: 'all' or numbers like 1,2 (numbering as listed)")
+    hl.add_argument("--yes", action="store_true", help="skip the final confirmation")
     rn = sub.add_parser("render", help="render a reviewed note for 公众号 (wechat) or 知识星球 (zsxq)")
     rn.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     rn.add_argument("--scene", required=True, choices=sorted(set(SCENES) - {"vault"}))

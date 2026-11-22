@@ -171,3 +171,14 @@ def test_series_copies_match_articles(synthetic_pdf, cover, series_cfg, tmp_path
     for slug, art in (("tea", "tea-and-sympathy"), ("d", "dragons-and-data")):
         assert ((d / "series" / slug / f"{art}.md").read_bytes()
                 == (d / "articles" / f"{art}.md").read_bytes())
+
+
+def test_rerun_keeps_reviewed_headlines(synthetic_pdf, cover, series_cfg, tmp_path):
+    out = tmp_path / "issues"
+    build_issue(synthetic_pdf, cover, DATE, out, series_cfg)
+    (out / DATE / "headlines.md").write_text("reviewed", encoding="utf-8")
+    (out / DATE / "headlines_images").mkdir()
+    (out / DATE / "headlines_images" / "m.png").write_bytes(b"png")
+    build_issue(synthetic_pdf, cover, DATE, out, series_cfg)
+    assert (out / DATE / "headlines.md").read_text(encoding="utf-8") == "reviewed"
+    assert (out / DATE / "headlines_images" / "m.png").read_bytes() == b"png"

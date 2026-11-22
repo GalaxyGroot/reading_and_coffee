@@ -1,6 +1,6 @@
 """Check the built site.
 
-Every article under content/ has a dist page with a Takeaways heading, and every content/<date>/headlines.md has a Weekly headlines page with one; covers of listed issues
+Every article under content/ has a dist page with a Takeaways heading, and every issues/<date>/headlines.md has a Weekly headlines page with one; covers of listed issues
 exist; raw issue text and downloads are not published; the Full Text Edition exists only with
 --full-edition; titles are unique; internal links resolve; no unrendered front matter.
 
@@ -127,12 +127,13 @@ def check(content: Path, dist: Path, issues: Path | None = None,
             problems.append(f"missing page: {page}")
         elif not _TAKEAWAYS.search(page.read_text(encoding="utf-8")):
             problems.append(f"no Takeaways heading in {page}")
-    for hl in sorted(content.glob("*/headlines.md")):
-        page = dist / "issues" / hl.parent.name / "headlines" / "index.html"
-        if not page.is_file():
-            problems.append(f"missing Weekly headlines page: {page}")
-        elif not _TAKEAWAYS.search(page.read_text(encoding="utf-8")):
-            problems.append(f"no Takeaways heading in {page}")
+    if issues is not None and issues.is_dir():
+        for hl in sorted(issues.glob("*/headlines.md")):
+            page = dist / "issues" / hl.parent.name / "headlines" / "index.html"
+            if not page.is_file():
+                problems.append(f"missing Weekly headlines page: {page}")
+            elif not _TAKEAWAYS.search(page.read_text(encoding="utf-8")):
+                problems.append(f"no Takeaways heading in {page}")
     problems += _check_issues(dist, issues, full_edition)
     problems += _check_pages(dist)
     return problems

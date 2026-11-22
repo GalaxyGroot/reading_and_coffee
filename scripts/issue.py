@@ -121,6 +121,15 @@ def _build(pdf_path: Path, cover_path: Path, issue_date: str, series: list[Serie
     return IssueResult(len(articles), {slug: len(arts) for slug, arts in members.items()})
 
 
+def _carry_over_headlines(old: Path, new: Path) -> None:
+    """The owner's reviewed headlines.md (and its images) must survive a rebuild of the issue."""
+    from scripts.headlines import HEADLINES_FILE, HEADLINES_IMAGES
+    if (old / HEADLINES_FILE).is_file():
+        shutil.copyfile(old / HEADLINES_FILE, new / HEADLINES_FILE)
+    if (old / HEADLINES_IMAGES).is_dir():
+        shutil.copytree(old / HEADLINES_IMAGES, new / HEADLINES_IMAGES)
+
+
 def build_issue(pdf_path: Path, cover_path: Path, issue_date: str, out_root: Path,
                 series_path: Path) -> IssueResult:
     pdf_path, cover_path, out_root = Path(pdf_path), Path(cover_path), Path(out_root)
@@ -134,6 +143,7 @@ def build_issue(pdf_path: Path, cover_path: Path, issue_date: str, out_root: Pat
     backup = out_root / f".{issue_date}.old"
     try:
         result = _build(pdf_path, cover_path, issue_date, series, stage)
+        _carry_over_headlines(final, stage)
         shutil.rmtree(backup, ignore_errors=True)
         moved = False
         if final.exists():

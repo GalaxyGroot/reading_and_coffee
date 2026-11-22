@@ -85,21 +85,19 @@ export function groupBySection(articles) {
   return [...map.entries()];
 }
 
-/** content/<date>/headlines.md (written by `python -m scripts.cli headlines`), or null. */
+/** issues/<date>/headlines.md (written by `python -m scripts.cli headlines <date>`), or null. */
 export function loadHeadlines(date) {
-  const dir = join(contentDir, date);
+  const dir = join(issuesDir, date);
   const file = join(dir, "headlines.md");
   if (!existsSync(file)) return null;
   const { data, body } = parseFrontMatter(readFileSync(file, "utf-8"), parse);
   const articles = Array.isArray(data.articles) ? data.articles.map(String) : [];
   const rendered = renderMarkdown(body, {
     baseDir: dir,
-    root: dir,
+    // Only the headlines image folder may be read; raw issue text and images stay unpublished.
+    root: join(dir, "headlines_images"),
     // The page is /issues/<date>/headlines/, so images sit under it.
-    place: (abs) => {
-      const rel = relative(dir, abs).split("\\").join("/");
-      return { src: rel, to: posix.join("issues", date, "headlines", rel) };
-    },
+    place: (abs) => ({ src: `attachments/${basename(abs)}`, to: posix.join("issues", date, "headlines", "attachments", basename(abs)) }),
   });
   return { ...rendered, articleCount: articles.length };
 }
@@ -107,7 +105,6 @@ export function loadHeadlines(date) {
 export function loadSite() {
   const articles = loadArticles();
   const dates = new Set(articles.map((a) => a.issueDate).filter((d) => DATE.test(d)));
-  for (const d of dirs(contentDir)) if (DATE.test(d) && existsSync(join(contentDir, d, "headlines.md"))) dates.add(d);
   for (const d of dirs(issuesDir)) if (DATE.test(d) && existsSync(join(issuesDir, d, "meta.json"))) dates.add(d);
   const issues = [...dates].sort((a, b) => b.localeCompare(a)).map((date) => {
     const mine = articles.filter((a) => a.issueDate === date).sort((x, y) => x.id.localeCompare(y.id));

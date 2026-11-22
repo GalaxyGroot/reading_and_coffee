@@ -176,7 +176,8 @@ def test_sitemap_entry_without_page_flagged(tmp_path):
 def _headlines_site(tmp_path, html):
     c, d = _content(tmp_path), tmp_path / "dist"
     _page(d, "<title>Article A</title><h2>Takeaways</h2>")
-    (c / "2026-01-03" / "headlines.md").write_text("## A\n")
+    (tmp_path / "issues" / "2026-01-03").mkdir(parents=True)
+    (tmp_path / "issues" / "2026-01-03" / "headlines.md").write_text("## A\n")
     if html is not None:
         p = d / "issues" / "2026-01-03" / "headlines"
         p.mkdir(parents=True)
@@ -186,14 +187,14 @@ def _headlines_site(tmp_path, html):
 
 def test_headlines_page_ok(tmp_path):
     c, d = _headlines_site(tmp_path, "<title>H</title><h3>Takeaways</h3>")
-    assert check(c, d) == []
+    assert check(c, d, tmp_path / "issues") == []
 
 
 def test_headlines_page_missing(tmp_path):
     c, d = _headlines_site(tmp_path, None)
-    assert any("missing Weekly headlines page" in p for p in check(c, d))
+    assert any("missing Weekly headlines page" in p for p in check(c, d, tmp_path / "issues"))
 
 
 def test_headlines_page_without_takeaways(tmp_path):
     c, d = _headlines_site(tmp_path, "<title>H</title><h3>Key Points</h3>")
-    assert any("no Takeaways heading" in p for p in check(c, d))
+    assert any("no Takeaways heading" in p for p in check(c, d, tmp_path / "issues"))
