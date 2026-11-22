@@ -11,7 +11,7 @@ Product specification lives in `../docs/superpowers/specs/2026-11-21-magazine-re
 - A green GitHub Actions run on the sample issue.
 - The Convert issue Action produces `issues/<date>/` with the cover and series folders.
 - The site shows the issue cover and approved articles.
-- The Full Text Edition stays off (`SITE_FULL_EDITION` and `SITE_FULL_EDITION_ACCESS` unset) until a Cloudflare Access rule for `/issues/*/full/*` is configured.
+- The Full Text Edition is built for every issue that has `issues/<date>/full.md` (always on; no flag).
 - Vault notes are analysis only (no Original Text section) and embed the mind tree PNG, which draws every node in its own box, in place of a text outline.
 - The site loads behind Cloudflare Access.
 

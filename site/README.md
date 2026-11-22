@@ -9,7 +9,7 @@ Routes:
 | `/` | issues newest first, cover thumbnails, count of APPROVED articles; "No issues yet." when empty |
 | `/issues/<date>/` | cover, link to Weekly headlines, link to Full Text Edition (only when the flag is on), approved articles grouped by section; empty state when none |
 | `/issues/<date>/headlines/` | Weekly headlines: `issues/<date>/headlines.md` (written by `python -m scripts.cli headlines <date>` after you pick reviewed series notes from the vault), with its table of contents and mind tree images (`issues/<date>/headlines_images/`, served under `/issues/<date>/headlines/attachments/`); empty state when the file is missing |
-| `/issues/<date>/full/` | Full Text Edition rendered from `issues/<date>/full.md` with a table of contents; built ONLY when `SITE_FULL_EDITION=true` AND `SITE_FULL_EDITION_ACCESS=confirmed` |
+| `/issues/<date>/full/` | Full Text Edition rendered from `issues/<date>/full.md` with a table of contents; built for every issue that has `full.md` (no flag) |
 | `/<date>/<slug>/` | article reader (vault-note section order: Takeaways, Key Points, Background, Mind Tree, Questions; analysis only, no article text) |
 | `/issues/<date>/cover.jpg` | the issue cover copied from `issues/<date>/cover.jpg` |
 | `/about/` | what the site is and how the notes are made |
@@ -17,7 +17,6 @@ Routes:
 
 Environment variables (all optional):
 
-- `SITE_FULL_EDITION=true` together with `SITE_FULL_EDITION_ACCESS=confirmed` builds the Full Text Edition pages (default off; with either missing `dist` has no `/issues/*/full/`). Verify Access first (see docs/deploy.md; images land in `/_astro/`, outside the path rule). `python scripts/check_site.py --full-edition` mirrors the flag.
 - `SITE_URL` canonical/Open Graph base (default `https://reading-and-coffee.daofa.workers.dev`).
 - `CONTENT_DIR`, `ISSUES_DIR` override `../content`, `../issues` (used to test the empty states). 
 

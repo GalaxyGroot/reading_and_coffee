@@ -58,3 +58,8 @@ def test_no_chinese_and_no_urls(name):
 @pytest.mark.parametrize("name", ["styles.css", "site.js"])
 def test_header_credits_source(name):
     assert "economist-zh-archive" in (ASSETS / name).read_text(encoding="utf-8")[:800]
+
+
+def test_reading_font_is_georgia():
+    css = (ASSETS / "styles.css").read_text(encoding="utf-8")
+    assert re.search(r"--serif:\s*Georgia,", css)

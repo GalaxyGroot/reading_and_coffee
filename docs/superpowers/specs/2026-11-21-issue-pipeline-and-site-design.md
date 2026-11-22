@@ -58,3 +58,6 @@ Exact visual design and CSS, the cover thumbnail size and format, how the cover 
 - The **Mind Tree** section shows only the PNG. The nested text outline is no longer rendered into notes (the `mind_tree` JSON stays in `analysis.json` because the PNG is drawn from it).
 - In the PNG **every node is drawn in its own box** (rounded rectangle with the text inside, border in the colour of its top-level branch, fill tinted by depth: stronger for level 2, lighter for level 3, lightest from level 4); the root keeps its grey title box.
 - This also means approved articles on the site no longer republish the article text.
+
+## Change (owner decision, 2026-11-22)
+- The two-key guard is removed. The Full Text Edition is built for every issue with `issues/<date>/full.md`, and Weekly headlines for every issue with `issues/<date>/headlines.md`. Reading text uses Georgia.

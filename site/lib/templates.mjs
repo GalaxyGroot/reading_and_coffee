@@ -205,11 +205,6 @@ export function issuePage(issue) {
         <p>The whole issue in magazine order, with a table of contents and reader controls.</p>
         <a class="edition-read" href="/issues/${issue.date}/full/">Start reading ${icon("arrow")}</a>
       </article>`);
-  } else {
-    cards.push(`<article class="edition-off">
-        <p>02 · FULL TEXT EDITION</p><h2>Full Text Edition</h2>
-        <p>Not published on this site yet. It is switched off until the owner has put access control on it.</p>
-      </article>`);
   }
   const body = `<main id="content" class="issue-page">
     <header class="issue-masthead${issue.hasCover ? " has-cover" : ""}">

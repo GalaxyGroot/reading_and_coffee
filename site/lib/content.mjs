@@ -1,10 +1,10 @@
 // Site data: approved articles and Weekly headlines (content/), issues (issues/ metadata + cover only).
 // Raw issue text (issues/<date>/articles, series) is never read; only full.md, and only
-// when the two-key guard is on.
+// Full text is shown for every issue that has issues/<date>/full.md (owner decision 2026-11-22).
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, join, posix, relative } from "node:path";
 import { parse } from "yaml";
-import { contentDir, fullEdition, issuesDir } from "./paths.mjs";
+import { contentDir, issuesDir } from "./paths.mjs";
 import { parseFrontMatter, renderMarkdown } from "./markdown.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -67,7 +67,7 @@ export function loadArticles(base = contentDir) {
 
 export function loadFullEdition(date) {
   const file = join(issuesDir, date, "full.md");
-  if (!fullEdition || !existsSync(file)) return null;
+  if (!existsSync(file)) return null;
   const { body } = parseFrontMatter(readFileSync(file, "utf-8"), parse);
   const root = join(issuesDir, date);
   const to = (name) => posix.join("issues", date, "full", "attachments", name);

@@ -16,7 +16,7 @@ Cloudflare's Git integration (Workers Builds) builds and deploys on each push to
 
 - Build command: `cd site && npm ci && npm run build && cd .. && python3 scripts/check_site.py` (the check is stdlib-only Python). Because the commands are chained with `&&`, a missing `python3` in the Cloudflare build image makes the whole build fail and nothing deploys; if that happens, remove the `&& cd .. && python3 scripts/check_site.py` part and rely on `ci.yml`, which runs the same check on every push.
 - Deploy command: `npx wrangler deploy`.
-- Leave the build variables `SITE_FULL_EDITION` and `SITE_FULL_EDITION_ACCESS` **unset** (see Full Text Edition and Access).
+- No build variables are needed. (`SITE_URL` is optional; it sets the canonical and sharing URLs.)
 
 ## Manual backup deploy (`deploy.yml`)
 
@@ -44,11 +44,9 @@ Deployment relies on **Cloudflare's own build reacting to the push** to `main`. 
 
 Notes: the repository grows by each issue's images (`issues/<date>/articles/attachments/`), so watch GitHub size limits. Converting the date `2026-01-03` would overwrite the committed invented sample issue.
 
-## Full Text Edition and Access
+## Full Text Edition
 
-The build emits `/issues/<date>/full/` (the whole issue text) only when BOTH `SITE_FULL_EDITION=true` AND `SITE_FULL_EDITION_ACCESS=confirmed` are set (exact values; a two-key guard in `site/lib/paths.mjs`). With either missing, `dist` has no such path. `python scripts/check_site.py --full-edition` mirrors it (and defaults on when both variables are set).
-
-**The Access path rule `/issues/*/full/*` on the `workers.dev` hostname has never been exercised.** Path-scoped Access applications may require a hostname in a zone you control; `workers.dev` may only allow whole-hostname protection. Before setting either variable, verify from a logged-out browser that these are blocked: `/issues/<date>/full/`, `/issues/<date>/full` (no trailing slash), and an image URL under `/issues/<date>/full/attachments/`. Full-edition images are written under `/issues/<date>/full/attachments/`, inside the `/issues/*/full/*` path rule. If only whole-hostname Access is possible, the site as a whole must be gated before enabling the edition.
+The build emits `/issues/<date>/full/` (the whole issue text) for every issue whose `issues/<date>/full.md` exists, and `/issues/<date>/headlines/` for every `issues/<date>/headlines.md` (owner decision, 2026-11-22; the earlier two-key guard was removed). `python scripts/check_site.py` fails if either file has no page. The full text is unreviewed converted text and the repository is public, so the page is public too. If you later want it private, put a Cloudflare Access rule on `/issues/*/full/*` (path rules on `workers.dev` have never been tested; whole-hostname Access may be the only option) or delete `issues/<date>/full.md`. Images of the full text are written under `/issues/<date>/full/attachments/`, inside that path.
 
 ## Manual verification on first run
 

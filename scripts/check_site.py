@@ -2,9 +2,9 @@
 
 Every article under content/ has a dist page with a Takeaways heading, and every issues/<date>/headlines.md has a Weekly headlines page with one; covers of listed issues
 exist; raw issue text and downloads are not published; the Full Text Edition exists only with
---full-edition; titles are unique; internal links resolve; no unrendered front matter.
+every issues/<date>/full.md has a Full Text Edition page; titles are unique; internal links resolve; no unrendered front matter.
 
-Usage: python scripts/check_site.py [--dist site/dist] [--full-edition]
+Usage: python scripts/check_site.py [--dist site/dist]
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def _check_pages(dist: Path) -> list[str]:
     return problems
 
 
-def _check_issues(dist: Path, issues: Path | None, full_edition: bool) -> list[str]:
+def _check_issues(dist: Path, issues: Path | None) -> list[str]:
     problems = []
     home = dist / "index.html"
     if home.is_file():
@@ -95,10 +95,7 @@ def _check_issues(dist: Path, issues: Path | None, full_edition: bool) -> list[s
             rel = path.relative_to(issues_dist).parts
             if any(seg in _RAW_SEGMENTS for seg in rel):
                 problems.append(f"raw issue text published: dist/issues/{'/'.join(rel)}")
-        for full in sorted(issues_dist.glob("*/full")):
-            if not full_edition:
-                problems.append(f"Full Text Edition published without --full-edition: {full}")
-    if full_edition and issues is not None and issues.is_dir():
+    if issues is not None and issues.is_dir():
         for md in sorted(issues.glob("*/full.md")):
             page = issues_dist / md.parent.name / "full" / "index.html"
             if not page.is_file():
@@ -115,8 +112,7 @@ def _check_issues(dist: Path, issues: Path | None, full_edition: bool) -> list[s
     return problems
 
 
-def check(content: Path, dist: Path, issues: Path | None = None,
-          full_edition: bool = False) -> list[str]:
+def check(content: Path, dist: Path, issues: Path | None = None) -> list[str]:
     ids = article_ids(content)
     if not ids:
         return [f"no articles found under {content}"]
@@ -134,14 +130,9 @@ def check(content: Path, dist: Path, issues: Path | None = None,
                 problems.append(f"missing Weekly headlines page: {page}")
             elif not _TAKEAWAYS.search(page.read_text(encoding="utf-8")):
                 problems.append(f"no Takeaways heading in {page}")
-    problems += _check_issues(dist, issues, full_edition)
+    problems += _check_issues(dist, issues)
     problems += _check_pages(dist)
     return problems
-
-
-def full_edition_from_env(env) -> bool:
-    """Two-key guard, same as site/lib/paths.mjs: both values must be exact."""
-    return env.get("SITE_FULL_EDITION") == "true" and env.get("SITE_FULL_EDITION_ACCESS") == "confirmed"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -149,12 +140,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dist", type=Path, default=ROOT / "site" / "dist")
     ap.add_argument("--content", type=Path, default=ROOT / "content")
     ap.add_argument("--issues", type=Path, default=ROOT / "issues")
-    ap.add_argument("--full-edition", action="store_true",
-                    default=full_edition_from_env(os.environ),
-                    help="expect the Full Text Edition pages (mirrors SITE_FULL_EDITION=true "
-                         "plus SITE_FULL_EDITION_ACCESS=confirmed)")
     args = ap.parse_args(argv)
-    problems = check(args.content, args.dist, args.issues, args.full_edition)
+    problems = check(args.content, args.dist, args.issues)
     for p in problems:
         print(f"FAIL: {p}", file=sys.stderr)
     if problems:

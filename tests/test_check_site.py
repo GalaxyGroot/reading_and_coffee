@@ -43,7 +43,6 @@ def _site(tmp_path, with_full=False):
     c, d, i = _content(tmp_path), tmp_path / "dist", tmp_path / "issues"
     _page(d, "<title>Article A</title><h2>Takeaways</h2>")
     (i / "2026-01-03").mkdir(parents=True)
-    (i / "2026-01-03" / "full.md").write_text("## A\n\ntext\n")
     (d / "issues" / "2026-01-03").mkdir(parents=True)
     (d / "issues" / "2026-01-03" / "cover.jpg").write_bytes(b"\xff\xd8\xff\xd9")
     (d / "issues" / "2026-01-03" / "index.html").write_text(
@@ -52,14 +51,15 @@ def _site(tmp_path, with_full=False):
         "<title>Home</title><a href='/issues/2026-01-03/'>x</a>"
         "<img src='/issues/2026-01-03/cover.jpg'>", encoding="utf-8")
     if with_full:
-        f = d / "issues" / "2026-01-03" / "full"
+        (i / "2026-01-03" / "full.md").write_text("## A\n\ntext\n")
+        f =d / "issues" / "2026-01-03" / "full"
         f.mkdir()
         (f / "index.html").write_text("<title>Full</title>", encoding="utf-8")
     return c, d, i
 
 
-def _run(c, d, i, full=False):
-    return check(c, d, issues=i, full_edition=full)
+def _run(c, d, i):
+    return check(c, d, issues=i)
 
 
 def test_healthy_site_ok(tmp_path):
@@ -101,28 +101,15 @@ def test_broken_internal_link_flagged(tmp_path):
     assert not any("example.com" in p for p in problems)
 
 
-def test_full_edition_env_needs_both_keys():
-    from scripts.check_site import full_edition_from_env as f
-    assert not f({})
-    assert not f({"SITE_FULL_EDITION": "true"})
-    assert not f({"SITE_FULL_EDITION_ACCESS": "confirmed"})
-    assert not f({"SITE_FULL_EDITION": "true", "SITE_FULL_EDITION_ACCESS": "yes"})
-    assert not f({"SITE_FULL_EDITION": "1", "SITE_FULL_EDITION_ACCESS": "confirmed"})
-    assert f({"SITE_FULL_EDITION": "true", "SITE_FULL_EDITION_ACCESS": "confirmed"})
-
-
-def test_full_edition_absent_by_default(tmp_path):
+def test_full_text_page_present_is_ok(tmp_path):
     c, d, i = _site(tmp_path, with_full=True)
-    full = d / "issues" / "2026-01-03" / "full"
-    assert _run(c, d, i) == [f"Full Text Edition published without --full-edition: {full}"]
+    assert _run(c, d, i) == []
 
 
-def test_full_edition_present_when_flag_given(tmp_path):
-    c, d, i = _site(tmp_path, with_full=True)
-    assert _run(c, d, i, full=True) == []
-    # flag on but an issue with full.md lacks its page
-    c, d, i = _site(tmp_path / "b")
-    assert any("full" in p for p in _run(c, d, i, full=True))
+def test_full_md_without_its_page_is_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (i / "2026-01-03" / "full.md").write_text("## A\n")  # full.md exists, dist has no full page
+    assert any("missing Full Text Edition page" in p for p in _run(c, d, i))
 
 
 def test_download_files_flagged(tmp_path):

@@ -4,7 +4,7 @@ import { copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "nod
 import { dirname, join, resolve } from "node:path";
 import { SITE, absoluteUrl } from "./config.mjs";
 import { loadSite } from "./lib/content.mjs";
-import { fullEdition, issuesDir } from "./lib/paths.mjs";
+import { issuesDir } from "./lib/paths.mjs";
 import { aboutPage, articlePage, fullPage, headlinesPage, homePage, issuePage, notFoundPage } from "./lib/templates.mjs";
 
 const HERE = import.meta.dirname;
@@ -91,4 +91,4 @@ write("_headers", `/*
 `);
 
 for (const w of warnings) console.warn(`warning: ${w}`);
-console.log(`Built ${pages.length} pages (${site.issues.length} issues, ${site.articles.length} approved articles; Full Text Edition ${fullEdition ? "ON" : "off"}).`);
+console.log(`Built ${pages.length} pages (${site.issues.length} issues, ${site.articles.length} approved articles; ${site.issues.filter((i) => i.full).length} with full text).`);
