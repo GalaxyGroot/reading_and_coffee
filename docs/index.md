@@ -40,7 +40,6 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Headlines combiner](../scripts/headlines.py) - `headlines <date>` asks which reviewed series notes to include and writes `issues/<date>/headlines.md`
 - [Site data loader](../site/lib/content.mjs) - issues, approved articles, series groups and the flag-gated full text
 - [Markdown renderer](../site/lib/markdown.mjs) - markdown-it with Obsidian image embeds resolved and copied into `dist`
-- [Sample issue](../issues/2026-01-03/meta.json) - invented sample issue (cover, meta, full.md) so the site always builds
 - [Notice](../NOTICE.md) - reader CSS and JS adapted from the economist-zh-archive reference site (no license file; owner accepted 2026-11-21)
 - [Mind tree renderer](../scripts/mindtree.py) - draws the analysis mind tree as a PNG (matplotlib); `cli run` writes it to the vault attachments
 - [Issue pipeline lessons](experience_library/issue-pipeline.md) - drop-cap junk titles, Windows env vars, git credentials, the old Astro cache (with recurrence rules)

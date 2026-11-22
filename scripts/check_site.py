@@ -114,9 +114,9 @@ def _check_issues(dist: Path, issues: Path | None) -> list[str]:
 
 def check(content: Path, dist: Path, issues: Path | None = None) -> list[str]:
     ids = article_ids(content)
-    if not ids:
-        return [f"no articles found under {content}"]
     problems = []
+    if not dist.is_dir():
+        return [f"no built site: {dist} is missing"]
     for aid in ids:
         page = dist / aid / "index.html"
         if not page.is_file():
@@ -146,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"FAIL: {p}", file=sys.stderr)
     if problems:
         return 1
-    print(f"OK: {len(article_ids(args.content))} article page(s) verified in {args.dist}")
+    print(f"OK: {len(article_ids(args.content))} approved article page(s) and the issue pages verified in {args.dist}")
     return 0
 
 

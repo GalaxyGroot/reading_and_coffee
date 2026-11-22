@@ -8,7 +8,7 @@ A push to `main` triggers **Cloudflare's own build**, which deploys the site. Gi
 - The GitHub repository must be **Private**.
 - Access control is **Cloudflare Access**, configured by you in the Cloudflare dashboard
   (Zero Trust > Access > Applications, protecting the `workers.dev` hostname). This repo does not configure it.
-- **Decision recorded 2026-11-21:** the owner has the site publicly reachable (no Access) for now. While the only content is the committed invented sample article, that exposes nothing private. **Before approving any real Economist article into `content/`, put Access in front of the site** (or accept, as the owner, that the full text is public). The original design (spec) is private-with-Access; a public full-text site is a change to that design and is the owner's call.
+- **Decision recorded 2026-11-21:** the owner has the site publicly reachable (no Access) for now. The owner has since chosen to publish real issue content (2026-11-22, see Full Text Edition below), so the site is public by design. The original design (spec) is private-with-Access; a public full-text site is a change to that design and is the owner's call.
 
 ## Cloudflare build (the deployer)
 
@@ -42,7 +42,7 @@ source_base_url: https://raw.githubusercontent.com/Monkfishare/The_Economist/mai
 
 Deployment relies on **Cloudflare's own build reacting to the push** to `main`. `deploy.yml` is not involved (GitHub also does not start workflows for pushes made with the workflow's `GITHUB_TOKEN`).
 
-Notes: the repository grows by each issue's images (`issues/<date>/articles/attachments/`), so watch GitHub size limits. Converting the date `2026-01-03` would overwrite the committed invented sample issue.
+Notes: the repository grows by each issue's images (`issues/<date>/articles/attachments/`), so watch GitHub size limits.
 
 ## Full Text Edition
 
@@ -52,7 +52,7 @@ The build emits `/issues/<date>/full/` (the whole issue text) for every issue wh
 
 1. Confirm the repo is Private. (Secrets are needed only for the manual `deploy.yml`.)
 2. Push a branch; confirm `ci.yml` is green.
-3. Decide access: either create the Cloudflare Access application for the `workers.dev` hostname now, or knowingly leave it public while only the sample article exists (see Requirements). Do not approve real articles until this is decided.
+3. Decide access: either create the Cloudflare Access application for the `workers.dev` hostname now, or knowingly leave it public (the current choice; see Requirements).
 4. Merge to `main`; confirm Cloudflare's build runs and succeeds (Workers Builds log). `deploy.yml` does not run on push.
 5. Open `https://reading-and-coffee.<account>.workers.dev`; confirm the site (not "Hello world") loads, and that Access prompts for login if you enabled it.
 6. Run `convert-issue.yml` with a real issue date; confirm the artifact (kept 7 days) and the `data: add issue <date>` commit on `main` containing only `issues/<date>/`, and that Cloudflare builds it.

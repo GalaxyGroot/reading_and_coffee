@@ -18,8 +18,8 @@ CJK = re.compile(r"[\u4e00-\u9fff]")
 def _article_html() -> str:
     pages = sorted(
         p for p in DIST.glob("*/*/index.html") if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.parent.parent.name)
-    )
-    assert pages, "no article pages in dist"
+    ) + sorted(DIST.glob("issues/*/headlines/index.html")) + sorted(DIST.glob("issues/*/full/index.html"))
+    assert pages, "no reader pages (article, headlines or full text) in dist"
     return pages[0].read_text(encoding="utf-8")
 
 

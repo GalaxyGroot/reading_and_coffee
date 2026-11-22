@@ -42,4 +42,4 @@ cd .. && python scripts/check_site.py
 
 The Cloudflare build command is `cd site && npm ci && npm run build && cd .. && python3 scripts/check_site.py` (see ../docs/deploy.md).
 
-`content/2026-01-03/sample-article/` and `issues/2026-01-03/` (generated cover, `meta.json`, invented `full.md`) are invented SAMPLES so builds never run on empty content. The sample has no `headlines.md`, so its Weekly headlines page shows the empty state.
+The site builds from whatever is in `content/` and `issues/`; with nothing in them it still builds (empty home page).
