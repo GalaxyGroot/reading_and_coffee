@@ -56,6 +56,9 @@ Rules:
 4. 微信公众号: the Obsidian plugin **"Weixin MP Publisher"** generates the 公众号 format; the user reviews before publishing. Never auto-publish.
 5. 知识星球: the Obsidian plugin **"Obsidian to Publish"** lays out the articles.
 
+### Git workflow
+- Commit directly to `main`. Do not create feature branches or pull requests. Commit messages are 10 words or fewer.
+
 ### Access
 - The GitHub repo is **private**. The website is gated by **Cloudflare Access**, controlled by the user.
 
