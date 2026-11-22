@@ -144,12 +144,13 @@ def test_render_failure_warns_and_run_continues(env, monkeypatch, capsys):
     assert "mindtree" not in (env["vault"] / DATE / "tea-and-sympathy.md").read_text(encoding="utf-8")
 
 
-def test_different_png_bytes_protected_without_overwrite(env, capsys):
+def test_different_png_bytes_kept_with_warning_without_overwrite(env, capsys):
     run(env, FakeClient())
     png = _pngs(env)[0]
     png.write_bytes(b"other")
-    assert run(env, FakeClient()) == 1
+    assert run(env, FakeClient()) == 0
     assert png.read_bytes() == b"other"
+    assert "mind tree PNG differs" in capsys.readouterr().err
     assert run(env, FakeClient(), "--overwrite-notes") == 0
     assert png.read_bytes()[:4] == b"\x89PNG"
 
