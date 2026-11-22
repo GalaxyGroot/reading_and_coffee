@@ -1,7 +1,7 @@
 import pytest
 import yaml
 
-from scripts.render import render_note
+from scripts.render import render_note, scene_from_note
 
 FM = {"title": "Tea and sympathy", "section": "Britain", "issue_date": "2026-11-01",
       "id": "2026-11-01/tea-and-sympathy", "source": "issue.pdf"}
@@ -24,17 +24,58 @@ def _split(note):
     return yaml.safe_load(fm), body
 
 
+SECTIONS = ["## Takeaways", "## Key Points", "## Background", "## Mind Tree", "## Questions"]
+IMG = "2026-11-01_tea-mindtree.png"
+IMAGE_LINE = {"vault": f"![[attachments/{IMG}]]", "wechat": f"![](attachments/{IMG})",
+              "zsxq": f"![](attachments/{IMG})"}
+
+
+def _heads(body):
+    return [l for l in body.splitlines() if l.startswith("## ")]
+
+
 def test_sections_in_order():
-    _, body = _split(render_note(ARTICLE, FM, ANALYSIS))
-    heads = [l for l in body.splitlines() if l.startswith("## ")]
-    assert heads == ["## Takeaways", "## Key Points", "## Background", "## Original Text",
-                     "## Mind Tree", "## Questions"]
-    assert "First paragraph." in body and "title: Tea" not in body
+    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, mindtree_image=IMG))
+    assert _heads(body) == SECTIONS
+    assert "title: Tea" not in body
 
 
-def test_mind_tree_nested_bullets():
-    _, body = _split(render_note(ARTICLE, FM, ANALYSIS))
-    assert "- Root\n  - A\n    - A1\n  - B\n" in body
+@pytest.mark.parametrize("scene", ["vault", "wechat", "zsxq"])
+def test_note_has_no_original_text_section(scene):
+    note = render_note(ARTICLE, FM, ANALYSIS, scene=scene, mindtree_image=IMG)
+    assert "Original Text" not in note
+    assert "First paragraph." not in note and "Second paragraph." not in note
+    assert "tea-p1-1.png" not in note
+
+
+@pytest.mark.parametrize("scene", ["vault", "wechat", "zsxq"])
+def test_mind_tree_section_is_image_only(scene):
+    note = render_note(ARTICLE, FM, ANALYSIS, scene=scene, mindtree_image=IMG)
+    sec = note.split("## Mind Tree\n", 1)[1].split("## Questions", 1)[0]
+    assert sec.strip() == IMAGE_LINE[scene]
+    assert "- " not in sec
+    assert "- Root" not in note and "- A1" not in note
+
+
+@pytest.mark.parametrize("scene", ["vault", "wechat", "zsxq"])
+def test_mind_tree_section_omitted_without_png(scene):
+    note = render_note(ARTICLE, FM, ANALYSIS, scene=scene)
+    assert "Mind Tree" not in note and "mindtree" not in note
+    _, body = _split(note)
+    assert _heads(body) == ["## Takeaways", "## Key Points", "## Background", "## Questions"]
+    assert "\n\n\n" not in body
+
+
+def test_scene_from_note_new_format_and_old_format():
+    new = render_note(ARTICLE, FM, ANALYSIS, scene="vault", mindtree_image=IMG)
+    out = scene_from_note(new, "wechat")
+    assert f"![](attachments/{IMG})" in out and "[[" not in out and "Original Text" not in out
+    old = new.replace("## Mind Tree\n", "## Original Text\n\nSee [[x|label]] ![[attachments/a.png]]\n\n"
+                      "## Mind Tree\n\n- Root\n  - A\n\n", 1)
+    for scene in ("wechat", "zsxq"):
+        out = scene_from_note(old, scene)
+        assert "[[" not in out and "## Original Text" in out and "See label ![](attachments/a.png)" in out
+        assert "- Root\n  - A\n" in out
 
 
 def test_special_characters_in_title_escaped_in_front_matter():
@@ -44,8 +85,8 @@ def test_special_characters_in_title_escaped_in_front_matter():
 
 
 def test_images_point_to_attachments():
-    _, body = _split(render_note(ARTICLE, FM, ANALYSIS))
-    assert "![[attachments/tea-p1-1.png]]" in body
+    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, mindtree_image=IMG))
+    assert f"![[attachments/{IMG}]]" in body
     assert "![](" not in body
 
 
@@ -59,35 +100,25 @@ def test_analysis_strings_cannot_break_structure():
 
 
 def test_wechat_scene_has_no_obsidian_wikilinks():
-    note = render_note(ARTICLE, FM, ANALYSIS, scene="wechat")
+    note = render_note(ARTICLE, FM, ANALYSIS, scene="wechat", mindtree_image=IMG)
     assert "[[" not in note and "![[" not in note
-    assert "- Root\n  - A\n    - A1\n  - B\n" in note
 
 
 def test_wechat_images_are_standard_markdown():
-    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, scene="wechat"))
-    assert "![](attachments/tea-p1-1.png)" in body
+    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, scene="wechat", mindtree_image=IMG))
+    assert f"![](attachments/{IMG})" in body
 
 
 def test_zsxq_scene_has_all_sections():
-    note = render_note(ARTICLE, FM, ANALYSIS, scene="zsxq")
+    note = render_note(ARTICLE, FM, ANALYSIS, scene="zsxq", mindtree_image=IMG)
     _, body = _split(note)
-    heads = [l for l in body.splitlines() if l.startswith("## ")]
-    assert heads == ["## Takeaways", "## Key Points", "## Background", "## Original Text",
-                     "## Mind Tree", "## Questions"]
-    assert "[[" not in note and "![](attachments/tea-p1-1.png)" in body
+    assert _heads(body) == SECTIONS
+    assert "[[" not in note and f"![](attachments/{IMG})" in body
 
 
 def test_unknown_scene_raises():
     with pytest.raises(ValueError):
         render_note(ARTICLE, FM, ANALYSIS, scene="twitter")
-
-
-@pytest.mark.parametrize("scene", ["vault", "wechat", "zsxq"])
-def test_original_text_unchanged_in_all_scenes(scene):
-    _, body = _split(render_note(ARTICLE, FM, ANALYSIS, scene=scene))
-    orig = body.split("## Original Text\n\n", 1)[1].split("\n\n## Mind Tree", 1)[0]
-    assert orig.startswith("First paragraph.\n\nSecond paragraph.\n\n")
 
 
 @pytest.mark.parametrize("scene", ["wechat", "zsxq"])
@@ -98,33 +129,18 @@ def test_scenes_escape_analysis_strings(scene):
     assert "- \\# lead\n" in body
 
 
-LINKY = ("Intro [[x]] and [[x|label]] and ![[some note]].\n\n![[attachments/x.png|300]]\n\n"
-         "![[attachments/y.png#top]]\n\n![[attachments/z.png|alias|300]]\n")
-
-
-@pytest.mark.parametrize("scene", ["wechat", "zsxq"])
-def test_wikilinks_in_original_text_flattened(scene):
-    note = render_note(LINKY, FM, ANALYSIS, scene=scene)
-    assert "[[" not in note and "]]" not in note
-    assert "Intro x and label and some note." in note
-    for f in ("x", "y", "z"):
-        assert f"![](attachments/{f}.png)" in note
-
-
 @pytest.mark.parametrize("scene", ["wechat", "zsxq"])
 def test_wikilinks_in_analysis_flattened(scene):
     a = {**ANALYSIS, "takeaways": ["see [[x]]", "[[x|label]]", "z"],
          "mind_tree": {"label": "[[Root]]", "children": []}}
     note = render_note(ARTICLE, FM, a, scene=scene)
     assert "[[" not in note
-    assert "- see x\n" in note and "- label\n" in note and "- Root\n" in note
+    assert "- see x\n" in note and "- label\n" in note
 
 
-def test_vault_scene_keeps_wikilinks_in_text_and_escapes_analysis():
+def test_vault_scene_escapes_wikilinks_in_analysis():
     a = {**ANALYSIS, "takeaways": ["see [[x]]", "b", "c"]}
-    note = render_note(LINKY, FM, a, scene="vault")
-    assert "Intro [[x]] and [[x|label]] and ![[some note]]." in note
-    assert "![[attachments/x.png|300]]" in note
+    note = render_note(ARTICLE, FM, a, scene="vault")
     assert "- see \\[\\[x\\]\\]\n" in note
 
 

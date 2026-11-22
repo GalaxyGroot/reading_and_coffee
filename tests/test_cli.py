@@ -53,11 +53,13 @@ def test_run_writes_note_and_attachments(env):
     names = [p.name for p in notes(env)]
     assert names == ["dragons-and-data.md", "tea-and-sympathy.md"]
     note = (env["vault"] / DATE / "tea-and-sympathy.md").read_text(encoding="utf-8")
-    assert "## Takeaways" in note and "LEFTONE" in note
+    assert "## Takeaways" in note and "## Original Text" not in note
+    assert "LEFTONE" not in note and "RIGHTONE" not in note  # analysis only, no article text
     assert (env["vault"] / DATE / "tea-and-sympathy.analysis.json").is_file()
     atts = list((env["vault"] / "attachments").glob("*.png"))
-    assert atts and all(f"![[attachments/{a.name}]]" in
-                        "".join(p.read_text(encoding="utf-8") for p in notes(env)) for a in atts)
+    assert atts  # converted page images are still copied; notes embed only the mind tree
+    embedded = re.findall(r"!\[\[attachments/([^\]]+)\]\]", note)
+    assert embedded == [f"{DATE}_tea-and-sympathy-mindtree.png"]
 
 
 def test_run_twice_is_idempotent(env):
@@ -178,16 +180,16 @@ def test_cross_issue_same_slug_images_do_not_collide(env, tmp_path):
     pdf2 = _other_issue(env, tmp_path, "2026-11-08", (10, 20, 230))
     assert main(["run", str(pdf2), "--issue-date", "2026-11-08", "--vault", str(env["vault"]),
                  "--work-dir", str(env["work"]), "--min-chars", "0"], client=FakeClient()) == 0
-    embeds = []
+    pages = []  # the page images each run copied into the vault (notes no longer embed them)
     for d in (DATE, "2026-11-08"):
-        t = (env["vault"] / d / "dragons-and-data.md").read_text(encoding="utf-8")
-        embeds.append(re.findall(r"!\[\[attachments/([^\]]+)\]\]", t))
-    assert embeds[0] and embeds[1] and not set(embeds[0]) & set(embeds[1])
-    a, b = (env["vault"] / "attachments" / embeds[0][0], env["vault"] / "attachments" / embeds[1][0])
+        pages.append(sorted(p.name for p in (env["vault"] / "attachments").glob(f"{d}_*dragons*.png")
+                            if not p.name.endswith("-mindtree.png")))
+    assert pages[0] and pages[1] and not set(pages[0]) & set(pages[1])
+    a, b = (env["vault"] / "attachments" / pages[0][0], env["vault"] / "attachments" / pages[1][0])
     assert a.read_bytes() != b.read_bytes()
     # each file still holds its own issue's bytes
-    assert a.read_bytes() == (env["work"] / DATE / "attachments" / embeds[0][0]).read_bytes()
-    assert b.read_bytes() == (env["work"] / "2026-11-08" / "attachments" / embeds[1][0]).read_bytes()
+    assert a.read_bytes() == (env["work"] / DATE / "attachments" / pages[0][0]).read_bytes()
+    assert b.read_bytes() == (env["work"] / "2026-11-08" / "attachments" / pages[1][0]).read_bytes()
 
 
 def test_image_name_collision_with_different_bytes_errors(env, capsys):
@@ -286,7 +288,7 @@ def test_render_writes_scene_file_next_to_note(env, scene):
     assert main(["render", f"{DATE}/{slug}", "--scene", scene, "--vault", str(env["vault"])]) == 0
     out = env["vault"] / DATE / f"{slug}.{scene}.md"
     text = out.read_text(encoding="utf-8")
-    assert "[[" not in text and "## Original Text" in text and "## Questions" in text
+    assert "[[" not in text and "## Original Text" not in text and "## Questions" in text
     assert "![](attachments/" in text and text.startswith("---\n")
     assert vnote.read_bytes() == before
 
@@ -612,7 +614,7 @@ def test_from_dir_copies_referenced_images(tmp_path):
     assert run_dir(tmp_path, sdir, FakeClient()) == 0
     name = f"{DATE}_one-p1-1.png"
     assert (tmp_path / "vault" / "attachments" / name).read_bytes() == b"PNG-bytes"
-    assert f"![[attachments/{name}]]" in (tmp_path / "vault" / DATE / "one.md").read_text(encoding="utf-8")
+    assert "## Original Text" not in (tmp_path / "vault" / DATE / "one.md").read_text(encoding="utf-8")
 
 
 def test_from_dir_image_falls_back_to_articles_attachments(tmp_path):

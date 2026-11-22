@@ -8,10 +8,11 @@ Design a magazine reading platform that uses AI to help a reader read The Econom
 
 Each article gives the reader:
 
-- The **English original**.
 - AI-generated **key takeaways** and **key points** for fully understanding the article.
 - **Background and related topics** to broaden knowledge.
 - A **mind tree** (claims -> evidence -> hidden assumptions) and **questions** that prompt the reader to rephrase the content, building critical thinking, reading depth, and breadth.
+
+A note is analysis only (Takeaways, Key Points, Background, Mind Tree as a PNG, Questions); it does not repeat the article text. The source text stays available in `issues/<date>/articles/` and, behind the two-key guard, in the Full Text Edition.
 
 Use: personal study, v1 is publish-only (no reader input collected).
 
@@ -41,7 +42,7 @@ Rules:
 
 ### Pipeline
 1. **Issue build, no AI (GitHub Actions workflow "Convert issue").** Input `issue_date`. It fetches the source PDF and cover, converts the PDF with **PyMuPDF** (one Markdown file per article, images extracted), and builds `issues/<date>/` (cover, articles, `full.md`, per-series copies, `meta.json`), then commits it to `main`. `issues/` is **raw storage** and is never published by the site as articles. No tokens or secrets.
-2. **Series import (local).** `run --from-dir issues/<date>/series/<slug> --issue-date <date>` imports a series into the vault. **AI analysis** is the only stage that uses AI (takeaways, key points, background, mind tree, questions) and runs **locally**. `run` also draws the mind tree as a PNG.
+2. **Series import (local).** `run --from-dir issues/<date>/series/<slug> --issue-date <date>` imports a series into the vault. **AI analysis** is the only stage that uses AI (takeaways, key points, background, mind tree, questions) and runs **locally**. `run` also draws the mind tree as a PNG (every leaf node in its own box); the note shows only that image, no text outline.
 3. **Render.** Templates in `scenes/` turn article Markdown + analysis JSON into the final notes. Output is **Markdown and JSON**.
 
 ### AI configuration

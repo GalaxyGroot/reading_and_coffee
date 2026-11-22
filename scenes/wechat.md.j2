@@ -13,17 +13,11 @@
 
 {% for t in background %}- {{ t }}
 {% endfor %}
-## Original Text
+{% if mindtree_image %}## Mind Tree
 
-{{ body }}
+![](attachments/{{ mindtree_image }})
 
-## Mind Tree
-
-{% if mindtree_image %}![](attachments/{{ mindtree_image }})
-
-{% endif %}{% for line in mind_tree %}{{ "  " * line.depth }}- {{ line.label }}
-{% endfor %}
-## Questions
+{% endif %}## Questions
 
 {% for t in questions %}- {{ t }}
 {% endfor %}

@@ -9,7 +9,7 @@
    python -m scripts.cli run --from-dir issues/2026-11-14/series/the-world-this-week --issue-date 2026-11-14 --limit 3
    ```
    Use `--only SLUG` (repeatable) to pick articles and `--limit N` to cap the count.
-4. Review the notes in Obsidian (`<vault>/2026-11-14/`). Each note embeds its mind tree PNG (`<vault>/attachments/<date>_<slug>-mindtree.png`, drawn by `run`).
+4. Review the notes in Obsidian (`<vault>/2026-11-14/`). A note is analysis only: Takeaways, Key Points, Background, Mind Tree, Questions. Each note embeds its mind tree PNG (`<vault>/attachments/<date>_<slug>-mindtree.png`, drawn by `run`).
 5. Optional: `python -m scripts.cli render 2026-11-14/<slug> --scene wechat` (or `zsxq`), then try the Obsidian plugins (see [publishing.md](publishing.md)).
 6. `python -m scripts.cli approve 2026-11-14/<slug>`, then commit and push to `main`.
 7. On the site: the home page shows the issue cover, the issue page lists approved articles, and Weekly headlines lists approved series articles. The Full Text Edition appears only if the site was built with both `SITE_FULL_EDITION=true` and `SITE_FULL_EDITION_ACCESS=confirmed` (see [deploy.md](deploy.md)).
@@ -59,7 +59,7 @@ python -m scripts.cli run --from-dir issues/2026-11-14/series/the-world-this-wee
 
 ### Mind tree picture
 
-`run` also draws the analysis `mind_tree` as a left-to-right PNG (coloured curved branches, one colour per top-level branch) and writes it to `<vault>/attachments/<issue-date>_<slug>-mindtree.png`. The note's Mind Tree section embeds it (`![[attachments/...]]`) above the bullet list, which stays. The picture is deterministic for the same analysis. An existing identical file is left alone; a file of the same name with different content is an error unless `--overwrite-notes` is given. If the note already exists and is kept, only the PNG is written and one line tells you that `--overwrite-notes` is needed for the note to embed it. To refresh a picture and its note after `--reanalyze` or editing the tree, rerun with `--overwrite-notes` (this overwrites the note). If drawing fails for an article, a warning is printed, the note is written without the picture, and the run continues. `approve` copies the PNG with the other embedded images.
+`run` also draws the analysis `mind_tree` as a left-to-right PNG (coloured curved branches, one colour per top-level branch) and writes it to `<vault>/attachments/<issue-date>_<slug>-mindtree.png`. The note's Mind Tree section embeds it (`![[attachments/...]]`) as the only content of that section: notes contain no text outline and no Original Text section (the article text stays in `issues/<date>/articles/`). Every leaf node of the tree is drawn in its own rounded box (light fill and border in its branch colour); internal nodes keep the coloured underline. If drawing fails the Mind Tree heading is omitted. The picture is deterministic for the same analysis. An existing identical file is left alone; a file of the same name with different content is an error unless `--overwrite-notes` is given. If the note already exists and is kept, only the PNG is written and one line tells you that `--overwrite-notes` is needed for the note to embed it. To refresh a picture and its note after `--reanalyze` or editing the tree, rerun with `--overwrite-notes` (this overwrites the note). If drawing fails for an article, a warning is printed, the note is written without the picture (and without the Mind Tree heading), and the run continues. `approve` copies the PNG with the other embedded images.
 
 ## 3. Review
 

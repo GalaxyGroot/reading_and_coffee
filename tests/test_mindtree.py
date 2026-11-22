@@ -5,7 +5,8 @@ import struct
 import pytest
 
 from scripts.cli import main
-from scripts.mindtree import assign_colors, mindtree_filename, render_mindtree, wrap_label
+from scripts.mindtree import (assign_colors, leaf_nodes, mindtree_filename, render_mindtree,
+                              tint, wrap_label)
 from scripts.render import render_note, scene_from_note
 from tests.test_cli import DATE, GOOD, FakeClient, approve, env, run  # noqa: F401
 
@@ -77,12 +78,12 @@ def _mind_section(note):
     return note.split("## Mind Tree\n", 1)[1].split("\n## Questions", 1)[0]
 
 
-def test_render_note_embeds_image_above_bullets():
+def test_render_note_embeds_only_the_image():
     vault = _mind_section(render_note(ART, FM, GOOD, "vault", mindtree_image=NAME))
-    assert vault.index(f"![[attachments/{NAME}]]") < vault.index("- root")
+    assert vault.strip() == f"![[attachments/{NAME}]]"
     for scene in ("wechat", "zsxq"):
         sec = _mind_section(render_note(ART, FM, GOOD, scene, mindtree_image=NAME))
-        assert sec.index(f"![](attachments/{NAME})") < sec.index("- root")
+        assert sec.strip() == f"![](attachments/{NAME})"
     assert "mindtree" not in render_note(ART, FM, GOOD, "vault")
 
 
@@ -105,7 +106,7 @@ def test_run_writes_mindtree_png_to_vault_attachments(env):
     assert all(p.read_bytes()[:4] == b"\x89PNG" for p in pngs)
     note = (env["vault"] / DATE / "tea-and-sympathy.md").read_text(encoding="utf-8")
     sec = _mind_section(note)
-    assert sec.index(f"![[attachments/{DATE}_tea-and-sympathy-mindtree.png]]") < sec.index("- root")
+    assert sec.strip() == f"![[attachments/{DATE}_tea-and-sympathy-mindtree.png]]"
 
 
 def test_rerun_does_not_rewrite_identical_png(env):
@@ -170,3 +171,26 @@ def test_dollar_signs_not_parsed_as_math(tmp_path):
     a = render_mindtree({"label": "Cost $1.4trn-$1.5trn", "children": []}, "", tmp_path / "a.png")
     b = render_mindtree({"label": "Cost 1.4trn-1.5trn", "children": []}, "", tmp_path / "b.png")
     assert _size(a)[0] - _size(b)[0] in range(0, 60)  # '$' widens the box by ~2 glyphs, no mathtext
+
+
+def test_leaf_nodes_are_exactly_the_childless_nodes_in_drawing_order():
+    leaves = leaf_nodes(TREE)
+    assert all(not n["children"] for n in leaves)
+    assert len(leaves) == 12
+    assert [n["label"] for n in leaves[:2]] == ["Assumption: " + LONG[:90], "Evidence: short"]
+    assert leaf_nodes({"label": "x", "children": [{"label": "a", "children": []}]})[0]["label"] == "a"
+
+
+def test_leaf_boxes_drawn(tmp_path):
+    boxed = render_mindtree(TREE, "Politics", tmp_path / "a.png").read_bytes()
+    plain = render_mindtree(TREE, "Politics", tmp_path / "b.png", leaf_boxes=False).read_bytes()
+    assert boxed != plain and boxed[:8] == plain[:8] == b"\x89PNG\r\n\x1a\n"
+    # a level-2 leaf gets a box too
+    shallow = {"label": "R", "children": [{"label": "A", "children": [{"label": "a1", "children": []}]}]}
+    assert render_mindtree(shallow, "R", tmp_path / "c.png").read_bytes() != \
+        render_mindtree(shallow, "R", tmp_path / "d.png", leaf_boxes=False).read_bytes()
+
+
+def test_leaf_box_fill_is_light_tint_of_branch_colour():
+    r, g, b = (int(tint("#1e88e5")[i:i + 2], 16) for i in (1, 3, 5))
+    assert min(r, g, b) > 200

@@ -10,7 +10,7 @@ Routes:
 | `/issues/<date>/` | cover, link to Weekly headlines, link to Full Text Edition (only when the flag is on), approved articles grouped by section; empty state when none |
 | `/issues/<date>/headlines/` | Weekly headlines: approved articles whose title matches a series in `config/series.yaml`, grouped by series, with `takeaways` from `analysis.json`; empty state when none |
 | `/issues/<date>/full/` | Full Text Edition rendered from `issues/<date>/full.md` with a table of contents; built ONLY when `SITE_FULL_EDITION=true` AND `SITE_FULL_EDITION_ACCESS=confirmed` |
-| `/<date>/<slug>/` | article reader (vault-note section order: Takeaways, Key Points, Background, Original Text, Mind Tree, Questions) |
+| `/<date>/<slug>/` | article reader (vault-note section order: Takeaways, Key Points, Background, Mind Tree, Questions; analysis only, no article text) |
 | `/issues/<date>/cover.jpg` | the issue cover copied from `issues/<date>/cover.jpg` |
 | `/sitemap.xml` | all pages above that were built |
 

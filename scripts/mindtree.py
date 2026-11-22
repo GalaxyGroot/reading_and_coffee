@@ -22,6 +22,8 @@ ROOT_FACE, ROOT_EDGE, TEXT_COLOR = "#eceff1", "#b0bec5", "#263238"
 FONT_SIZES = {1: 11.5, 2: 10.5, 3: 10, 4: 10}
 LINE_SPACING = 1.25
 PAD_X, PAD_Y, GAP_X, GAP_Y, MARGIN = 0.12, 0.07, 0.95, 0.42, 0.5  # inches
+BOX_PAD_X, BOX_PAD_Y, BOX_ROUND, BOX_LINE = 0.16, 0.11, 0.09, 1.5  # leaf boxes: inches / points
+BOX_TINT = 0.86  # share of white mixed into the branch colour for the leaf fill
 
 
 def mindtree_filename(issue_date: str, slug: str) -> str:
@@ -46,6 +48,20 @@ def assign_colors(tree: dict) -> dict[int, str]:
     for i, branch in enumerate(tree.get("children", [])):
         paint(branch, PALETTE[i % len(PALETTE)])
     return colors
+
+
+def leaf_nodes(tree: dict) -> list[dict]:
+    """Nodes without children, in drawing order (top to bottom)."""
+    kids = tree.get("children", [])
+    if not kids:
+        return [tree]
+    return [leaf for k in kids for leaf in leaf_nodes(k)]
+
+
+def tint(color: str, share: float = BOX_TINT) -> str:
+    """Light tint of a #rrggbb colour (mixed towards white)."""
+    rgb = [int(color[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(c + (255 - c) * share):02x}" for c in rgb)
 
 
 @dataclass
@@ -82,7 +98,7 @@ def _walk(n: _Node):
         yield from _walk(k)
 
 
-def render_mindtree(tree: dict, title: str, out_path: Path) -> Path:
+def render_mindtree(tree: dict, title: str, out_path: Path, *, leaf_boxes: bool = True) -> Path:
     colors = assign_colors(tree)
     root = _build(tree, 0, colors)
     fig = Figure(dpi=DPI)
@@ -101,7 +117,10 @@ def render_mindtree(tree: dict, title: str, out_path: Path) -> Path:
         else:
             weight = "bold" if n.depth == 1 else "normal"
             w, h = _size(fig, renderer, n.lines, FONT_SIZES.get(n.depth, 10), weight)
-            n.w, n.h = w + 2 * PAD_X, h + PAD_Y + 0.05
+            if leaf_boxes and not n.kids:
+                n.w, n.h = w + 2 * BOX_PAD_X, h + 2 * BOX_PAD_Y
+            else:
+                n.w, n.h = w + 2 * PAD_X, h + PAD_Y + 0.05
 
     # Columns: x from the widest node of each level.
     depth_max = max(n.depth for n in _walk(root))
@@ -134,8 +153,11 @@ def render_mindtree(tree: dict, title: str, out_path: Path) -> Path:
     ax.set_ylim(total_h, 0)  # y grows downward
     ax.axis("off")
 
+    def boxed(n: _Node) -> bool:
+        return leaf_boxes and not n.kids and n.depth > 0
+
     def underline_y(n: _Node) -> float:
-        return n.y + n.h / 2
+        return n.y if boxed(n) else n.y + n.h / 2  # boxed leaves connect at the left middle
 
     # Branches first (under the text), then nodes.
     for n in _walk(root):
@@ -162,6 +184,16 @@ def render_mindtree(tree: dict, title: str, out_path: Path) -> Path:
                 top += th + 0.15
             ax.text(n.x + n.w / 2, top, "\n".join(n.lines), ha="center", va="top", fontsize=11,
                     family=FONT, color=TEXT_COLOR, linespacing=LINE_SPACING, parse_math=False)
+            continue
+        if boxed(n):
+            ax.add_patch(FancyBboxPatch((n.x, n.y - n.h / 2), n.w, n.h,
+                                        boxstyle=f"round,pad=0,rounding_size={BOX_ROUND}",
+                                        facecolor=tint(n.color), edgecolor=n.color,
+                                        linewidth=BOX_LINE))
+            ax.text(n.x + BOX_PAD_X, n.y, "\n".join(n.lines), ha="left", va="center",
+                    fontsize=FONT_SIZES.get(n.depth, 10), family=FONT, color=TEXT_COLOR,
+                    fontweight="bold" if n.depth == 1 else "normal",
+                    linespacing=LINE_SPACING, parse_math=False)
             continue
         uy = underline_y(n)
         ax.plot([n.x, n.x + n.w], [uy, uy], color=n.color, linewidth=2.2 if n.depth == 1 else 1.6,
