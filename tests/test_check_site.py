@@ -101,6 +101,16 @@ def test_broken_internal_link_flagged(tmp_path):
     assert not any("example.com" in p for p in problems)
 
 
+def test_full_edition_env_needs_both_keys():
+    from scripts.check_site import full_edition_from_env as f
+    assert not f({})
+    assert not f({"SITE_FULL_EDITION": "true"})
+    assert not f({"SITE_FULL_EDITION_ACCESS": "confirmed"})
+    assert not f({"SITE_FULL_EDITION": "true", "SITE_FULL_EDITION_ACCESS": "yes"})
+    assert not f({"SITE_FULL_EDITION": "1", "SITE_FULL_EDITION_ACCESS": "confirmed"})
+    assert f({"SITE_FULL_EDITION": "true", "SITE_FULL_EDITION_ACCESS": "confirmed"})
+
+
 def test_full_edition_absent_by_default(tmp_path):
     c, d, i = _site(tmp_path, with_full=True)
     full = d / "issues" / "2026-01-03" / "full"

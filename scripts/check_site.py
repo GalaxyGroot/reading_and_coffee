@@ -132,14 +132,20 @@ def check(content: Path, dist: Path, issues: Path | None = None,
     return problems
 
 
+def full_edition_from_env(env) -> bool:
+    """Two-key guard, same as site/src/lib/paths.mjs: both values must be exact."""
+    return env.get("SITE_FULL_EDITION") == "true" and env.get("SITE_FULL_EDITION_ACCESS") == "confirmed"
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dist", type=Path, default=ROOT / "site" / "dist")
     ap.add_argument("--content", type=Path, default=ROOT / "content")
     ap.add_argument("--issues", type=Path, default=ROOT / "issues")
     ap.add_argument("--full-edition", action="store_true",
-                    default=os.environ.get("SITE_FULL_EDITION") == "true",
-                    help="expect the Full Text Edition pages (mirrors SITE_FULL_EDITION=true)")
+                    default=full_edition_from_env(os.environ),
+                    help="expect the Full Text Edition pages (mirrors SITE_FULL_EDITION=true "
+                         "plus SITE_FULL_EDITION_ACCESS=confirmed)")
     args = ap.parse_args(argv)
     problems = check(args.content, args.dist, args.issues, args.full_edition)
     for p in problems:
