@@ -24,6 +24,8 @@ The site never publishes `issues/<date>/articles/` or `series/` text, and `dist`
 
 `sitemap.xml` lists page URLs even though the site is `noindex` and may sit behind Cloudflare Access; it is not a secret and carries no article text.
 
+Image viewer (`assets/lightbox.js`): double-click or double-tap an image in the reading text (mind trees, article images) to open it full screen; zoom with the wheel, +/- buttons or keys, or a pinch; drag to move; Esc closes.
+
 Hooks in the markup: `data-reader` (article container), `data-toc` (table of contents `<nav>`), `data-theme-toggle`, `data-font="up|down"`, `data-progress`, `data-back-to-top`.
 
 - Obsidian embeds `![[attachments/x.png]]` become normal images (`lib/markdown.mjs`), copied next to the page (`dist/<date>/<slug>/attachments/`; Full Text Edition images go to `dist/issues/<date>/full/attachments/`).

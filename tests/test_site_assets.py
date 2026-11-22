@@ -48,7 +48,7 @@ def test_theme_set_before_paint():
     assert html.index("reader-theme") < html.index('href="/assets/styles.css"')
 
 
-@pytest.mark.parametrize("name", ["styles.css", "site.js"])
+@pytest.mark.parametrize("name", ["styles.css", "site.js", "lightbox.js"])
 def test_no_chinese_and_no_urls(name):
     text = (ASSETS / name).read_text(encoding="utf-8")
     assert not CJK.search(text)
@@ -63,3 +63,14 @@ def test_header_credits_source(name):
 def test_reading_font_is_georgia():
     css = (ASSETS / "styles.css").read_text(encoding="utf-8")
     assert re.search(r"--serif:\s*Georgia,", css)
+
+
+def test_image_viewer_is_wired_in():
+    html = _article_html()
+    assert 'src="/assets/lightbox.js"' in html
+    assert (DIST / "assets" / "lightbox.js").is_file()
+    js = (ASSETS / "lightbox.js").read_text(encoding="utf-8")
+    for needle in ("dblclick", "wheel", "pointerdown", "Escape", ".reader-markdown img"):
+        assert needle in js, needle
+    css = (ASSETS / "styles.css").read_text(encoding="utf-8")
+    assert ".lightbox-stage" in css and ".lightbox-img" in css

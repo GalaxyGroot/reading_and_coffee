@@ -80,6 +80,7 @@ function layout({ title, description, pathname, body, bodyClass = "", type = "we
   ${body}
   ${footer()}
   <script src="/assets/site.js" defer></script>
+  <script src="/assets/lightbox.js" defer></script>
 </body>
 </html>`;
 }
