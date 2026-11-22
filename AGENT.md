@@ -40,8 +40,8 @@ Rules:
 - Output style reference: `sorrow233/economist-zh-archive` (https://github.com/sorrow233/economist-zh-archive/tree/main). Use it for Markdown layout only; we do not translate.
 
 ### Pipeline
-1. **PDF -> Markdown, no AI.** Use **PyMuPDF** to split each issue into one Markdown file per article and extract images. No tokens or secrets, so it runs in **GitHub Actions** or locally.
-2. **AI analysis (post-processing).** Only this stage uses AI. It produces JSON: takeaways, key points, background, mind tree, questions. It runs **locally**.
+1. **Issue build, no AI (GitHub Actions workflow "Convert issue").** Input `issue_date`. It fetches the source PDF and cover, converts the PDF with **PyMuPDF** (one Markdown file per article, images extracted), and builds `issues/<date>/` (cover, articles, `full.md`, per-series copies, `meta.json`), then commits it to `main`. `issues/` is **raw storage** and is never published by the site as articles. No tokens or secrets.
+2. **Series import (local).** `run --from-dir issues/<date>/series/<slug> --issue-date <date>` imports a series into the vault. **AI analysis** is the only stage that uses AI (takeaways, key points, background, mind tree, questions) and runs **locally**. `run` also draws the mind tree as a PNG.
 3. **Render.** Templates in `scenes/` turn article Markdown + analysis JSON into the final notes. Output is **Markdown and JSON**.
 
 ### AI configuration
@@ -51,7 +51,7 @@ Rules:
 ### Review and release workflow
 1. Generate Markdown into the Obsidian vault `D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles`. This is the **review stage**: the developer reviews each article here.
 2. Once approved, copy the article into the release repo `GalaxyGroot/reading_and_coffee` (local clone: `github_personal/reading_and_coffee`, branch `main`) under `content/`, keyed by a stable ID (`<issue-date>/<slug>`). Nothing unreviewed is released.
-3. Push triggers **GitHub Actions**: build the static site and deploy to **Cloudflare Pages**. Actions does not produce the 公众号 / 知识星球 files; those are produced locally with `python -m scripts.cli render <id> --scene wechat|zsxq`.
+3. The site shows issue covers and **approved** articles only. Weekly headlines (per issue) are built from approved series articles. The Full Text Edition (`/issues/<date>/full/`) is built only when `SITE_FULL_EDITION=true` and is meant to sit behind a Cloudflare Access path rule. Push triggers **GitHub Actions**: build the static site and deploy to **Cloudflare Pages**. Actions does not produce the 公众号 / 知识星球 files; those are produced locally with `python -m scripts.cli render <id> --scene wechat|zsxq`.
 4. 微信公众号: the Obsidian plugin **"Weixin MP Publisher"** generates the 公众号 format; the user reviews before publishing. Never auto-publish.
 5. 知识星球: the Obsidian plugin **"Obsidian to Publish"** lays out the articles.
 
