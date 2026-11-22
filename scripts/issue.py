@@ -50,6 +50,8 @@ def load_series(path: Path) -> list[Series]:
     for e in entries:
         if not isinstance(e, dict) or not e.get("slug") or not e.get("name"):
             raise IssueError(f"{path}: each series needs a slug and a name")
+        if not re.fullmatch(r"[a-z0-9-]+", str(e["slug"])):
+            raise IssueError(f"{path}: series slug {str(e['slug'])!r} must match [a-z0-9-]+")
         out.append(Series(str(e["slug"]), str(e["name"]),
                           [str(t) for t in e.get("titles") or []],
                           [str(t) for t in e.get("title_prefixes") or []],

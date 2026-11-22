@@ -37,6 +37,12 @@ def series_cfg(tmp_path):
     ])
 
 
+def test_load_series_rejects_bad_slug(tmp_path):
+    p = write_series(tmp_path, [{"slug": "../x", "name": "X"}])
+    with pytest.raises(IssueError):
+        load_series(p)
+
+
 def test_match_series_exact_prefix_and_exclude():
     s = [Series("w", "W", ["Politics"], ["The world this week"], ["KAL's cartoon"]),
          Series("p", "P", [], ["Pol"], [])]
@@ -80,6 +86,7 @@ def test_full_md_image_links_resolve_from_issue_dir(synthetic_pdf, cover, series
     build_issue(synthetic_pdf, cover, DATE, out, series_cfg)
     d = out / DATE
     imgs = list((d / "articles" / "attachments").glob("*.png"))
+    assert imgs
     for img in imgs:
         assert f"![](articles/attachments/{img.name})" in (d / "full.md").read_text(encoding="utf-8")
         assert f"![](attachments/{img.name})" not in (d / "full.md").read_text(encoding="utf-8")

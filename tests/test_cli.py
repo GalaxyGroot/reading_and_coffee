@@ -192,15 +192,48 @@ def test_cross_issue_same_slug_images_do_not_collide(env, tmp_path):
 
 def test_image_name_collision_with_different_bytes_errors(env, capsys):
     assert run(env, FakeClient()) == 0
-    img = next((env["vault"] / "attachments").glob("*.png"))
+    img = next(p for p in (env["vault"] / "attachments").glob("*.png")
+               if not p.name.endswith("-mindtree.png"))
     img.write_bytes(b"different")
-    (env["vault"] / DATE / "dragons-and-data.md").unlink()
+    for n in notes(env):
+        n.unlink()
     assert run(env, FakeClient()) != 0
     assert img.read_bytes() == b"different"
     assert "differ" in capsys.readouterr().err
-    assert not (env["vault"] / DATE / "dragons-and-data.md").exists()
     assert run(env, FakeClient(), "--overwrite-notes") == 0
     assert img.read_bytes() != b"different"
+
+
+def _mindtree(env):
+    return next((env["vault"] / "attachments").glob("*-mindtree.png"))
+
+
+def test_mindtree_png_differs_with_kept_note_warns_and_keeps(env, capsys):
+    assert run(env, FakeClient()) == 0
+    png = _mindtree(env)
+    png.write_bytes(b"old")
+    capsys.readouterr()
+    assert run(env, FakeClient()) == 0
+    assert png.read_bytes() == b"old"
+    assert "mind tree PNG differs from the one in the vault (kept)" in capsys.readouterr().err
+
+
+def test_mindtree_png_differs_with_overwrite_notes_rewrites(env):
+    assert run(env, FakeClient()) == 0
+    png = _mindtree(env)
+    png.write_bytes(b"old")
+    assert run(env, FakeClient(), "--overwrite-notes") == 0
+    assert png.read_bytes() != b"old"
+
+
+def test_mindtree_png_differs_with_fresh_note_overwrites(env):
+    assert run(env, FakeClient()) == 0
+    png = _mindtree(env)
+    png.write_bytes(b"old")
+    for n in notes(env):
+        n.unlink()
+    assert run(env, FakeClient()) == 0
+    assert png.read_bytes() != b"old"
 
 
 def test_analysis_json_restored_when_note_kept(env):

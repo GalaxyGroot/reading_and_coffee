@@ -22,7 +22,8 @@ _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _LINK = re.compile(r"""\b(?:href|src)\s*=\s*["']([^"']*)["']""", re.IGNORECASE)
 _SCRIPT = re.compile(r"<(script|style)\b.*?</\1>", re.IGNORECASE | re.DOTALL)
 _FRONT = re.compile(r"(?:^|>)\s*---\s*\n\s*[A-Za-z_]+:")
-_UNDEFINED = re.compile(r"\bundefined\b")
+# Rendered artefacts only: `>undefined<`, `="undefined"`, and URL paths with an `undefined` segment.
+_UNDEFINED = re.compile(r"""(?:>\s*undefined\s*<|=\s*["']undefined["']|/undefined(?:["'/?#\s>]|$))""")
 _COVER = re.compile(r"/issues/(\d{4}-\d{2}-\d{2})/cover\.jpg")
 _LOC = re.compile(r"<loc>\s*([^<]*?)\s*</loc>")
 _RAW_SEGMENTS = {"articles", "series"}

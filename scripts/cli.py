@@ -231,12 +231,12 @@ def _analyze_and_write(articles, errors, args, cfg, client) -> int:
             continue
         png_name, png_bytes = _mindtree_png(analysis, art, slug, args.issue_date)
         png_dest = vault / "attachments" / png_name if png_name else None
-        if (png_dest is not None and png_dest.is_file() and png_dest.read_bytes() != png_bytes
-                and not args.overwrite_notes):
-            failed += 1
-            print(f"error: {art.id}: attachment {png_name} already exists in the vault "
-                  "with different content (use --overwrite-notes to overwrite)", file=sys.stderr)
-            continue
+        note_kept = (vault / args.issue_date / f"{slug}.md").exists() and not args.overwrite_notes
+        keep_png = (png_dest is not None and note_kept and png_dest.is_file()
+                    and png_dest.read_bytes() != png_bytes)
+        if keep_png:
+            print(f"warning: {art.id}: mind tree PNG differs from the one in the vault (kept); "
+                  "use --overwrite-notes to replace", file=sys.stderr)
         collision = next((img for img in art.images
                           if (vault / "attachments" / img.name).is_file()
                           and (vault / "attachments" / img.name).read_bytes() != img.read_bytes()),
@@ -252,7 +252,8 @@ def _analyze_and_write(articles, errors, args, cfg, client) -> int:
             dest = vault / "attachments" / img.name
             if not dest.exists() or (args.overwrite_notes and dest.read_bytes() != img.read_bytes()):
                 shutil.copyfile(img, dest)
-        if png_dest is not None and (not png_dest.is_file() or png_dest.read_bytes() != png_bytes):
+        if (png_dest is not None and not keep_png
+                and (not png_dest.is_file() or png_dest.read_bytes() != png_bytes)):
             png_dest.write_bytes(png_bytes)
         note = out_dir / f"{slug}.md"
         if not analysis_path(note).exists() or (args.overwrite_notes or not note.exists()):
@@ -303,9 +304,7 @@ def cmd_issue(args) -> int:
         raise CliError(str(e)) from None
     print(f"built {args.out_root / args.issue_date}: {result.article_count} articles")
     for slug, count in result.series_counts.items():
-        print(f"series {slug}: {count}")
-        if count == 0:
-            print(f"series {slug}: 0 articles matched")
+        print(f"series {slug}: {count}" if count else f"series {slug}: 0 articles matched")
     return 0
 
 

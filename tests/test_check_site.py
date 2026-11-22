@@ -124,10 +124,26 @@ def test_download_files_flagged(tmp_path):
     assert any("full.md" in p for p in problems)
 
 
+def test_undefined_in_prose_not_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    (d / "issues" / "2026-01-03" / "index.html").write_text(
+        "<title>Issue</title><p>the border remains undefined</p>", encoding="utf-8")
+    assert _run(c, d, i) == []
+
+
+def test_undefined_artefacts_flagged(tmp_path):
+    c, d, i = _site(tmp_path)
+    page = d / "issues" / "2026-01-03" / "index.html"
+    for html in ("<h1>undefined</h1>", '<a href="/undefined/">x</a>', '<a href="/a/undefined">x</a>',
+                 '<div data-x="undefined"></div>'):
+        page.write_text(f"<title>Issue</title>{html}", encoding="utf-8")
+        assert any("undefined" in p for p in _run(c, d, i)), html
+
+
 def test_front_matter_and_undefined_flagged(tmp_path):
     c, d, i = _site(tmp_path)
     (d / "issues" / "2026-01-03" / "index.html").write_text(
-        "<title>Issue</title><p>---\ntitle: x</p><p>undefined</p>", encoding="utf-8")
+        "<title>Issue</title><p>---\ntitle: x</p><p>undefined</p><h2>undefined</h2>", encoding="utf-8")
     problems = _run(c, d, i)
     assert any("front matter" in p for p in problems)
     assert any("undefined" in p for p in problems)
