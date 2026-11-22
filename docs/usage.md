@@ -12,7 +12,7 @@
 4. Review the notes in Obsidian (`<vault>/2026-11-14/`). Each note embeds its mind tree PNG (`<vault>/attachments/<date>_<slug>-mindtree.png`, drawn by `run`).
 5. Optional: `python -m scripts.cli render 2026-11-14/<slug> --scene wechat` (or `zsxq`), then try the Obsidian plugins (see [publishing.md](publishing.md)).
 6. `python -m scripts.cli approve 2026-11-14/<slug>`, then commit and push to `main`.
-7. On the site: the home page shows the issue cover, the issue page lists approved articles, and Weekly headlines lists approved series articles. The Full Text Edition appears only if the site was built with `SITE_FULL_EDITION=true` (see [deploy.md](deploy.md)).
+7. On the site: the home page shows the issue cover, the issue page lists approved articles, and Weekly headlines lists approved series articles. The Full Text Edition appears only if the site was built with both `SITE_FULL_EDITION=true` and `SITE_FULL_EDITION_ACCESS=confirmed` (see [deploy.md](deploy.md)).
 
 Flags when redoing work: `--reanalyze` re-runs the model for the selected articles and does not touch notes. `--overwrite-notes` overwrites the selected articles' vault notes, analysis JSON and attachments, so any review edits in that note are lost. The mind tree PNG is written without `--overwrite-notes`, but an existing note only embeds it when `--overwrite-notes` is given.
 
@@ -72,3 +72,5 @@ python -m scripts.cli approve 2026-11-01/tea-and-sympathy
 ```
 
 Copies the note (as `index.md`), `analysis.json` and referenced images into `content/<issue-date>/<slug>/`. Before copying it checks the note's front matter: valid YAML with non-empty string `title`, `section`, `issue_date` (quote it, `'2026-11-01'`) and `id`, and `id` equal to the approved id; otherwise nothing is copied. It refuses to overwrite an existing target unless `--force` is given. Only approved articles appear in `content/`.
+
+Deploys happen when a push to `main` triggers Cloudflare's own build (`cd site && npm ci && npm run build && cd .. && python3 scripts/check_site.py`); GitHub `deploy.yml` is manual-only. See [deploy.md](deploy.md).

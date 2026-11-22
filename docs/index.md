@@ -27,7 +27,7 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Zsxq scene template](../scenes/zsxq.md.j2) - Jinja2 template for the zsxq scene (initial render)
 - [Site check script](../scripts/check_site.py) - verifies the built site (used by CI and deploy)
 - [CI workflow](../.github/workflows/ci.yml) - tests, site build and check on pull requests and pushes
-- [Deploy workflow](../.github/workflows/deploy.yml) - build, check and deploy to Cloudflare Pages on push to main
+- [Deploy workflow](../.github/workflows/deploy.yml) - manual/backup deploy; a push to main is deployed by Cloudflare's own build
 - [Convert-issue workflow](../.github/workflows/convert-issue.yml) - manual: fetch source, build `issues/<date>/`, commit to main
 - [Pipeline lessons](experience_library/pipeline.md) - image collisions, approve swap, wikilink guarantee, degenerate analysis (with recurrence rules)
 - [Actions lessons](experience_library/actions.md) - where GitHub Actions and Cloudflare findings are recorded
@@ -48,5 +48,5 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Home page](../site/src/pages/index.astro) - issue covers grid
 - [Issue page](../site/src/pages/issues/[date]/index.astro) - cover and approved articles of one issue
 - [Weekly headlines page](../site/src/pages/issues/[date]/headlines.astro) - approved series articles per issue
-- [Full Text Edition page](../site/src/pages/issues/[date]/full.astro) - built only with `SITE_FULL_EDITION=true`
+- [Full Text Edition page](../site/src/pages/issues/[date]/full.astro) - built only with `SITE_FULL_EDITION=true` and `SITE_FULL_EDITION_ACCESS=confirmed`
 - [Wiki image plugin](../site/plugins/remark-wiki-images.mjs) - remark plugin resolving Obsidian image embeds

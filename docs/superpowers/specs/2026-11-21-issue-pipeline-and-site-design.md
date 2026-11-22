@@ -8,7 +8,7 @@ Make an issue a first-class unit. A GitHub Action fetches the source PDF and cov
 
 ## Goals
 - One manual workflow run per issue, input = issue date only (`YYYY-MM-DD`).
-- Per issue, stored in the repo: `cover.jpg`, text-only Markdown of every article, and per-series folders.
+- Per issue, stored in the repo: `cover.jpg`, text-only Markdown of every article, and per-series folders. (Text-only Markdown, but the issue's article images are kept as files under `articles/attachments/` and linked from the Markdown.)
 - Site: home page listing issues (cover thumbnails), an issue page (cover, approved articles), a reader page with table of contents, font-size control, dark/light theme and a reading-progress bar, plus SEO basics (title, description, canonical, Open Graph, sitemap) and a build check for broken links and duplicate titles.
 - Local command to bring a series from an issue into the vault and analyze it.
 - Two reader editions per issue (added after owner review of the reference site): **Weekly headlines** (`/issues/<date>/headlines/`, the approved series articles with their AI analysis, the same notes made for 公众号 and 知识星球) and **Full Text Edition** (`/issues/<date>/full/`, the source Markdown `full.md` rendered in magazine order with table of contents and reader controls). The reference site renders Markdown into pages; it does not embed the PDF.
@@ -28,7 +28,7 @@ Make an issue a first-class unit. A GitHub Action fetches the source PDF and cov
 - The Action commits to `main` with `contents: write` only on that workflow. Pushes by the workflow token do not trigger other workflows; deployment relies on the owner's Cloudflare build reacting to any push to `main`.
 - All earlier constraints hold: English-only, vault is the review stage, `approve` is the only path into `content/`, private repo, commit messages of 10 words or fewer.
 - Site keeps `noindex` until the owner decides on Access / indexing.
-- **Full Text Edition is off by default.** It is built only when the build setting `SITE_FULL_EDITION=true` is set. It contains the whole issue's unreviewed text, so the owner first puts a Cloudflare Access policy on the path `/issues/*/full/*` (headlines, covers and approved articles stay public), then turns the setting on. No Markdown or PDF download links are offered; if a Markdown download is added later it sits under the same path rule.
+- **Full Text Edition is off by default.** It is built only when both build settings `SITE_FULL_EDITION=true` and `SITE_FULL_EDITION_ACCESS=confirmed` are set (two-key guard). It contains the whole issue's unreviewed text, so the owner first puts a Cloudflare Access policy on the path `/issues/*/full/*` (headlines, covers and approved articles stay public), then turns the setting on. No Markdown or PDF download links are offered; if a Markdown download is added later it sits under the same path rule.
 
 ## Approaches considered
 - **A. Action stores raw output in `issues/`, site renders only approved content (chosen).** Keeps the review gate; the cover and issue list still appear automatically.
