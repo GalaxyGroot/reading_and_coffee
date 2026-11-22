@@ -17,7 +17,7 @@
 - Workflow input is `issue_date` (`YYYY-MM-DD`) only; https only; download limits 300 MB and 600 s as today; no secrets in the conversion workflow.
 - Raw output lives in `issues/<date>/`; the site must never render `issues/<date>/articles` or `series/` text. It renders `content/` (approved), each issue's `cover.jpg` and `meta.json`, and `issues/<date>/full.md` ONLY as the Full Text Edition page when the build env var `SITE_FULL_EDITION=true` (default off; `dist` must contain no `/issues/*/full/` pages otherwise). No PDF or Markdown download links.
 - No downloadable PDF or EPUB on the site. Pages keep `<meta name="robots" content="noindex, nofollow">`.
-- Own CSS/JS; do not copy code from the reference repo (no license).
+- Reader CSS/JS: owner decision 2026-11-21 (option B): copy and adapt `styles.css` and `site.js` from the reference repo (local copy at `D:/02-AITools/magazine_wechat_xinqiu/economist-zh-archive-main/site/assets/`). That repo has no license file; the owner accepts the risk. Do NOT copy its images (`editorial-hero.png`, `og-cover.png`) or its page templates/build code. Every copied file keeps a header comment crediting the source, and `NOTICE.md` records it.
 - Commit messages: 10 words or fewer, one line. Tests run with `python -m pytest -q`; keep output warning-free.
 - Article id stays `<issue-date>/<slug>`; images stay `<issue_date>_<slug>-p<pno>-<n>.png`.
 
@@ -116,7 +116,7 @@
 - Consumes: the data hooks from Task 4.
 - Produces: light and dark themes (persisted in `localStorage`, default follows `prefers-color-scheme`, no flash on load); font-size control (steps of 0.05, range 0.9–1.2, persisted); reading-progress bar; table of contents generated from `h2`/`h3` with the current section highlighted; back-to-top button; responsive cover grid; comfortable reading measure (about 65–75 characters); `prefers-reduced-motion` respected; keyboard-focusable controls with visible focus; contrast meeting WCAG AA in both themes; per-page `<title>`, description, canonical, Open Graph tags.
 
-- [ ] **Step 1:** Write `site.css` and `site.js` (own code); keep JS under ~200 lines and dependency-free.
+- [ ] **Step 1:** Start from the reference repo's `styles.css` and `site.js` (copy into `site/public/`, adapt): translate or remove Chinese text and selectors for features we do not have, drop references to its image assets and hero section, rename classes to match our markup (our hooks already use its `data-*` names: `data-theme-toggle`, `data-font`, `data-progress`, `data-back-to-top`, `data-reader`, `data-toc`), keep JS dependency-free, add a header comment crediting the source in each file, and create `NOTICE.md` in the repo root stating which files were adapted from where, that the source repo has no license file, and that the owner accepted this on 2026-11-21. Add anything our pages need that the reference lacks (cover grid, headlines list, empty states).
 - [ ] **Step 2:** Add a Python test `tests/test_site_assets.py` asserting the hooks exist in the built HTML for the sample article (`data-reader`, `data-toc`, `data-theme-toggle`, both `data-font` buttons, `data-progress`) and that `site.css`/`site.js` are referenced and present in `dist`.
 - [ ] **Step 3:** Build, run `check_site.py` and the new test; take a headless-browser screenshot of the home, issue and reader pages at desktop and mobile widths if a browser tool is available, otherwise note it as "visual check pending user".
 - [ ] **Step 4: Commit** `feat: reader styles and scripts`.
