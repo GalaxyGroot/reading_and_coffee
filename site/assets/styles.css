@@ -256,3 +256,5 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-o
 @media (max-width: 620px) {
   .reader-toolbar > a { max-width: none; }
 }
+.edition-off { opacity: .55; }
+.edition-off h2 { color: var(--muted); }

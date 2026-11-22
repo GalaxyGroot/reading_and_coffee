@@ -26,6 +26,10 @@ export function formatDate(dateString) {
     .format(new Date(`${dateString}T00:00:00Z`));
 }
 
+export function slashDate(dateString) {
+  return dateString.replaceAll("-", "/");
+}
+
 export function compactDate(dateString) {
   return dateString.replaceAll("-", ".");
 }

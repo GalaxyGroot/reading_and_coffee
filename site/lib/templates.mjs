@@ -1,6 +1,6 @@
 // Page templates. Layout and class names follow the economist-zh-archive reference site
 // (see ../../NOTICE.md); text is English only.
-import { SITE, absoluteUrl, compactDate, escapeHtml as h, formatDate, plural } from "../config.mjs";
+import { SITE, absoluteUrl, compactDate, escapeHtml as h, formatDate, plural, slashDate } from "../config.mjs";
 import { groupBySection } from "./content.mjs";
 
 const ICONS = {
@@ -140,7 +140,7 @@ export function homePage({ issues, articles }) {
     <div class="archive-date"><span>${compactDate(issue.date)}</span><small>${index === 0 ? "LATEST" : `ISSUE ${String(issues.length - index).padStart(2, "0")}`}</small></div>
     <div class="archive-cover">${cover(issue, "archive-thumb")}</div>
     <div class="archive-summary">
-      <h3><a href="/issues/${issue.date}/">The issue of ${h(formatDate(issue.date))}</a></h3>
+      <h3><a href="/issues/${issue.date}/">Issue: ${slashDate(issue.date)}</a></h3>
       <p>${h(issueDescription(issue))}</p>
     </div>
     <div class="archive-meta">${issue.headlines ? `<span>${plural(issue.headlines.articleCount, "headline article")}</span>` : ""}${issue.articles.length ? `<span>${plural(issue.articles.length, "approved article")}</span>` : ""}${issue.headlines ? "<span>Weekly headlines</span>" : ""}${issue.full ? "<span>Full text</span>" : ""}</div>
@@ -205,13 +205,18 @@ export function issuePage(issue) {
         <p>The whole issue in magazine order, with a table of contents and reader controls.</p>
         <a class="edition-read" href="/issues/${issue.date}/full/">Start reading ${icon("arrow")}</a>
       </article>`);
+  } else {
+    cards.push(`<article class="edition-off">
+        <p>02 · FULL TEXT EDITION</p><h2>Full Text Edition</h2>
+        <p>Not published on this site yet. It is switched off until the owner has put access control on it.</p>
+      </article>`);
   }
   const body = `<main id="content" class="issue-page">
     <header class="issue-masthead${issue.hasCover ? " has-cover" : ""}">
       ${cover(issue, "issue-cover", false)}
       <div>
         <p class="eyebrow dark">WEEKLY EDITION · ${compactDate(issue.date)}</p>
-        <h1>The issue of ${h(formatDate(issue.date))}</h1>
+        <h1>Issue: ${slashDate(issue.date)}</h1>
         <p class="issue-description">${h(issueDescription(issue))}</p>
         <dl class="issue-facts">
           <div><dt>Approved articles</dt><dd>${issue.articles.length}</dd></div>
@@ -220,7 +225,7 @@ export function issuePage(issue) {
         </dl>
       </div>
     </header>
-    <section class="edition-picker${cards.length === 1 ? " single" : ""}" aria-label="Choose an edition">${cards.join("")}</section>
+    <section class="edition-picker" aria-label="Choose an edition">${cards.join("")}</section>
     ${sections ? `<div class="issue-articles"><p class="eyebrow dark">IN THIS ISSUE</p>${sections}</div>` : ""}
     <nav class="back-nav"><a href="/#archive">&larr; All issues</a></nav>
   </main>`;
