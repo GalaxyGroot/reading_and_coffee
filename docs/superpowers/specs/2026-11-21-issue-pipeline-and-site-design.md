@@ -56,5 +56,5 @@ Exact visual design and CSS, the cover thumbnail size and format, how the cover 
 ## Note format change (owner decision, 2026-11-21)
 - Vault notes, the 公众号 / 知识星球 scene files and approved site articles no longer contain the **Original Text** section. A note is analysis only: Takeaways, Key Points, Background, Mind Tree, Questions. The source text stays available in `issues/<date>/articles/` and, behind the two-key guard, in the Full Text Edition.
 - The **Mind Tree** section shows only the PNG. The nested text outline is no longer rendered into notes (the `mind_tree` JSON stays in `analysis.json` because the PNG is drawn from it).
-- In the PNG every **leaf node is drawn in its own box** (rounded rectangle, light fill and border in the colour of its top-level branch); internal nodes keep the coloured-underline style.
+- In the PNG **every node is drawn in its own box** (rounded rectangle with the text inside, border in the colour of its top-level branch, fill tinted by depth: stronger for level 2, lighter for level 3, lightest from level 4); the root keeps its grey title box.
 - This also means approved articles on the site no longer republish the article text.

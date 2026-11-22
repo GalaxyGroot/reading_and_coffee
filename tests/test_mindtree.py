@@ -5,8 +5,8 @@ import struct
 import pytest
 
 from scripts.cli import main
-from scripts.mindtree import (assign_colors, leaf_nodes, mindtree_filename, render_mindtree,
-                              tint, wrap_label)
+from scripts.mindtree import (assign_colors, leaf_nodes, mindtree_filename, node_boxes,
+                              render_mindtree, tint, wrap_label)
 from scripts.render import render_note, scene_from_note
 from tests.test_cli import DATE, GOOD, FakeClient, approve, env, run  # noqa: F401
 
@@ -181,16 +181,34 @@ def test_leaf_nodes_are_exactly_the_childless_nodes_in_drawing_order():
     assert leaf_nodes({"label": "x", "children": [{"label": "a", "children": []}]})[0]["label"] == "a"
 
 
-def test_leaf_boxes_drawn(tmp_path):
-    boxed = render_mindtree(TREE, "Politics", tmp_path / "a.png").read_bytes()
-    plain = render_mindtree(TREE, "Politics", tmp_path / "b.png", leaf_boxes=False).read_bytes()
-    assert boxed != plain and boxed[:8] == plain[:8] == b"\x89PNG\r\n\x1a\n"
-    # a level-2 leaf gets a box too
-    shallow = {"label": "R", "children": [{"label": "A", "children": [{"label": "a1", "children": []}]}]}
-    assert render_mindtree(shallow, "R", tmp_path / "c.png").read_bytes() != \
-        render_mindtree(shallow, "R", tmp_path / "d.png", leaf_boxes=False).read_bytes()
+def _count(node):
+    return 1 + sum(_count(c) for c in node["children"])
 
 
-def test_leaf_box_fill_is_light_tint_of_branch_colour():
-    r, g, b = (int(tint("#1e88e5")[i:i + 2], 16) for i in (1, 3, 5))
-    assert min(r, g, b) > 200
+def test_every_non_root_node_is_boxed():
+    boxes = node_boxes(TREE, "Politics")
+    assert len(boxes) == _count(TREE) - 1 == 6 * 4
+    assert all(w > 0 and h > 0 for _, _, w, h in boxes)
+    single = {"label": "R", "children": [{"label": "A", "children": [{"label": "a1", "children": []}]}]}
+    assert len(node_boxes(single, "R")) == 2
+    assert node_boxes({"label": "Only", "children": []}, "Only") == []
+
+
+def test_boxes_do_not_overlap_or_clip():
+    boxes = node_boxes(TREE, "Politics")
+    for i, (x, y, w, h) in enumerate(boxes):
+        assert x >= 0 and y >= 0
+        for x2, y2, w2, h2 in boxes[i + 1:]:
+            assert x + w <= x2 or x2 + w2 <= x or y + h <= y2 or y2 + h2 <= y
+
+
+def test_deterministic_boxes():
+    assert node_boxes(TREE, "Politics") == node_boxes(TREE, "Politics")
+
+
+def test_fill_tint_gets_lighter_with_depth_and_stays_light():
+    from scripts.mindtree import BOX_TINT, DEPTH_TINT
+    assert DEPTH_TINT[1] < DEPTH_TINT[2] < BOX_TINT
+    for share in (DEPTH_TINT[1], DEPTH_TINT[2], BOX_TINT):
+        r, g, b = (int(tint("#e53935", share)[i:i + 2], 16) for i in (1, 3, 5))
+        assert min(r, g, b) > 120 and (r + g + b) / 3 > 150  # dark text stays readable
