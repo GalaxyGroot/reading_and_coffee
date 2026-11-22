@@ -144,3 +144,14 @@
 - [ ] **Step 1:** Update `AGENT.md` section 3 (pipeline: issue Action, `issues/` raw storage, series import, site shows only approved content) and `docs/usage.md` (run the workflow, `git pull`, `run --from-dir`, review, `approve`, push). Keep each addition short.
 - [ ] **Step 2:** Link every new file in `docs/index.md`; update `spec/README.md` release criteria (Action produces an issue folder, site shows cover and approved articles).
 - [ ] **Step 3: Commit** `docs: issue pipeline and site usage`.
+
+### Task 8: Analysis-only notes and boxed mind tree leaves
+
+**Files:** Modify `scripts/mindtree.py`, `scripts/render.py`, `scripts/cli.py` (if it reads sections), `tests/test_mindtree.py`, `tests/test_render.py`, `tests/test_cli.py` and any test that asserts an Original Text section or the bullet outline; docs (`AGENT.md`, `docs/usage.md`, `docs/publishing.md`, `site/README.md`).
+
+**Interfaces:** `render_mindtree` keeps its signature; leaf nodes are drawn as rounded boxes (fill = a light tint of the branch colour, border = the branch colour, text dark, same wrapping and no-overlap guarantees as today). `render_note` (all scenes) outputs the sections Takeaways, Key Points, Background, Mind Tree (only the image line: `![[attachments/<file>]]` in the vault scene, `![](attachments/<file>)` in wechat/zsxq), Questions. No Original Text section and no nested bullet list. When no PNG exists (render failed) the Mind Tree section is omitted with no empty heading.
+
+- [ ] **Step 1:** Tests first: `test_leaf_boxes_drawn` (rendered PNG differs from the no-box rendering and a helper `leaf_nodes(tree)` returns exactly the nodes without children), `test_note_has_no_original_text_section`, `test_mind_tree_section_is_image_only` (no `- ` bullets between the Mind Tree heading and the next heading), `test_mind_tree_section_omitted_without_png`, scenes wechat/zsxq likewise, `scene_from_note` still works on notes in the new format and on older notes that still have an Original Text section (it must not crash; leave such old sections untouched).
+- [ ] **Step 2-4:** FAIL, implement, PASS (full suite).
+- [ ] **Step 5:** Real check offline: re-render the PNGs for the real Politics and Business analyses into `work/mindtree-check/` and open them with the Read tool; boxes must not overlap or clip; iterate until clean. Do NOT write into the owner's vault.
+- [ ] **Step 6:** Update docs to the new note format; commit with a one-line message of 10 words or fewer.
