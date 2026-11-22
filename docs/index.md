@@ -39,3 +39,4 @@ Keep this current: every new doc, spec, or experience entry must be linked here.
 - [Series matcher (Node)](../site/src/lib/series.mjs) - site-side port of `match_series`; tested by `site/test/series.test.mjs`
 - [Issue loader](../site/src/lib/issues.ts) - site data layer for issues, approved articles and series groups
 - [Sample issue](../issues/2026-01-03/meta.json) - invented sample issue (cover, meta, full.md) so the site always builds
+- [Notice](../NOTICE.md) - reader CSS and JS adapted from the economist-zh-archive reference site (no license file; owner accepted 2026-11-21)

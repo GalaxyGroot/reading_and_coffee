@@ -1,0 +1,108 @@
+/*
+ * Reader behaviour for Reading and Coffee (dependency-free).
+ * Adapted from the site.js of the economist-zh-archive reference site
+ * (theme toggle, font-size control, progress bar, table-of-contents
+ * highlighting, back-to-top). No license file exists in that repository;
+ * copied and adapted by the owner's decision on 2026-11-21. See NOTICE.md.
+ * Hero parallax and reveal animations were NOT carried over.
+ * The first-paint theme is set by a tiny inline script in the layout head.
+ */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var MIN = 0.9, MAX = 1.2, STEP = 0.05;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage blocked */ } }
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  // Theme
+  var themeToggle = document.querySelector("[data-theme-toggle]");
+  function syncThemeButton() {
+    if (themeToggle) themeToggle.setAttribute("aria-pressed", root.dataset.theme === "dark" ? "true" : "false");
+  }
+  syncThemeButton();
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      store("reader-theme", next);
+      syncThemeButton();
+    });
+  }
+
+  // Font size (only meaningful where there is a reader)
+  var reader = document.querySelector("[data-reader]");
+  var fontButtons = document.querySelectorAll("[data-font]");
+  function clampScale(v) {
+    var n = Number(v);
+    if (!isFinite(n)) n = 1;
+    return Math.min(MAX, Math.max(MIN, Math.round(n * 20) / 20));
+  }
+  function setScale(v) {
+    var s = clampScale(v);
+    root.style.setProperty("--reader-scale", s.toFixed(2));
+    store("reader-font-scale", s.toFixed(2));
+    fontButtons.forEach(function (b) {
+      b.disabled = (b.dataset.font === "up" && s >= MAX - 1e-9) || (b.dataset.font === "down" && s <= MIN + 1e-9);
+    });
+  }
+  if (reader) {
+    setScale(load("reader-font-scale") || 1);
+    fontButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var now = Number(root.style.getPropertyValue("--reader-scale")) || 1;
+        setScale(now + (button.dataset.font === "up" ? STEP : -STEP));
+      });
+    });
+  } else {
+    fontButtons.forEach(function (b) { b.hidden = true; });
+  }
+
+  // Progress bar and back-to-top
+  var progress = document.querySelector("[data-progress]");
+  var backToTop = document.querySelector("[data-back-to-top]");
+  var ticking = false;
+  function update() {
+    var top = window.scrollY;
+    var available = root.scrollHeight - window.innerHeight;
+    var ratio = available > 0 ? Math.min(1, Math.max(0, top / available)) : 0;
+    if (progress) {
+      progress.style.transform = "scaleX(" + ratio + ")";
+      progress.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+    }
+    if (backToTop) backToTop.classList.toggle("is-visible", top > 600);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
+
+  // Table of contents: current section highlight (links are rendered from h2/h3 at build time)
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll("[data-toc] a"));
+  var targets = tocLinks.map(function (a) {
+    return a.hash ? document.getElementById(decodeURIComponent(a.hash.slice(1))) : null;
+  });
+  function highlight() {
+    var idx = -1;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i] && targets[i].getBoundingClientRect().top <= window.innerHeight * 0.25) idx = i;
+    }
+    tocLinks.forEach(function (a, i) {
+      var active = i === idx;
+      a.classList.toggle("is-active", active);
+      if (active) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  if (tocLinks.length) {
+    window.addEventListener("scroll", function () { requestAnimationFrame(highlight); }, { passive: true });
+    highlight();
+  }
+})();

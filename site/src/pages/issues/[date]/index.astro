@@ -13,21 +13,25 @@ const groups = groupBySection(issue.articles);
   description={`Approved reading notes for the issue of ${issue.date}.`}
   image={issue.hasCover ? `/issues/${issue.date}/cover.jpg` : undefined}
 >
-  <p><a href="/">&larr; All issues</a></p>
-  <h1>Issue {issue.date}</h1>
-  {issue.hasCover && <img src={`/issues/${issue.date}/cover.jpg`} alt={`Cover of the issue of ${issue.date}`} width="240" />}
-  <p class="meta">{issueCountLabel(issue.articles.length)}</p>
-  <nav aria-label="Editions">
-    <ul>
-      <li><a href={`/issues/${issue.date}/headlines/`}>Weekly headlines</a></li>
-      {issue.hasFull && <li><a href={`/issues/${issue.date}/full/`}>Full Text Edition</a></li>}
-    </ul>
-  </nav>
-  {groups.length === 0 && <p>No approved articles for this issue yet.</p>}
+  <p class="breadcrumb"><a href="/">&larr; All issues</a></p>
+  <div class={`issue-head${issue.hasCover ? "" : " no-cover"}`}>
+    {issue.hasCover && <img class="cover-thumb" src={`/issues/${issue.date}/cover.jpg`} alt={`Cover of the issue of ${issue.date}`} width="300" height="400" />}
+    <div>
+      <h1>Issue {issue.date}</h1>
+      <p class="meta">{issueCountLabel(issue.articles.length)}</p>
+      <nav aria-label="Editions">
+        <ul class="edition-links">
+          <li><a href={`/issues/${issue.date}/headlines/`}>Weekly headlines</a></li>
+          {issue.hasFull && <li><a href={`/issues/${issue.date}/full/`}>Full Text Edition</a></li>}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  {groups.length === 0 && <p class="empty-state">No approved articles for this issue yet.</p>}
   {groups.map(([section, items]) => (
     <section>
       <h2>{section}</h2>
-      <ul>
+      <ul class="article-list">
         {items.map((a) => <li><a href={`/${a.id}/`}>{a.data.title}</a></li>)}
       </ul>
     </section>

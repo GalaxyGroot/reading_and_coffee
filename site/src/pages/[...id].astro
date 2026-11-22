@@ -15,17 +15,23 @@ const date = article.data.issue_date;
   title={`${article.data.title} (${date}) - Reading and Coffee`}
   description={`${article.data.title}: takeaways and notes, ${article.data.section}, issue ${date}.`}
 >
-  <p><a href={`/issues/${date}/`}>&larr; Issue {date}</a> &middot; <a href="/">All issues</a></p>
-  <h1>{article.data.title}</h1>
+  <p class="breadcrumb"><a href={`/issues/${date}/`}>&larr; Issue {date}</a> &middot; <a href="/">All issues</a></p>
+  <h1 class="reader-title">{article.data.title}</h1>
   <p class="meta">{article.data.section} &middot; Issue {date}</p>
-  {toc.length > 0 && (
-    <nav data-toc aria-label="Table of contents">
-      <ol>
-        {toc.map((h) => <li class={`toc-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
-      </ol>
-    </nav>
-  )}
-  <article data-reader>
-    <Content />
-  </article>
+  <div class={`reader-shell${toc.length > 0 ? "" : " no-toc"}`}>
+    {toc.length > 0 && (
+      <aside class="reader-aside">
+        <nav data-toc aria-label="Table of contents">
+          <ol>
+            {toc.map((h) => <li class={`toc-${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
+      </aside>
+    )}
+    <div class="reader-article">
+      <article data-reader class="reader-markdown">
+        <Content />
+      </article>
+    </div>
+  </div>
 </Layout>

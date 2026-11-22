@@ -18,26 +18,33 @@ const ogImage = image ? new URL(image, siteUrl + "/").href : undefined;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
-    <style>
-      body { font-family: Georgia, serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
-      img { max-width: 100%; height: auto; }
-      a { color: #b00020; }
-      .meta { color: #666; font-size: 0.9rem; }
-      .controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-      .issue-list { list-style: none; padding: 0; }
-      .issue-list li { display: flex; gap: 1rem; align-items: center; margin: 1rem 0; }
-      .issue-list img { width: 5rem; }
-      [data-progress] { height: 3px; width: 0; background: #b00020; position: sticky; top: 0; }
-    </style>
+    <script is:inline>
+      (function () {
+        var r = document.documentElement, t = null, f = null;
+        try { t = localStorage.getItem("reader-theme"); f = localStorage.getItem("reader-font-scale"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        r.dataset.theme = t;
+        f = Number(f);
+        if (f >= 0.9 && f <= 1.2) r.style.setProperty("--reader-scale", f.toFixed(2));
+      })();
+    </script>
+    <link rel="stylesheet" href="/site.css" />
+    <script is:inline src="/site.js" defer></script>
   </head>
   <body>
-    <div data-progress role="progressbar" aria-label="Reading progress"></div>
-    <div class="controls">
-      <button type="button" data-theme-toggle>Theme</button>
-      <button type="button" data-font="down" aria-label="Smaller text">A-</button>
-      <button type="button" data-font="up" aria-label="Larger text">A+</button>
-    </div>
-    <slot />
-    <button type="button" data-back-to-top>Back to top</button>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div data-progress role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <header class="site-header">
+      <a class="wordmark" href="/">Reading and Coffee</a>
+      <div class="controls">
+        <button type="button" data-theme-toggle aria-pressed="false">Theme</button>
+        <button type="button" data-font="down" aria-label="Smaller text">A-</button>
+        <button type="button" data-font="up" aria-label="Larger text">A+</button>
+      </div>
+    </header>
+    <main id="main" class="page">
+      <slot />
+    </main>
+    <button type="button" class="back-to-top" data-back-to-top aria-label="Back to top">&uarr;</button>
   </body>
 </html>
