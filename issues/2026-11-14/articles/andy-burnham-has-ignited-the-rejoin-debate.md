@@ -36,9 +36,7 @@ Ironically, all this is happening just as Europe may soon look less attractive t
 
 Negotiations could nevertheless be surprisingly quick. Britain’s return would be a big win for the EU. The country’s laws are mostly still aligned with the bloc’s, and its negotiators are seasoned. But a return of Britain’s budget rebate is out of the question. European governments disagree over whether it would have to join the euro and the Schengen area. Some see British queasiness on these scores as a sign that, deep down, it does not want to be in the club.
 
-What is more, Britain’s opposition parties do not want to be in the
-
-EU. The nightmare scenario is a narrow victory for rejoin in a referendum, won on a misleading prospectus with insufficiently broad support in Westminster. Such a mandate might crumple in the negotiating room. If Britain sincerely chooses to rejoin, though, with all the obligations that entails, then it can. The country’s hardest step is the first: working out what it truly wants. ■
+What is more, Britain’s opposition parties do not want to be in the EU. The nightmare scenario is a narrow victory for rejoin in a referendum, won on a misleading prospectus with insufficiently broad support in Westminster. Such a mandate might crumple in the negotiating room. If Britain sincerely chooses to rejoin, though, with all the obligations that entails, then it can. The country’s hardest step is the first: working out what it truly wants. ■
 
 ![](attachments/2026-11-14_andy-burnham-has-ignited-the-rejoin-debate-p180-1.png)
 ![](attachments/2026-11-14_andy-burnham-has-ignited-the-rejoin-debate-p182-1.png)

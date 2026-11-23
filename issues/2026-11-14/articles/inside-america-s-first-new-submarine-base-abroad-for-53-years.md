@@ -30,9 +30,7 @@ An American commodore will command the American navy’s newly set-up Submarine 
 
 Enormous questions persist over AUKUS. The three countries’ plans foresee three to five Australian-flagged Virginias joining the American ones at Stirling in the early 2030s. But to meet the needs of both Australia and America, shipbuilders in Connecticut, Rhode Island and Virginia will have to raise their output from 1.2 boats a year to 2.3 by 2031. If they cannot, a future American president might not release any to Australia.
 
-Even bigger questions loom about the capacity of Britain’s shipyards and nuclear industry, tasked with building 12 of the new
-
-AUKUS-class boats due to enter service in the late 2030s, instead of the seven that Britain first planned. If America and Britain cannot invigorate their shipyards, they could leave Australia with a nuclear-submarine base but no nuclear-powered submarines of its own. ■
+Even bigger questions loom about the capacity of Britain’s shipyards and nuclear industry, tasked with building 12 of the new AUKUS-class boats due to enter service in the late 2030s, instead of the seven that Britain first planned. If America and Britain cannot invigorate their shipyards, they could leave Australia with a nuclear-submarine base but no nuclear-powered submarines of its own. ■
 
 ![](attachments/2026-11-14_inside-america-s-first-new-submarine-base-abroad-for-53-years-p65-1.png)
 ![](attachments/2026-11-14_inside-america-s-first-new-submarine-base-abroad-for-53-years-p66-1.png)

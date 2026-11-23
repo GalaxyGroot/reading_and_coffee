@@ -308,6 +308,8 @@ def cmd_issue(args) -> int:
     for slug, count in result.series_counts.items():
         print(f"series {slug}: {count}" if count else f"series {slug}: 0 articles matched")
     if result.warnings:
+        if hasattr(sys.stdout, "reconfigure"):  # a legacy console codec must not crash the report
+            sys.stdout.reconfigure(errors="replace")
         print(f"REVIEW: {len(result.warnings)} item(s) to check in the converted text:")
         for w in result.warnings:
             print(f"  - {w}")

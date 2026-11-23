@@ -3,11 +3,16 @@
 Errors (exit 1): full.md missing or tiny, replacement characters, a sentence still split across two
 paragraphs, or too many paragraphs ending mid-sentence. Everything else is listed as a warning.
 
-Usage: python -m scripts.check_text issues/2026-11-14 [--max-ratio 0.15]
+Usage: python -m scripts.check_text issues/2026-11-14 [--max-ratio 0.15] [--record]
+
+--record saves the paragraphs still ending mid-sentence (with the start of the next one) to
+config/text_review.json. Read them; real breaks go into tests/fixtures/text_cases.json as "join"
+cases (and the rule is fixed), legitimate ones as "keep" cases.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sys
@@ -16,6 +21,8 @@ from pathlib import Path
 from scripts.pdf_to_md import MIN_BROKEN, suspect_paragraphs
 
 MIN_CHARS = 5000
+ROOT = Path(__file__).resolve().parent.parent
+REVIEW_FILE = ROOT / "config" / "text_review.json"
 MAX_RATIO = 0.15  # share of text paragraphs that may end mid-sentence (subtitles, URLs, bylines)
 _SKIP = re.compile(r"^(#|!\[|https?://|//|---)|\d{4} \d{1,2}:\d{2} [AP]M")
 
@@ -47,11 +54,26 @@ def check_issue(issue_dir: Path, max_ratio: float = MAX_RATIO) -> tuple[list[str
     return errors, warnings
 
 
+def record_review(issue_dir: Path, path: Path = REVIEW_FILE) -> int:
+    """Save the still-suspect paragraphs of an issue for later review; returns how many."""
+    paras = _paragraphs((Path(issue_dir) / "full.md").read_text(encoding="utf-8"))
+    odd = set(suspect_paragraphs(paras))
+    items = [{"ends": a[-80:], "next": b[:60]} for a, b in zip(paras, paras[1:] + [""]) if a in odd]
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    data[Path(issue_dir).name] = items
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + chr(10), encoding="utf-8")
+    return len(items)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("issue_dir", type=Path)
     ap.add_argument("--max-ratio", type=float, default=MAX_RATIO)
+    ap.add_argument("--record", action="store_true", help="save the flagged paragraphs to config/text_review.json")
     args = ap.parse_args(argv)
+    if args.record and (args.issue_dir / "full.md").is_file():
+        print(f"recorded {record_review(args.issue_dir)} paragraph(s) in {REVIEW_FILE}")
     errors, warnings = check_issue(args.issue_dir, args.max_ratio)
     lines = [f"text check {args.issue_dir}: {len(errors)} error(s), {len(warnings)} warning(s)"]
     lines += [f"ERROR {e}" for e in errors] + [f"warning {w}" for w in warnings[:40]]

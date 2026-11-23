@@ -26,9 +26,7 @@ Its deep theme is being poor in America, a subject he knew from the inside—jus
 
 And the thing about Rocky’s character arc is that, like his match with Creed, it could go the other way. Working as a loan shark’s enforcer, he almost commits a vicious assault. Feeling disrespected, he berates his wily trainer before teaming up with him. You worry he might come on a bit too strong to Adrian.
 
-The bleaker tale inside Rocky’s unfolds in a minor key. The protagonist of this shadow movie is Paulie, Adrian’s brother, who works in a meatpacking freezer, insulating himself with liquor. “I can’t haul meat no more,” he rages. Paulie has a dream, or rather several. He is always looking for an angle, claiming to understand
-
-PR, or marketing, or boxing. When a deus ex machina in the form of Creed gives Rocky his shot, he—like Mr Stallone—doesn’t waste it. But the film shows that some people never get one.
+The bleaker tale inside Rocky’s unfolds in a minor key. The protagonist of this shadow movie is Paulie, Adrian’s brother, who works in a meatpacking freezer, insulating himself with liquor. “I can’t haul meat no more,” he rages. Paulie has a dream, or rather several. He is always looking for an angle, claiming to understand PR, or marketing, or boxing. When a deus ex machina in the form of Creed gives Rocky his shot, he—like Mr Stallone—doesn’t waste it. But the film shows that some people never get one.
 
 A fairy tale that knows it’s a fairy tale, “Rocky” isn’t as good as you remember: it’s better. Its greatness is captured in a perfectly paced exchange between Rocky and the promoter. “Do you believe that America is the land of opportunity?” the bigshot asks the bruised man in fingerless gloves. Rocky hesitates, just for a second, and says, “Yeah.” ■
 

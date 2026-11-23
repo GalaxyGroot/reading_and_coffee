@@ -8,9 +8,7 @@ source: TE_2026-11-14.pdf
 
 How the art of the deal may yet prevail over the art of denial Nov 12, 2026 05:45 PM | WASHINGTON, DC All hat and no majority
 
-DONALD TRUMP has a knack for fitting his politics into four letters. His supporters relish wearing red baseball caps emblazoned with
-
-MAGA. After his party got thumped in the midterm elections, he posted a picture on social media of the familiar cap bearing a new slogan: VETO.
+DONALD TRUMP has a knack for fitting his politics into four letters. His supporters relish wearing red baseball caps emblazoned with MAGA. After his party got thumped in the midterm elections, he posted a picture on social media of the familiar cap bearing a new slogan: VETO.
 
 A sign of things to come? Perhaps. With Democrats set to control both chambers of Congress starting in January, gridlock may seem inevitable. Yet Mr Trump would not be himself if he did not also expect to make deals. “After a couple of months of vetoes, they’ll call,” he predicted of Democrats. “And we’ll work together.”
 

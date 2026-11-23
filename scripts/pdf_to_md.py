@@ -27,7 +27,7 @@ NOISE = re.compile(
 # A wrapped sentence is rejoined only when the first half is long enough to be body text
 # (not a subtitle or caption) and the next block is not a shouting drop-cap opening.
 MIN_BROKEN = 50
-_DROP_CAP = re.compile(r"^[A-Z]{2,}(?:\W|$)")
+_DROP_CAP = re.compile(r"^[A-Z]{2,}"+chr(92)+"s+[A-Za-z]")  # "THE CLIMATE ...", but not "EFF. But"
 _NOTE = re.compile(r"^(Editor|Correction|Note)"+chr(92)+"b")
 
 

@@ -137,9 +137,7 @@ Yet there is much to worry about, too. Most South Africans are disillusioned wit
 
 To his credit Cyril Ramaphosa, South Africa’s president since 2018, acknowledges that his party is losing support. Other leaders, in Africa and elsewhere, instead rig elections and violently cling to power. Since 2024 at the national level he has led a Government of National Unity, in effect an ANC-DA coalition, that has brought some political stability and sensible reforms. But his tenure is entering its twilight. He will be replaced as party leader in 2027 and must leave the presidency no later than in 2029. He still has much to do to secure his desired legacy: as the disciple of Mandela who shored up South Africa’s graft-eroded institutions, reformed the economy and thwarted ruinous populism.
 
-An urgent priority for the country is to run its cities better. That requires more local power-sharing among parties, just as they have learned to do nationally. The ANC will have to get used to being, at times, a junior coalition partner. Some in the party would prefer to unite the so-called “black parties”, cutting deals with MK and the
-
-EFF. But that would lead to much worse and more corrupt governance, which voters would soon notice. Smaller parties, like ActionSA, which won 16% of the vote in Johannesburg, also face a test of their seriousness.
+An urgent priority for the country is to run its cities better. That requires more local power-sharing among parties, just as they have learned to do nationally. The ANC will have to get used to being, at times, a junior coalition partner. Some in the party would prefer to unite the so-called “black parties”, cutting deals with MK and the EFF. But that would lead to much worse and more corrupt governance, which voters would soon notice. Smaller parties, like ActionSA, which won 16% of the vote in Johannesburg, also face a test of their seriousness.
 
 A political realignment is under way that brings some risks for the continent’s largest economy. But mostly the change is welcome: voters are rewarding those who govern better, and punishing those who don’t, just as the architects of the constitution hoped they would. When the ANC failed to deliver a better life for all, voters looked for an alternative. Mandela would have understood. ■
 
@@ -493,9 +491,7 @@ An American commodore will command the American navy’s newly set-up Submarine 
 
 Enormous questions persist over AUKUS. The three countries’ plans foresee three to five Australian-flagged Virginias joining the American ones at Stirling in the early 2030s. But to meet the needs of both Australia and America, shipbuilders in Connecticut, Rhode Island and Virginia will have to raise their output from 1.2 boats a year to 2.3 by 2031. If they cannot, a future American president might not release any to Australia.
 
-Even bigger questions loom about the capacity of Britain’s shipyards and nuclear industry, tasked with building 12 of the new
-
-AUKUS-class boats due to enter service in the late 2030s, instead of the seven that Britain first planned. If America and Britain cannot invigorate their shipyards, they could leave Australia with a nuclear-submarine base but no nuclear-powered submarines of its own. ■
+Even bigger questions loom about the capacity of Britain’s shipyards and nuclear industry, tasked with building 12 of the new AUKUS-class boats due to enter service in the late 2030s, instead of the seven that Britain first planned. If America and Britain cannot invigorate their shipyards, they could leave Australia with a nuclear-submarine base but no nuclear-powered submarines of its own. ■
 
 ![](articles/attachments/2026-11-14_inside-america-s-first-new-submarine-base-abroad-for-53-years-p65-1.png)
 ![](articles/attachments/2026-11-14_inside-america-s-first-new-submarine-base-abroad-for-53-years-p66-1.png)
@@ -584,9 +580,7 @@ Until a few months ago not many people in Maharashtra, a prosperous western stat
 
 This is a familiar story. Every now and then a competent civil servant surfaces in a position that directly affects the public and actually does his job. The media duly elevate the official to something between a saint and an action hero. For a while citizens look on in stupefied wonder as they are reminded that the Indian state can work for their benefit. Then that official moves on to another posting and everything goes back to normal.
 
-Mr Mundhe, whose incorruptibility ensures he does not keep any posting for long, hopes his impact will last longer. He has proposed an ambitious restructuring of the FDA to the state government. He wants to add hundreds of food-safety officers as well as many more laboratories and technicians to bolster the state’s ability to test food, drugs and cosmetics. He also wants to automate some of the
-
-FDA’s surveillance. One example is to use data streams the government already receives from several sources to track milk supplies from cow to glass. The goal is to create a robust institution rather than one that relies on an energetic individual.
+Mr Mundhe, whose incorruptibility ensures he does not keep any posting for long, hopes his impact will last longer. He has proposed an ambitious restructuring of the FDA to the state government. He wants to add hundreds of food-safety officers as well as many more laboratories and technicians to bolster the state’s ability to test food, drugs and cosmetics. He also wants to automate some of the FDA’s surveillance. One example is to use data streams the government already receives from several sources to track milk supplies from cow to glass. The goal is to create a robust institution rather than one that relies on an energetic individual.
 
 Such ideas are not uncommon among India’s better bureaucrats, many of whom strive for excellence. Some even make progress at the margins. But they are the exceptions in a culture of chalta hai. As Niti Aayog, the government’s think-tank, put it in a report last year about the poor quality of official data, once a chalta hai mindset takes root it “shapes everything: how platforms are designed, how staff are trained, and how performance is judged. Slowly, quietly, quality becomes optional.” The Indian state has many weaknesses, but perfectionism is not among them.
 
@@ -664,9 +658,7 @@ Ted became fluent in Mandarin (on top of Russian, which he had mastered already 
 
 ## Xi Jinping’s chief ideologue is worried
 
-Wang Huning describes threats to the Communist Party and country
-
-CHINA’S RULER, Xi Jinping, is a student of history. Not history as one damn thing after another, but capital-H History: the grandiose undergraduates. Mr Xi has said that history progresses according to certain Marxist “laws”, advancing in “stages” on the road to communism. He often refers to “great changes unseen in a century”, suggesting that mankind has reached a new historical kind that is picked over by philosophers and stoned watershed.
+Wang Huning describes threats to the Communist Party and country CHINA’S RULER, Xi Jinping, is a student of history. Not history as one damn thing after another, but capital-H History: the grandiose undergraduates. Mr Xi has said that history progresses according to certain Marxist “laws”, advancing in “stages” on the road to communism. He often refers to “great changes unseen in a century”, suggesting that mankind has reached a new historical kind that is picked over by philosophers and stoned watershed.
 
 The great-changes idea is probably not Mr Xi’s. The far more likely inventor is Wang Huning (pictured above), who is the Communist Party’s fourth-ranked leader and unofficially its chief ideologue (he is probably the author of “Xi Jinping Thought”, which all cadres must study). Once a professor of political science, Mr Wang stands out among the grey men atop the party. He is the only one who has been a senior adviser to three leaders. Although his public-facing role is merely as head of a toothless advisory body, he is omnipresent on committees that draft big decisions.
 
@@ -1124,9 +1116,7 @@ africa/2026/11/12/africas-solar-revolution-is-vast-and-speedy
 
 ## Europe has been living beyond its means. Now the bills are due
 
-It accounts for half the world’s social spending, but its fractured politics make cuts difficult Nov 12, 2026 05:42 PM | BERLIN AND PARIS
-
-EUROPE’S COBBLED squares have echoed this autumn to the sound of police sirens and shattered glass. The continent is undergoing one of those periodic spasms, when parliamentary politics struggle to handle social discontent. In France and Germany, protests began against underinvestment in education. In Spain and Italy, it was a housing crisis. Across the continent there is anger at rising prices. The shared underlying problem is this: many Europeans want levels of public spending they can no longer afford, while fragmented parliaments and populist politics make it almost impossible to fix the problems.
+It accounts for half the world’s social spending, but its fractured politics make cuts difficult Nov 12, 2026 05:42 PM | BERLIN AND PARIS EUROPE’S COBBLED squares have echoed this autumn to the sound of police sirens and shattered glass. The continent is undergoing one of those periodic spasms, when parliamentary politics struggle to handle social discontent. In France and Germany, protests began against underinvestment in education. In Spain and Italy, it was a housing crisis. Across the continent there is anger at rising prices. The shared underlying problem is this: many Europeans want levels of public spending they can no longer afford, while fragmented parliaments and populist politics make it almost impossible to fix the problems.
 
 For decades Europe has offered its citizens an unusually comfortable level of benefits and protections. European Union countries spend 10% of GDP on public pensions, on average, nearly twice the share in America. EU countries devote nearly 30% of GDP to public social spending, compared with less than 20% in America. Angela Merkel, a German former chancellor, once noted with disapproval that Europe accounts for 7% of the world’s population, 25% of global GDP and 50% of global social spending. Europe, she concluded, “will have to work very hard to maintain its prosperity and way of life.”
 
@@ -1136,9 +1126,7 @@ Governments in such countries are under fresh strain from higher interest rates 
 
 The clamour from populists is drowning out those who try to talk sense about the budgetary arithmetic. Allianz, a European insurer, has devised a global “social resilience index”, to measure the vulnerability of different countries to unrest. It calculates that between 2020 and 2025 70% of strikes, riots and civil unrest took place in “advanced economies…where prosperity coexists with political polarisation and weak reform capacity”. Ludovic Subran, chief investment officer at the insurer, notes that this mix is particularly combustible because cost-of-living pressures are hurting so many people.
 
-Take Belgium, which will have a budget deficit in 2026 of 5% of
-
-GDP, and debt of 112% of GDP. On November 6th its prime minister, Bart De Wever, offered to resign over his government’s failure to agree on a budget for 2027. The populist-nationalist leader has failed to wrangle a five-party coalition into agreeing on deficit cuts, for example by modestly raising VAT. Or consider the Netherlands, whose young centrist prime minister, Rob Jetten, is running the country’s first minority government since the second world war, and has struggled to secure support for his budget.
+Take Belgium, which will have a budget deficit in 2026 of 5% of GDP, and debt of 112% of GDP. On November 6th its prime minister, Bart De Wever, offered to resign over his government’s failure to agree on a budget for 2027. The populist-nationalist leader has failed to wrangle a five-party coalition into agreeing on deficit cuts, for example by modestly raising VAT. Or consider the Netherlands, whose young centrist prime minister, Rob Jetten, is running the country’s first minority government since the second world war, and has struggled to secure support for his budget.
 
 Even in fiscally responsible Germany Friedrich Merz, the chancellor, has said that the welfare state is “no longer affordable”. Last year social spending rose by 6%; it now accounts for around 30% of GDP (see chart), two percentage points above pre-covid levels. Social-security charges, levied for pensions, health care and the like, are equivalent to around 42% of gross wages; without reform these are projected to reach nearly 50% by 2040 (employers cover half these costs). A sluggish economy and Germany’s deficit- limiting debt brake mean the federal government is in a tight fiscal spot, with more than €100bn of (cumulative) consolidation needed by 2030. Some two-thirds of Germans agree that the welfare state is no longer affordable; yet a majority oppose most specific proposals for cuts.
 
@@ -1273,9 +1261,7 @@ Ironically, all this is happening just as Europe may soon look less attractive t
 
 Negotiations could nevertheless be surprisingly quick. Britain’s return would be a big win for the EU. The country’s laws are mostly still aligned with the bloc’s, and its negotiators are seasoned. But a return of Britain’s budget rebate is out of the question. European governments disagree over whether it would have to join the euro and the Schengen area. Some see British queasiness on these scores as a sign that, deep down, it does not want to be in the club.
 
-What is more, Britain’s opposition parties do not want to be in the
-
-EU. The nightmare scenario is a narrow victory for rejoin in a referendum, won on a misleading prospectus with insufficiently broad support in Westminster. Such a mandate might crumple in the negotiating room. If Britain sincerely chooses to rejoin, though, with all the obligations that entails, then it can. The country’s hardest step is the first: working out what it truly wants. ■
+What is more, Britain’s opposition parties do not want to be in the EU. The nightmare scenario is a narrow victory for rejoin in a referendum, won on a misleading prospectus with insufficiently broad support in Westminster. Such a mandate might crumple in the negotiating room. If Britain sincerely chooses to rejoin, though, with all the obligations that entails, then it can. The country’s hardest step is the first: working out what it truly wants. ■
 
 ![](articles/attachments/2026-11-14_andy-burnham-has-ignited-the-rejoin-debate-p180-1.png)
 ![](articles/attachments/2026-11-14_andy-burnham-has-ignited-the-rejoin-debate-p182-1.png)
@@ -1565,9 +1551,7 @@ The scandal could also revive a handful of stalled bills to tighten China’s ac
 
 If Mr Huang goes, it will be a sorry end to a brilliant career. He co- founded Nvidia in 1993 to make graphics chips for video games. But in the mid-2010s Mr Huang became convinced that AI would transform computing, and that Nvidia’s form of chip would provide its essential building blocks. The bet proved prescient. Between the start of 2023 and the beginning of this year Nvidia’s share price rose 13-fold. In October 2025 it became the first company to be worth more than $5trn.
 
-Finding a permanent successor would be hard. Jay Goldberg of Seaport Research Partners, a firm of analysts, reckons that “nobody can fill Jensen’s leather jacket”. Although Nvidia has grown into a giant, with some 40,000 employees, it is run as an extension of its charismatic leader. Mr Huang is a micromanager, with some 60 people reporting directly to him. His ties with suppliers such as
-
-TSMC, a Taiwanese chip manufacturer, and SK Hynix, a South Korean memory-maker, have helped secure scarce capacity. Some outsiders have been floated, including Lisa Su, boss of AMD (and a distant relative of Mr Huang). Yet any newcomer would inherit a firm full of the old boss’s loyalists.
+Finding a permanent successor would be hard. Jay Goldberg of Seaport Research Partners, a firm of analysts, reckons that “nobody can fill Jensen’s leather jacket”. Although Nvidia has grown into a giant, with some 40,000 employees, it is run as an extension of its charismatic leader. Mr Huang is a micromanager, with some 60 people reporting directly to him. His ties with suppliers such as TSMC, a Taiwanese chip manufacturer, and SK Hynix, a South Korean memory-maker, have helped secure scarce capacity. Some outsiders have been floated, including Lisa Su, boss of AMD (and a distant relative of Mr Huang). Yet any newcomer would inherit a firm full of the old boss’s loyalists.
 
 Nvidia’s performance may hold up for now. Mr Goldberg notes that many of its chips are sold out into next year, and demand for AI gear remains strong. But the saga looks set to be a lasting distraction, even if Mr Huang is replaced. On November 9th shareholders filed a class-action accusing the company and Mr Huang of misleading investors when they responded to reports about the relationship between him and Ms Huang.
 
@@ -1617,11 +1601,7 @@ To understand what has gone wrong, consider the four elements of SoftBank’s be
 
 Turn next to Mr Son’s $65bn bet on OpenAI. The model-maker has delayed its plans for a public share offering, allowing its arch-rival Anthropic, which set its price range on November 10th, to beat it to the stock market. That will slow any payout for SoftBank, which borrowed vast sums to invest in OpenAI. Analysts estimate that the ratio of SoftBank’s debts to the value of its assets has risen from 16% at the end of September to somewhere between 20% and 25%, SoftBank’s self-imposed notional maximum. Some expect it to hit 28% by March. That has made lenders twitchy. This month spreads on SoftBank’s five-year credit-default swaps hit a four-year high, implying a 31% probability of it being unable to service its borrowings.
 
-Another of Mr Son’s debt-fuelled bids, to buy the robotics arm of
-
-ABB, a European machinery-maker, is also in peril. This month regulators in China, the division’s biggest market, blocked the sale of the local business to SoftBank. They are said to be uncomfortable with the prospect of Mr Son harvesting data from
-
-ABB’s machines to help OpenAI and others train models. SoftBank and ABB are exploring whether a carve-out of the Chinese business would salvage the deal, though doing so would make the purchase less worthwhile.
+Another of Mr Son’s debt-fuelled bids, to buy the robotics arm of ABB, a European machinery-maker, is also in peril. This month regulators in China, the division’s biggest market, blocked the sale of the local business to SoftBank. They are said to be uncomfortable with the prospect of Mr Son harvesting data from ABB’s machines to help OpenAI and others train models. SoftBank and ABB are exploring whether a carve-out of the Chinese business would salvage the deal, though doing so would make the purchase less worthwhile.
 
 Last, and the latest to run into trouble, is SoftBank’s investment in
 
@@ -1629,9 +1609,7 @@ AI infrastructure. This includes what will, if built, be one of the world’s la
 
 The company has given few details about the written-down kit, other than to deny that it was related to the project in Ohio. But the situation suggests that SoftBank may be rethinking its broader ambitions. Part of what lies behind the recent market turmoil surrounding AI is a change in the political wind. Several victorious Democratic candidates in America’s elections this month, including the next governor of Ohio, campaigned aggressively against data- centre development.
 
-Mr Son is not alone in having staked his firm and his reputation on
-
-AI. He may yet be vindicated, if Arm’s data-centre business takes off or OpenAI’s listing is a roaring success. He and his firm have suffered setbacks—and staged comebacks—before. As a new chapter in the AI fable unfolds, will the goose produce once again?
+Mr Son is not alone in having staked his firm and his reputation on AI. He may yet be vindicated, if Arm’s data-centre business takes off or OpenAI’s listing is a roaring success. He and his firm have suffered setbacks—and staged comebacks—before. As a new chapter in the AI fable unfolds, will the goose produce once again?
 
 ■
 
@@ -1680,9 +1658,7 @@ It is a bad time for producers of playthings. The Iran war has sent commodity pr
 
 The challenges go deeper still. Anthony Bonadio of Wells Fargo, a bank, reckons the industry is in structural decline. Birth rates are falling and children are abandoning toys at ever-younger ages. On average, American children aged between eight and 18 spend 7.5 hours per day on screens, leaving little time for physical toys.
 
-Global sales have grown at a meagre compound annual rate of 3% over the past decade, mostly through higher prices, according to
-
-UBS, another bank. Even that overstates things. Circana, a data provider, points out that much of the growth has been in categories where nostalgic adults are propping up sales. That includes trading- card games (think Hasbro’s “Magic: The Gathering”) and building sets (Lego).
+Global sales have grown at a meagre compound annual rate of 3% over the past decade, mostly through higher prices, according to UBS, another bank. Even that overstates things. Circana, a data provider, points out that much of the growth has been in categories where nostalgic adults are propping up sales. That includes trading- card games (think Hasbro’s “Magic: The Gathering”) and building sets (Lego).
 
 The pattern is reflected at Mattel. On November 5th it reported that sales of Hot Wheels (another favourite of kidults) were up by 6% in the third quarter, year on year. But those for Barbie were down by 10%, and Fisher-Price, a brand for infants, plunged by 15%. The company slashed its annual forecast for sales and profits.
 
@@ -1692,9 +1668,7 @@ To date, Mattel has struggled to make use of this treasure trove. “Barbie”, 
 
 Video games have also been a disappointment. In 2018 Mattel set up a mobile-gaming studio in collaboration with NetEase, a Chinese gaming giant; this year it acquired its partner’s 50% stake in the venture. But releases such as UNO! Mobile, based on the card game, have been better at attracting eyeballs than generating money. Because mobile games are cheap to make—more so now with the rise of artificial intelligence—competition is fierce.
 
-Even so, rivals have had better luck than Mattel cashing in on their
-
-IP. Hasbro worked with a video-game studio to produce Monopoly Go!, an adaptation of its infamous board game; the app, released in 2023, generated $41m in royalties for the toymaker in its most recent quarter alone. Mr Lynch will be hoping for similar feats from Mattel’s IP. Barbie may soon be put to work once again. ■
+Even so, rivals have had better luck than Mattel cashing in on their IP. Hasbro worked with a video-game studio to produce Monopoly Go!, an adaptation of its infamous board game; the app, released in 2023, generated $41m in royalties for the toymaker in its most recent quarter alone. Mr Lynch will be hoping for similar feats from Mattel’s IP. Barbie may soon be put to work once again. ■
 
 ![](articles/attachments/2026-11-14_the-company-behind-barbie-wants-to-be-an-entertainment-giant-p240-1.png)
 
@@ -1884,9 +1858,7 @@ economics/2026/11/12/where-to-find-the-anti-ai-trade
 
 How the art of the deal may yet prevail over the art of denial Nov 12, 2026 05:45 PM | WASHINGTON, DC All hat and no majority
 
-DONALD TRUMP has a knack for fitting his politics into four letters. His supporters relish wearing red baseball caps emblazoned with
-
-MAGA. After his party got thumped in the midterm elections, he posted a picture on social media of the familiar cap bearing a new slogan: VETO.
+DONALD TRUMP has a knack for fitting his politics into four letters. His supporters relish wearing red baseball caps emblazoned with MAGA. After his party got thumped in the midterm elections, he posted a picture on social media of the familiar cap bearing a new slogan: VETO.
 
 A sign of things to come? Perhaps. With Democrats set to control both chambers of Congress starting in January, gridlock may seem inevitable. Yet Mr Trump would not be himself if he did not also expect to make deals. “After a couple of months of vetoes, they’ll call,” he predicted of Democrats. “And we’ll work together.”
 
@@ -2040,9 +2012,7 @@ The problem concerns a set of equations, known as Yang-Mills theory, which physi
 
 Physicists have good reason to trust Yang-Mills theory. They use it to make predictions about particle behaviour which are borne out to a staggering degree of accuracy. Mathematicians, however, being of a more rigorous bent, would like to confirm it stands on firm mathematical footing.
 
-The first part of the Yang-Mills problem aims to do just that. That involves proving the theory breaks no rules and has no exceptions, all without making any simplifying approximations. The committee which OpenAI convened has confirmed that, in their judgment, the model has successfully cleared that hurdle. To do so, the physicists checked that the AI’s formalisation of its solution in Lean, computer code confirming the proof’s internal logic, corresponded to the problem at hand. Although the committee has published the formalisation, which runs to around 1m lines of computer code, the
-
-AI’s 1,147-page “natural language” proof—which, the committee members said, “we do not claim to fully understand”—has not yet been shared. No reason for this secrecy has yet been given.
+The first part of the Yang-Mills problem aims to do just that. That involves proving the theory breaks no rules and has no exceptions, all without making any simplifying approximations. The committee which OpenAI convened has confirmed that, in their judgment, the model has successfully cleared that hurdle. To do so, the physicists checked that the AI’s formalisation of its solution in Lean, computer code confirming the proof’s internal logic, corresponded to the problem at hand. Although the committee has published the formalisation, which runs to around 1m lines of computer code, the AI’s 1,147-page “natural language” proof—which, the committee members said, “we do not claim to fully understand”—has not yet been shared. No reason for this secrecy has yet been given.
 
 What is known for now is that the proof builds on techniques developed in the 1980s by Tadeusz Balaban, a researcher at Rutgers University. “There were no obvious showstoppers in his programme, but [it] was very complicated,” says Edward Witten, a mathematician and physicist at the Institute for Advanced Study in New Jersey, who helped formulate the official Yang-Mills problem statement. “I actually believe if there had been ten Balabans, this would have been done by the 1990s.”
 
@@ -2110,9 +2080,7 @@ Dentists were either quacks (Louis XIV’s medical adviser favoured treating cav
 
 In “The Grim Old Days”, Ms Follett lays out in gruesome detail how life was before the Industrial Revolution, thus offering a rip- roaring reminder of why material progress matters. In the old days even palaces stank, for no one had flush toilets. Chamber pots were emptied into cesspits or out of the window. During the Dutch Golden Age, rules required compensation for passersby whose clothes were ruined by falling “night soil”, but elsewhere people just had to wipe it off and wish they had a spare outfit, which most did not. Dismal sanitation spread disease and killed in other ways, too. In 1184 a wooden floor collapsed during political negotiations in Erfurt, plunging a room filled with nobles of the Holy Roman Empire into a “latrine cesspit”, where 60 of them drowned.
 
-The popular idea that pre-industrial labourers led more leisurely lives than their harassed modern peers is bunk. It is based on an estimate by Gregory Clark, a historian, that medieval English workers toiled for 150 days a year. However, Dr Clark later concluded that it was more like 300. And even that fails to account for the domestic drudgery that occupied nearly every waking hour. People today may gripe about fuel prices, but pre-industrial peasants had to walk miles to gather wood to heat their gruel and avoid freezing to death in winter. Even the rich were cold: Louis
-
-XIV’s wine sometimes froze on his table.
+The popular idea that pre-industrial labourers led more leisurely lives than their harassed modern peers is bunk. It is based on an estimate by Gregory Clark, a historian, that medieval English workers toiled for 150 days a year. However, Dr Clark later concluded that it was more like 300. And even that fails to account for the domestic drudgery that occupied nearly every waking hour. People today may gripe about fuel prices, but pre-industrial peasants had to walk miles to gather wood to heat their gruel and avoid freezing to death in winter. Even the rich were cold: Louis XIV’s wine sometimes froze on his table.
 
 Some people think food today is worse than in the past, since so much of it is highly processed. Ms Follett invites us into an old- fashioned kitchen—or rather the single, cramped, smoke-packed room in which a typical family cooked, ate, fought and slept. Their diet was hard bread and bland porridge. Since the water was foul, even babies were fed bread soaked in beer, which damaged their brains.
 
@@ -2182,9 +2150,7 @@ Its deep theme is being poor in America, a subject he knew from the inside—jus
 
 And the thing about Rocky’s character arc is that, like his match with Creed, it could go the other way. Working as a loan shark’s enforcer, he almost commits a vicious assault. Feeling disrespected, he berates his wily trainer before teaming up with him. You worry he might come on a bit too strong to Adrian.
 
-The bleaker tale inside Rocky’s unfolds in a minor key. The protagonist of this shadow movie is Paulie, Adrian’s brother, who works in a meatpacking freezer, insulating himself with liquor. “I can’t haul meat no more,” he rages. Paulie has a dream, or rather several. He is always looking for an angle, claiming to understand
-
-PR, or marketing, or boxing. When a deus ex machina in the form of Creed gives Rocky his shot, he—like Mr Stallone—doesn’t waste it. But the film shows that some people never get one.
+The bleaker tale inside Rocky’s unfolds in a minor key. The protagonist of this shadow movie is Paulie, Adrian’s brother, who works in a meatpacking freezer, insulating himself with liquor. “I can’t haul meat no more,” he rages. Paulie has a dream, or rather several. He is always looking for an angle, claiming to understand PR, or marketing, or boxing. When a deus ex machina in the form of Creed gives Rocky his shot, he—like Mr Stallone—doesn’t waste it. But the film shows that some people never get one.
 
 A fairy tale that knows it’s a fairy tale, “Rocky” isn’t as good as you remember: it’s better. Its greatness is captured in a perfectly paced exchange between Rocky and the promoter. “Do you believe that America is the land of opportunity?” the bigshot asks the bruised man in fingerless gloves. Rocky hesitates, just for a second, and says, “Yeah.” ■
 

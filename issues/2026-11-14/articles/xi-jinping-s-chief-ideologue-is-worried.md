@@ -6,9 +6,7 @@ id: 2026-11-14/xi-jinping-s-chief-ideologue-is-worried
 source: TE_2026-11-14.pdf
 ---
 
-Wang Huning describes threats to the Communist Party and country
-
-CHINA’S RULER, Xi Jinping, is a student of history. Not history as one damn thing after another, but capital-H History: the grandiose undergraduates. Mr Xi has said that history progresses according to certain Marxist “laws”, advancing in “stages” on the road to communism. He often refers to “great changes unseen in a century”, suggesting that mankind has reached a new historical kind that is picked over by philosophers and stoned watershed.
+Wang Huning describes threats to the Communist Party and country CHINA’S RULER, Xi Jinping, is a student of history. Not history as one damn thing after another, but capital-H History: the grandiose undergraduates. Mr Xi has said that history progresses according to certain Marxist “laws”, advancing in “stages” on the road to communism. He often refers to “great changes unseen in a century”, suggesting that mankind has reached a new historical kind that is picked over by philosophers and stoned watershed.
 
 The great-changes idea is probably not Mr Xi’s. The far more likely inventor is Wang Huning (pictured above), who is the Communist Party’s fourth-ranked leader and unofficially its chief ideologue (he is probably the author of “Xi Jinping Thought”, which all cadres must study). Once a professor of political science, Mr Wang stands out among the grey men atop the party. He is the only one who has been a senior adviser to three leaders. Although his public-facing role is merely as head of a toothless advisory body, he is omnipresent on committees that draft big decisions.
 

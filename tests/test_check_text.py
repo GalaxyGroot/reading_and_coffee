@@ -45,3 +45,23 @@ def test_empty_missing_and_garbled(tmp_path):
 def test_cli_exit_codes(tmp_path, capsys):
     assert main([str(issue(tmp_path, GOOD))]) == 0
     assert main([str(tmp_path / "missing")]) == 1
+
+
+def test_recorded_real_cases_still_behave():
+    import json
+    from pathlib import Path
+    from scripts.pdf_to_md import continues
+    cases = json.loads((Path(__file__).parent / "fixtures" / "text_cases.json").read_text(encoding="utf-8"))
+    assert len(cases["join"]) > 100 and cases["keep"]
+    wrong_join = [c for c in cases["join"] if not continues(c["prev"], c["next"])]
+    wrong_keep = [c for c in cases["keep"] if continues(c["prev"], c["next"])]
+    assert not wrong_join and not wrong_keep, (wrong_join[:3], wrong_keep[:3])
+
+
+def test_record_saves_flagged_paragraphs(tmp_path):
+    import json
+    from scripts.check_text import record_review
+    d = issue(tmp_path, GOOD + "\n\nA long sentence that was cut off by the page, so it ends with the\n\nNext paragraph.")
+    target = tmp_path / "review.json"
+    assert record_review(d, target) == 1
+    assert json.loads(target.read_text(encoding="utf-8"))["2026-11-14"][0]["next"].startswith("Next")

@@ -16,11 +16,7 @@ To understand what has gone wrong, consider the four elements of SoftBank’s be
 
 Turn next to Mr Son’s $65bn bet on OpenAI. The model-maker has delayed its plans for a public share offering, allowing its arch-rival Anthropic, which set its price range on November 10th, to beat it to the stock market. That will slow any payout for SoftBank, which borrowed vast sums to invest in OpenAI. Analysts estimate that the ratio of SoftBank’s debts to the value of its assets has risen from 16% at the end of September to somewhere between 20% and 25%, SoftBank’s self-imposed notional maximum. Some expect it to hit 28% by March. That has made lenders twitchy. This month spreads on SoftBank’s five-year credit-default swaps hit a four-year high, implying a 31% probability of it being unable to service its borrowings.
 
-Another of Mr Son’s debt-fuelled bids, to buy the robotics arm of
-
-ABB, a European machinery-maker, is also in peril. This month regulators in China, the division’s biggest market, blocked the sale of the local business to SoftBank. They are said to be uncomfortable with the prospect of Mr Son harvesting data from
-
-ABB’s machines to help OpenAI and others train models. SoftBank and ABB are exploring whether a carve-out of the Chinese business would salvage the deal, though doing so would make the purchase less worthwhile.
+Another of Mr Son’s debt-fuelled bids, to buy the robotics arm of ABB, a European machinery-maker, is also in peril. This month regulators in China, the division’s biggest market, blocked the sale of the local business to SoftBank. They are said to be uncomfortable with the prospect of Mr Son harvesting data from ABB’s machines to help OpenAI and others train models. SoftBank and ABB are exploring whether a carve-out of the Chinese business would salvage the deal, though doing so would make the purchase less worthwhile.
 
 Last, and the latest to run into trouble, is SoftBank’s investment in
 
@@ -28,9 +24,7 @@ AI infrastructure. This includes what will, if built, be one of the world’s la
 
 The company has given few details about the written-down kit, other than to deny that it was related to the project in Ohio. But the situation suggests that SoftBank may be rethinking its broader ambitions. Part of what lies behind the recent market turmoil surrounding AI is a change in the political wind. Several victorious Democratic candidates in America’s elections this month, including the next governor of Ohio, campaigned aggressively against data- centre development.
 
-Mr Son is not alone in having staked his firm and his reputation on
-
-AI. He may yet be vindicated, if Arm’s data-centre business takes off or OpenAI’s listing is a roaring success. He and his firm have suffered setbacks—and staged comebacks—before. As a new chapter in the AI fable unfolds, will the goose produce once again?
+Mr Son is not alone in having staked his firm and his reputation on AI. He may yet be vindicated, if Arm’s data-centre business takes off or OpenAI’s listing is a roaring success. He and his firm have suffered setbacks—and staged comebacks—before. As a new chapter in the AI fable unfolds, will the goose produce once again?
 
 ■
 
