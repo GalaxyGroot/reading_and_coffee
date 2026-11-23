@@ -1,0 +1,69 @@
+"""Check the converted text of an issue before it is committed or released.
+
+Errors (exit 1): full.md missing or tiny, replacement characters, a sentence still split across two
+paragraphs, or too many paragraphs ending mid-sentence. Everything else is listed as a warning.
+
+Usage: python -m scripts.check_text issues/2026-11-14 [--max-ratio 0.15]
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+from pathlib import Path
+
+from scripts.pdf_to_md import MIN_BROKEN, suspect_paragraphs
+
+MIN_CHARS = 5000
+MAX_RATIO = 0.15  # share of text paragraphs that may end mid-sentence (subtitles, URLs, bylines)
+_SKIP = re.compile(r"^(#|!\[|https?://|//|---)|\d{4} \d{1,2}:\d{2} [AP]M")
+
+
+def _paragraphs(text: str) -> list[str]:
+    return [p.strip() for p in text.split("\n\n") if p.strip() and not _SKIP.search(p.strip())]
+
+
+def check_issue(issue_dir: Path, max_ratio: float = MAX_RATIO) -> tuple[list[str], list[str]]:
+    full = Path(issue_dir) / "full.md"
+    if not full.is_file():
+        return [f"{full}: missing"], []
+    text = full.read_text(encoding="utf-8")
+    errors, warnings = [], []
+    if len(text) < MIN_CHARS:
+        errors.append(f"{full}: only {len(text)} characters; the conversion looks empty")
+    if "�" in text:
+        errors.append(f"{full}: contains replacement characters (broken encoding)")
+    paras = _paragraphs(text)
+    odd = suspect_paragraphs(paras)
+    odd_set = set(odd)
+    for prev, nxt in zip(paras, paras[1:]):
+        if prev in odd_set and nxt[:1].islower():
+            errors.append(f"sentence split across paragraphs: ...{prev[-40:]!r} / {nxt[:40]!r}")
+    ratio = len(odd) / len(paras) if paras else 0.0
+    if ratio > max_ratio:
+        errors.append(f"{len(odd)} of {len(paras)} paragraphs ({ratio:.0%}) end mid-sentence; limit {max_ratio:.0%}")
+    warnings += [f"ends mid-sentence: ...{p[-60:]!r}" for p in odd]
+    return errors, warnings
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("issue_dir", type=Path)
+    ap.add_argument("--max-ratio", type=float, default=MAX_RATIO)
+    args = ap.parse_args(argv)
+    errors, warnings = check_issue(args.issue_dir, args.max_ratio)
+    lines = [f"text check {args.issue_dir}: {len(errors)} error(s), {len(warnings)} warning(s)"]
+    lines += [f"ERROR {e}" for e in errors] + [f"warning {w}" for w in warnings[:40]]
+    if len(warnings) > 40:
+        lines.append(f"... and {len(warnings) - 40} more warnings")
+    print("\n".join(lines))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("### Text check\n\n```\n" + "\n".join(lines) + "\n```\n")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

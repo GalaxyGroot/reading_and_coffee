@@ -57,3 +57,9 @@ def test_pull_rebase_precedes_push():
     commit = next(r for r in _runs() if "git push" in r)
     assert "git pull --rebase origin main" in commit
     assert commit.index("pull --rebase") < commit.index("git push")
+
+
+def test_text_check_runs_before_the_commit():
+    text = WF.read_text(encoding="utf-8")
+    assert "scripts.check_text" in text
+    assert text.index("scripts.check_text") < text.index("Commit issue to main")

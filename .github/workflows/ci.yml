@@ -23,6 +23,9 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - name: Install Python package
         run: pip install -e .
+      - name: Check converted issue text
+        run: |
+          for d in issues/*/; do python -m scripts.check_text "$d"; done
       - name: Run tests
         run: python -m pytest -q
       - name: Build site

@@ -41,6 +41,8 @@ jobs:
         run: python -m scripts.cli fetch --issue-date "$ISSUE_DATE" --out-dir work/dl
       - name: Build issue folder
         run: python -m scripts.cli issue "work/dl/TE_$ISSUE_DATE.pdf" --cover work/dl/cover.jpg --issue-date "$ISSUE_DATE" --out-root issues
+      - name: Check converted text (blocks the commit on broken text)
+        run: python -m scripts.check_text "issues/$ISSUE_DATE"
       - uses: actions/upload-artifact@v4
         with:
           name: issue-${{ inputs.issue_date }}
