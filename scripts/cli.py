@@ -20,6 +20,7 @@ from scripts.issue import IssueError, build_issue, load_series, rebuild_series
 from scripts.mindtree import mindtree_filename, render_mindtree
 from scripts.pdf_to_md import Article, convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
+from scripts.series_edit import add_cover_titles, unmatched_titles
 from scripts.review_text import apply_review, review
 from scripts.source import SourceError, fetch_issue
 from scripts.check_text import check_issue
@@ -454,6 +455,31 @@ def cmd_review_text(args, client) -> int:
     return 1 if errors else 0
 
 
+def cmd_cover(args) -> int:
+    """Ask for the cover-story article titles of an issue and save them in config/series.yaml."""
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid issue date {args.issue_date!r}; expected YYYY-MM-DD")
+    titles = [t.strip() for t in args.title or [] if t.strip()]
+    if not args.title:
+        print(f"Cover story article titles for {args.issue_date}, one per line (empty line to finish).")
+        while True:
+            line = _ask(f"  title {len(titles) + 1}: ").strip()
+            if not line:
+                break
+            titles.append(line)
+    if not titles:
+        raise CliError("no titles given; nothing changed")
+    missing = unmatched_titles(args.repo / "issues" / args.issue_date, titles)
+    for t in missing:
+        print(f"warning: no converted article is titled {t!r} (check spelling after the issue is converted)")
+    try:
+        add_cover_titles(args.series, args.issue_date, titles)
+    except IssueError as e:
+        raise CliError(str(e)) from None
+    print(f"saved {len(titles)} cover-story title(s) for {args.issue_date} in {args.series}")
+    return 0
+
+
 def cmd_headlines(args) -> int:
     """Ask which reviewed series notes to include, then write issues/<date>/headlines.md."""
     series = load_series(args.series)
@@ -561,6 +587,11 @@ def build_parser() -> argparse.ArgumentParser:
     hl.add_argument("--pick", metavar="LIST",
                     help="skip the question: 'all' or numbers like 1,2 (numbering as listed)")
     hl.add_argument("--yes", action="store_true", help="skip the final confirmation")
+    cv = sub.add_parser("cover", help="save the cover-story article titles of an issue in config/series.yaml")
+    cv.add_argument("issue_date", metavar="YYYY-MM-DD")
+    cv.add_argument("--title", action="append", metavar="TITLE", help="repeat per title; omit to be asked")
+    cv.add_argument("--repo", type=Path, default=REPO_ROOT)
+    cv.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
     rt = sub.add_parser("review-text", help="AI review of full.md: find broken sentences, save rules, rebuild")
     rt.add_argument("issue_date", metavar="YYYY-MM-DD")
     rt.add_argument("--repo", type=Path, default=REPO_ROOT)
@@ -594,6 +625,8 @@ def main(argv=None, client=None) -> int:
             return cmd_series(args)
         if args.cmd == "headlines":
             return cmd_headlines(args)
+        if args.cmd == "cover":
+            return cmd_cover(args)
         if args.cmd == "review-text":
             return cmd_review_text(args, client)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)
