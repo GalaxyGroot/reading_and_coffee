@@ -42,9 +42,7 @@ The clearest shift away from gerontocracy may be in public spending. Wonks at th
 
 Pots of money continue to flow to the elderly. But because so many people are ageing so fast, individual oldsters are losing out. By 2024 the American old were getting six times as much government largesse as younger cohorts rather than ten times. In the majority of the other 29 rich countries we examine, we find similar trends. In Italy old-age spending has gone from almost 15 times as much as spending on families and children before the pandemic to less than ten times as much.
 
-Some of the narrowing of the largesse gap has to do with how much governments are splurging on the old. Many have put a lid on health-care spending, which disproportionately flows to the elderly. After soaring during the 2000s, American health spending has been roughly flat as a share of the economy. Many other countries in the
-
-OECD have also bent the health-care curve, thanks to expanded use of cheap generics, stingier payments to health-care providers and other cost control.
+Some of the narrowing of the largesse gap has to do with how much governments are splurging on the old. Many have put a lid on health-care spending, which disproportionately flows to the elderly. After soaring during the 2000s, American health spending has been roughly flat as a share of the economy. Many other countries in the OECD have also bent the health-care curve, thanks to expanded use of cheap generics, stingier payments to health-care providers and other cost control.
 
 Public pensions are changing, too. Reforms in the 1990s had, bizarrely given ageing populations, reduced the average age at which people in the OECD retired, from about 65 to 61 (see chart 5). Pension systems thus had to support old folk for longer. Now governments are encouraging people to stay in work. In the past decade the average age at which an Italian man retires has increased by four years. Even in France, which has one of the world’s most generous pension systems, the age at which people hang up their boots is rising.
 

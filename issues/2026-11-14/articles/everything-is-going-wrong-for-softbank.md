@@ -18,9 +18,7 @@ Turn next to Mr Son’s $65bn bet on OpenAI. The model-maker has delayed its pla
 
 Another of Mr Son’s debt-fuelled bids, to buy the robotics arm of ABB, a European machinery-maker, is also in peril. This month regulators in China, the division’s biggest market, blocked the sale of the local business to SoftBank. They are said to be uncomfortable with the prospect of Mr Son harvesting data from ABB’s machines to help OpenAI and others train models. SoftBank and ABB are exploring whether a carve-out of the Chinese business would salvage the deal, though doing so would make the purchase less worthwhile.
 
-Last, and the latest to run into trouble, is SoftBank’s investment in
-
-AI infrastructure. This includes what will, if built, be one of the world’s largest data centres, a ten-gigawatt project in Ohio for which OpenAI is the primary tenant. Yet having rushed to nail down contracts for its data centres, SoftBank has cancelled reservations for power-generation equipment, taking a $3.7bn writedown.
+Last, and the latest to run into trouble, is SoftBank’s investment in AI infrastructure. This includes what will, if built, be one of the world’s largest data centres, a ten-gigawatt project in Ohio for which OpenAI is the primary tenant. Yet having rushed to nail down contracts for its data centres, SoftBank has cancelled reservations for power-generation equipment, taking a $3.7bn writedown.
 
 The company has given few details about the written-down kit, other than to deny that it was related to the project in Ohio. But the situation suggests that SoftBank may be rethinking its broader ambitions. Part of what lies behind the recent market turmoil surrounding AI is a change in the political wind. Several victorious Democratic candidates in America’s elections this month, including the next governor of Ohio, campaigned aggressively against data- centre development.
 

@@ -22,17 +22,11 @@ Lo-fi is a volume play. Hi-fi is a value one. But they have something in common:
 
 A24, an independent studio, has mastered the art of making people not only watch its films but talk about them. Even one of its documentaries—Nathan Fielder’s “You Can See Everything”—is close to blockbuster status.
 
-Each peak is relatively AI-proof. Owned by Google, YouTube offers
+Each peak is relatively AI-proof. Owned by Google, YouTube offers AI tools to creators. It is the biggest distribution platform for AI- made video content. At the other end, people watch World Cup football matches, and perhaps also films like “The Odyssey”, precisely because they are triumphs of human endeavour. This makes them hard for bots to copy.
 
-AI tools to creators. It is the biggest distribution platform for AI- made video content. At the other end, people watch World Cup football matches, and perhaps also films like “The Odyssey”, precisely because they are triumphs of human endeavour. This makes them hard for bots to copy.
+Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two Hollywood studios, is a case in point. Its two streaming platforms, HBO Max and Paramount Plus, cater respectively to film buffs and middle America. Its 50 cable channels range from CNN to the Food Network. Its sports rights straddle American football and tennis. From next year onwards, to satisfy one of the antitrust conditions of the merger, it aims to churn out a new film every fortnight or so. A similar spray-and-pray approach is common across mainstream music, gaming and publishing.
 
-Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two Hollywood studios, is a case in point. Its two streaming platforms,
-
-HBO Max and Paramount Plus, cater respectively to film buffs and middle America. Its 50 cable channels range from CNN to the Food Network. Its sports rights straddle American football and tennis. From next year onwards, to satisfy one of the antitrust conditions of the merger, it aims to churn out a new film every fortnight or so. A similar spray-and-pray approach is common across mainstream music, gaming and publishing.
-
-Combine all Skydance’s broadcast, cable and streaming services, and they still draw less attention than YouTube. Bundle together
-
-HBO and Paramount Plus, as planned early next year, and they will still be less than half the size of Netflix. As for producing upscale movies, it would be easier if Skydance’s acquisition spree had not saddled it with $87bn of debt.
+Combine all Skydance’s broadcast, cable and streaming services, and they still draw less attention than YouTube. Bundle together HBO and Paramount Plus, as planned early next year, and they will still be less than half the size of Netflix. As for producing upscale movies, it would be easier if Skydance’s acquisition spree had not saddled it with $87bn of debt.
 
 Netflix may be big enough to survive as a stand-alone streamer. Disney is buoyed by its theme parks. Skydance looks stuck in the mid-size trap. It could join forces with the American arm of TikTok, part-owned by Oracle, to counter YouTube (the chairmen of Oracle and Skydance are father and son). It could use AI to cut operating costs and invest more in premium films and TV. What it cannot do is muddle through. The valley between the peaks is a dangerous place to be. ■
 

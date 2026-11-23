@@ -65,3 +65,14 @@ def test_record_saves_flagged_paragraphs(tmp_path):
     target = tmp_path / "review.json"
     assert record_review(d, target) == 1
     assert json.loads(target.read_text(encoding="utf-8"))["2026-11-14"][0]["next"].startswith("Next")
+
+
+def test_acronym_openings_continue_the_sentence_but_caps_headlines_do_not():
+    from scripts.pdf_to_md import continues
+    prev = "A serious international agenda for the future of this topic should explain how, and"
+    for nxt in ("AI safety should explain not only how it", "HBO and Paramount Plus, as planned early",
+                "OECD conflates an institutional line", "EU tries to shield its market from rivals.",
+                "IMF bail-out in 2028 as its coding industry"):
+        assert continues(prev, nxt), nxt
+    assert not continues(prev, "THE CLIMATE does not care where the carbon dioxide accumulates")
+    assert not continues(prev, "COULD THE news be much more dramatic?")

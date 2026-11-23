@@ -64,9 +64,7 @@ Natasha Ferguson
 
 Founder N.F. Orange Economy Advisory Kingston, Jamaica Please leave the club I implore you to stop describing the OECD as a “club” of mostly rich countries, the latest example being in your Charlemagne column of October 17th. You correctly distinguish other global bodies by their structure, for instance, referring to the G7 more accurately as a “group” of rich countries. But while the G7 operates primarily as an informal, high-level political forum (a “group” or “club” format), the OECD is a formal, treaty-based international organisation with a permanent secretariat, structured directorates, and legally binding frameworks on international taxation, anti-bribery and economic policy.
 
-Continuing to apply a casual, reductive shorthand like “club” to the
-
-OECD conflates an institutional, data-driven regulatory body with informal political coalitions. It inadvertently diminishes the rigorous, global standard-setting work that the organisation performs.
+Continuing to apply a casual, reductive shorthand like “club” to the OECD conflates an institutional, data-driven regulatory body with informal political coalitions. It inadvertently diminishes the rigorous, global standard-setting work that the organisation performs.
 
 ERIC PARK
 

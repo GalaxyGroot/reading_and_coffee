@@ -9,6 +9,8 @@ from pathlib import Path
 import pymupdf
 import yaml
 
+from scripts.text_rules import Rules, load_rules
+
 TERMINALS = ".!?:;\"”■"  # a paragraph ending like this is complete
 TITLE_RATIO = 1.2  # a block this much larger than body text starts an article
 FURNITURE_RATIO = 0.5  # blocks repeated on more than this share of pages are furniture
@@ -27,22 +29,33 @@ NOISE = re.compile(
 # A wrapped sentence is rejoined only when the first half is long enough to be body text
 # (not a subtitle or caption) and the next block is not a shouting drop-cap opening.
 MIN_BROKEN = 50
-_DROP_CAP = re.compile(r"^[A-Z]{2,}"+chr(92)+"s+[A-Za-z]")  # "THE CLIMATE ...", but not "EFF. But"
+_DROP_CAP = re.compile(r"^[A-Z]{2,}"+chr(92)+"s+[A-Z]+"+chr(92)+"b")  # "THE CLIMATE", "AS A QUAKER"; not "AI tools", "HBO Max", "EFF. But"
 _NOTE = re.compile(r"^(Editor|Correction|Note)"+chr(92)+"b")
 
 
-def continues(prev: str, nxt: str) -> bool:
-    """True when `nxt` is the second half of the sentence that `prev` leaves unfinished."""
+def continues(prev: str, nxt: str, rules: Rules | None = None) -> bool:
+    """True when `nxt` is the second half of the sentence that `prev` leaves unfinished.
+
+    Learned rules (config/text_rules.json) decide first; the built-in heuristic is the fallback.
+    """
     if not prev or not nxt or prev[-1] in TERMINALS or prev[-1] in "’'»)":
         return False
+    if rules is not None:
+        if prev in rules.keep_exact:
+            return False
+        learned = rules.decide(prev, nxt)
+        if learned:
+            return learned == "join"
     if nxt[:1].islower():
         return True
     return len(prev) >= MIN_BROKEN and not _DROP_CAP.match(nxt) and not _NOTE.match(nxt)
 
 
-def suspect_paragraphs(paras: list[str]) -> list[str]:
+def suspect_paragraphs(paras: list[str], rules: Rules | None = None) -> list[str]:
     """Paragraphs that still end mid-sentence: worth a human look after conversion."""
-    return [p for p in paras if len(p) >= MIN_BROKEN and p[-1] not in TERMINALS and p[-1] not in "’'»)"]
+    known = rules.keep_exact if rules is not None else ()
+    return [p for p in paras if len(p) >= MIN_BROKEN and p[-1] not in TERMINALS
+            and p[-1] not in "’'»)" and p not in known]
 
 
 @dataclass
@@ -168,6 +181,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> ConvertResult
     attach = out_dir / "attachments"
     doc = pymupdf.open(pdf_path)
     try:
+        rules = load_rules()
         pages = [_read_blocks(p) for p in doc]
 
         # furniture: normalised text repeated across >50% of pages
@@ -217,7 +231,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> ConvertResult
                     raw.append(cur)
                 elif cur is not None:
                     paras = cur["paras"]
-                    if paras and continues(paras[-1], b.text):
+                    if paras and continues(paras[-1], b.text, rules):
                         paras[-1] += " " + b.text  # sentence continued across a column/page break
                     else:
                         paras.append(b.text)
@@ -266,7 +280,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> ConvertResult
                   + "\n\n".join(a["paras"]) + "\n")
             if images:
                 md += "\n" + "\n".join(f"![](attachments/{p.name})" for p in images) + "\n"
-            odd = suspect_paragraphs(a["paras"])
+            odd = suspect_paragraphs(a["paras"], rules)
             if odd:
                 articles.warnings.append(
                     f"{slug}: {len(odd)} paragraph(s) end mid-sentence, check them, e.g. ...{odd[0][-50:]!r}")

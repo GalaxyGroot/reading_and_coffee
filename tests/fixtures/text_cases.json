@@ -1,5 +1,5 @@
 {
- "_note": "Real paragraph pairs from the 2026-11-14 conversion. join = one sentence split by the PDF; keep = separate paragraphs (subtitle, drop-cap opening, note).",
+ "_note": "Real paragraph pairs from the 2026-11-14 conversion. join = one sentence split by the PDF; keep = separate paragraphs (subtitle, drop-cap opening, note). The AI review (2026-11-22) corrected 14 acronym-opening cases from keep to join.",
  "issue": "2026-11-14",
  "join": [
   {
@@ -589,6 +589,62 @@
   {
    "prev": " Odyssey”, helped realise the mythological world. But can “Ramayana” follow “The",
    "next": "Odyssey” in mastering the global box office?"
+  },
+  {
+   "prev": "Each peak is relatively AI-proof. Owned by Google, YouTube offers",
+   "next": "AI tools to creators. It is the biggest distribution platfor"
+  },
+  {
+   "prev": "Hollywood studios, is a case in point. Its two streaming platforms,",
+   "next": "HBO Max and Paramount Plus, cater respectively to film buffs"
+  },
+  {
+   "prev": "aming services, and they still draw less attention than YouTube. Bundle together",
+   "next": "HBO and Paramount Plus, as planned early next year, and they"
+  },
+  {
+   "prev": "Continuing to apply a casual, reductive shorthand like “club” to the",
+   "next": "OECD conflates an institutional, data-driven regulatory body"
+  },
+  {
+   "prev": "defence as adversaries will use it in attack. A serious international agenda for",
+   "next": "AI safety should explain not only how it will contain the ri"
+  },
+  {
+   "prev": "indefinitely. The Economist understands Russian negotiators want guarantees that",
+   "next": "NATO will “stop expanding east” and a pledge that the allian"
+  },
+  {
+   "prev": "That makes the current relationship an unstable equilibrium. As the",
+   "next": "EU tries to shield its market from aggressive competition—ov"
+  },
+  {
+   "prev": "ternet system owned by Elon Musk. In future, it might involve access to the best",
+   "next": "AI models. Foreign pleading is the pay-off."
+  },
+  {
+   "prev": "Last, and the latest to run into trouble, is SoftBank’s investment in",
+   "next": "AI infrastructure. This includes what will, if built, be one"
+  },
+  {
+   "prev": "Amazon suffered a public backlash way back in 2000, when some",
+   "next": "DVD buyers were aggrieved to find that they were being charg"
+  },
+  {
+   "prev": "ing has been roughly flat as a share of the economy. Many other countries in the",
+   "next": "OECD have also bent the health-care curve, thanks to expande"
+  },
+  {
+   "prev": "m of analysts, added to the gloom, concocting a scenario in which India seeks an",
+   "next": "IMF bail-out in 2028 as its coding industry falters. India e"
+  },
+  {
+   "prev": "oming light, by contrast, confused native plants with the invasive target. Since",
+   "next": "EMIT has already snapped pictures of most of Earth’s land-su"
+  },
+  {
+   "prev": "His greatest success, he felt, was to set up the first free clinic for",
+   "next": "HIV in West Bengal. The condition was rife in the brothels o"
   }
  ],
  "keep": [
@@ -653,18 +709,6 @@
    "next": "On the other extreme is content so lavishly produced that wa"
   },
   {
-   "prev": "Each peak is relatively AI-proof. Owned by Google, YouTube offers",
-   "next": "AI tools to creators. It is the biggest distribution platfor"
-  },
-  {
-   "prev": "Hollywood studios, is a case in point. Its two streaming platforms,",
-   "next": "HBO Max and Paramount Plus, cater respectively to film buffs"
-  },
-  {
-   "prev": "aming services, and they still draw less attention than YouTube. Bundle together",
-   "next": "HBO and Paramount Plus, as planned early next year, and they"
-  },
-  {
    "prev": "Find out more about how we process your letter",
    "next": "Some porn has to be banned"
   },
@@ -725,10 +769,6 @@
    "next": "I implore you to stop describing the OECD as a “club” of mos"
   },
   {
-   "prev": "Continuing to apply a casual, reductive shorthand like “club” to the",
-   "next": "OECD conflates an institutional, data-driven regulatory body"
-  },
-  {
    "prev": "ERIC PARK",
    "next": "Washington, Missouri"
   },
@@ -771,10 +811,6 @@
   {
    "prev": "able the status quo is and how much AI can help defenders, writes Anne Neuberger",
    "next": "MUCH OF THE debate about artificial intelligence, including "
-  },
-  {
-   "prev": "defence as adversaries will use it in attack. A serious international agenda for",
-   "next": "AI safety should explain not only how it will contain the ri"
   },
   {
    "prev": "Wall Street has started to worry",
@@ -965,10 +1001,6 @@
    "next": "IT WAS NOT the first time—or even the third—that Donald Trum"
   },
   {
-   "prev": "indefinitely. The Economist understands Russian negotiators want guarantees that",
-   "next": "NATO will “stop expanding east” and a pledge that the allian"
-  },
-  {
    "prev": "Life in the small-print continent",
    "next": "EUROPE HAS spent centuries searching for ways to unite its q"
   },
@@ -979,10 +1011,6 @@
   {
    "prev": "Nov 12, 2026 02:26 PM | Brussels and London",
    "next": "AT LABOUR’S CONFERENCE in September Andy Burnham suggested B"
-  },
-  {
-   "prev": "That makes the current relationship an unstable equilibrium. As the",
-   "next": "EU tries to shield its market from aggressive competition—ov"
   },
   {
    "prev": "Tell me what EU want",
@@ -1049,10 +1077,6 @@
    "next": "IS THE STRAIT OF HORMUZ open or closed? Nobody can answer th"
   },
   {
-   "prev": "ternet system owned by Elon Musk. In future, it might involve access to the best",
-   "next": "AI models. Foreign pleading is the pay-off."
-  },
-  {
    "prev": "Nov 19, 2026 11:21 AM | San Francisco",
    "next": "FEW COMPANIES have looked as unassailable as Nvidia in recen"
   },
@@ -1073,10 +1097,6 @@
    "next": "AT THE START of the summer, the outlook was sunny for SoftBa"
   },
   {
-   "prev": "Last, and the latest to run into trouble, is SoftBank’s investment in",
-   "next": "AI infrastructure. This includes what will, if built, be one"
-  },
-  {
    "prev": "Nov 12, 2026 02:09 PM | LOS ANGELES",
    "next": "IN THE MOVIE industry, there are two competing storylines. T"
   },
@@ -1091,10 +1111,6 @@
   {
    "prev": "Lawmakers are getting ahead of themselves",
    "next": "ONE OF THE great promises of artificial intelligence is pers"
-  },
-  {
-   "prev": "Amazon suffered a public backlash way back in 2000, when some",
-   "next": "DVD buyers were aggrieved to find that they were being charg"
   },
   {
    "prev": "A journey through the annals of corporate crises",
@@ -1113,10 +1129,6 @@
    "next": "Economic gerontocracy has peaked for a few reasons. One rela"
   },
   {
-   "prev": "ing has been roughly flat as a share of the economy. Many other countries in the",
-   "next": "OECD have also bent the health-care curve, thanks to expande"
-  },
-  {
    "prev": "Practice is harder",
    "next": "Nov 12, 2026 02:09 PM | BERLIN"
   },
@@ -1127,10 +1139,6 @@
   {
    "prev": "Nov 12, 2026 02:09 PM | MUMBAI",
    "next": "MOST OF THE world’s traders were still enjoying a weekend br"
-  },
-  {
-   "prev": "m of analysts, added to the gloom, concocting a scenario in which India seeks an",
-   "next": "IMF bail-out in 2028 as its coding industry falters. India e"
   },
   {
    "prev": "Nov 12, 2026 05:45 PM | WASHINGTON, DC",
@@ -1169,10 +1177,6 @@
    "next": "AS ITS NAME implies, the Earth Surface Mineral Dust Source I"
   },
   {
-   "prev": "oming light, by contrast, confused native plants with the invasive target. Since",
-   "next": "EMIT has already snapped pictures of most of Earth’s land-su"
-  },
-  {
    "prev": "It is an attention-grabbing claim",
    "next": "“GET A GRIP” goes the idiom. Lately, the fashion for exercis"
   },
@@ -1207,10 +1211,6 @@
   {
    "prev": "The doctor who tended Kolkata’s destitute died on October 31st, aged 96",
    "next": "HE HAD GONE out to spread manure, that was all. As his tract"
-  },
-  {
-   "prev": "His greatest success, he felt, was to set up the first free clinic for",
-   "next": "HIV in West Bengal. The condition was rife in the brothels o"
   }
  ]
 }

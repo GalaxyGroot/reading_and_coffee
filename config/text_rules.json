@@ -1,0 +1,256 @@
+{
+ "version": 1,
+ "keep_exact": [
+  {
+   "text": "The decline of the African National Congress shows that democracy is working",
+   "reason": "Subtitle at end of article; complete",
+   "added": "2026-11-14"
+  },
+  {
+   "text": "They overlook how vulnerable the status quo is and how much AI can help defenders, writes Anne Neuberger",
+   "reason": "Subtitle, article ends",
+   "added": "2026-11-14"
+  },
+  {
+   "text": "africa/2026/11/06/republicans-blame-israel-for-their-defeat",
+   "reason": "URL, end of article",
+   "added": "2026-11-14"
+  },
+  {
+   "text": "africa/2026/11/12/africas-solar-revolution-is-vast-and-speedy",
+   "reason": "URL, end of article",
+   "added": "2026-11-14"
+  },
+  {
+   "text": "economics/2026/11/12/italys-proposed-exit-tax-causes-ructions",
+   "reason": "URL, end of article",
+   "added": "2026-11-14"
+  },
+  {
+   "text": "economics/2026/11/12/where-to-find-the-anti-ai-trade",
+   "reason": "URL, end of article",
+   "added": "2026-11-14"
+  },
+  {
+   "text": "Correction: In an earlier version of this article we said that the ten largest multi-strategy funds controlled assets worth $2.2trn. The figure refers to ten large funds, not necessarily the biggest. Sorry https://www.economist.com/finance-and- funds economics/2026/11/10/lessons-from-a-miserable-month-for-hedge-",
+   "reason": "Correction note with URL; end",
+   "added": "2026-11-14"
+  }
+ ],
+ "keep_next": [
+  {
+   "regex": "^[A-Z]{2,}\\s+[A-Z]{2,}\\b",
+   "reason": "Article bodies start with all-caps small-cap lead words",
+   "added": "2026-11-14"
+  }
+ ],
+ "join_next": [],
+ "join_pairs": [
+  {
+   "prev_tail": "I-proof. Owned by Google, YouTube offers",
+   "next_head": "AI tools to creators. It is th",
+   "reason": "Sentence continues 'offers AI tools'",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "e in point. Its two streaming platforms,",
+   "next_head": "HBO Max and Paramount Plus, ca",
+   "reason": "'platforms, HBO Max...' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": " attention than YouTube. Bundle together",
+   "next_head": "HBO and Paramount Plus, as pla",
+   "reason": "'Bundle together HBO...' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": ", reductive shorthand like “club” to the",
+   "next_head": "OECD conflates an institutiona",
+   "reason": "'the OECD' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "tack. A serious international agenda for",
+   "next_head": "AI safety should explain not o",
+   "reason": "'agenda for AI safety' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "Russian negotiators want guarantees that",
+   "next_head": "NATO will “stop expanding east",
+   "reason": "'guarantees that NATO' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "tionship an unstable equilibrium. As the",
+   "next_head": "EU tries to shield its market ",
+   "reason": "'As the EU tries' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "ure, it might involve access to the best",
+   "next_head": "AI models. Foreign pleading is",
+   "reason": "'best AI models' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "nto trouble, is SoftBank’s investment in",
+   "next_head": "AI infrastructure. This includ",
+   "reason": "'investment in AI infrastructure'",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "lic backlash way back in 2000, when some",
+   "next_head": "DVD buyers were aggrieved to f",
+   "reason": "'some DVD buyers' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "the economy. Many other countries in the",
+   "next_head": "OECD have also bent the health",
+   "reason": "'in the OECD' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "cting a scenario in which India seeks an",
+   "next_head": "IMF bail-out in 2028 as its co",
+   "reason": "'seeks an IMF bail-out' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "e plants with the invasive target. Since",
+   "next_head": "EMIT has already snapped pictu",
+   "reason": "'Since EMIT has already...' continues",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": " was to set up the first free clinic for",
+   "next_head": "HIV in West Bengal. The condit",
+   "reason": "Sentence continues 'clinic for / HIV in West Bengal'",
+   "added": "2026-11-14"
+  }
+ ],
+ "keep_pairs": [
+  {
+   "prev_tail": "helping others fight climate change, too",
+   "next_head": "THE CLIMATE does not care wher",
+   "reason": "Subtitle then new article start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "an help defenders, writes Anne Neuberger",
+   "next_head": "MUCH OF THE debate about artif",
+   "reason": "Subtitle then body",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": " governments don’t fret about the influx",
+   "next_head": "IN RECENT YEARS, China’s green",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "among Western journalists in the country",
+   "next_head": "CHINA DOES not make reporting ",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "re” sounds soft, but is backed by muscle",
+   "next_head": "WHEN DONALD TRUMP, Vladimir Pu",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "merican coverage, is becoming more frail",
+   "next_head": "HEALTH CARE ranks high on Demo",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "sports, nor politicians obsessed with it",
+   "next_head": "THE MOST effective Republican ",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "an unusual gift for blowing such chances",
+   "next_head": "NOT LONG ago, after a whopping",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "ecline of the Israeli- American alliance",
+   "next_head": "THE BLAME started before votin",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "e industry’s bets are already paying off",
+   "next_head": "QUANTUM COMPUTING is a bit lik",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "you want isn’t all it’s cracked up to be",
+   "next_head": "WHEN NIGEL FARAGE returned to ",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "rofit in keeping the whole world on edge",
+   "next_head": "IS THE STRAIT OF HORMUZ open o",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "ric share of income and wealth is ebbing",
+   "next_head": "THE RIOTS in France gave anoth",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "n sheds light on modern economic warfare",
+   "next_head": "AS A QUAKER, A. Mitchell Palme",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "o quicker diagnosis and better treatment",
+   "next_head": "THE ENDOMETRIUM is a layer of ",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "t Sorry, your molecule’s not on the list",
+   "next_head": "AS THE COMMAND centre of the h",
+   "reason": "Subtitle/caption then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "n physicists Yes, that looks about right",
+   "next_head": "ON OCTOBER 26TH OpenAI, an art",
+   "reason": "Subtitle/caption then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "eaves of different species reflect light",
+   "next_head": "AS ITS NAME implies, the Earth",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "llett. Cato Institute; 536 pages; $25.95",
+   "next_head": "MANY PEOPLE yearn for the good",
+   "reason": "Subtitle and book details then body",
+   "added": "2026-11-14"
+  },
+  {
+   "prev_tail": "ble is about more than the violent sport",
+   "next_head": "THE CAR starts flying over hal",
+   "reason": "Subtitle then body start",
+   "added": "2026-11-14"
+  }
+ ]
+}

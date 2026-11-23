@@ -20,7 +20,10 @@ from scripts.issue import IssueError, build_issue, load_series, rebuild_series
 from scripts.mindtree import mindtree_filename, render_mindtree
 from scripts.pdf_to_md import Article, convert_pdf
 from scripts.render import SCENES, render_note, scene_from_note
+from scripts.review_text import apply_review, review
 from scripts.source import SourceError, fetch_issue
+from scripts.check_text import check_issue
+from scripts.text_rules import RULES_FILE, RulesError, load_data, load_rules, save_data
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VAULT = Path(r"D:\PersonalNotes\ProjectsNotes\wechat_xinqiu_articles")
@@ -398,6 +401,59 @@ def cmd_series(args) -> int:
     return 0
 
 
+def cmd_review_text(args, client) -> int:
+    """AI review of issues/<date>/full.md: find broken paragraph breaks, learn rules, rebuild."""
+    if not _DATE.fullmatch(args.issue_date):
+        raise CliError(f"invalid issue date {args.issue_date!r}; expected YYYY-MM-DD")
+    issue_dir = args.repo / "issues" / args.issue_date
+    full = issue_dir / "full.md"
+    if not full.is_file():
+        raise CliError(f"{full} not found; build the issue first")
+    rules = load_rules(args.rules)
+    if client is None:
+        client = make_client(load_ai_config(args.config))
+    rv = review(full.read_text(encoding="utf-8"), rules, client)
+    if not rv.cases:
+        print("No paragraphs end mid-sentence. Nothing to review.")
+        return 0
+    print(f"{len(rv.cases)} suspect paragraph(s): {rv.count('join')} split sentence(s), "
+          f"{rv.count('keep')} fine as written, {rv.count('truncated')} cut off (text missing).")
+    for c in rv.cases:
+        verdict, reason = rv.verdicts.get(c.id, ("unjudged", ""))
+        if verdict in ("join", "truncated", "unjudged"):
+            print(f"  [{verdict}] ...{c.prev[-50:]!r} | {c.next[:40]!r} {reason}")
+    for name, entries in rv.general.items():
+        for e in entries:
+            print(f"  rule {name}: {e.get('regex') or e.get('text')!r}  ({e['reason']})")
+    for rule, why in rv.rejected:
+        print(f"  rule rejected ({why}): {rule.get('regex') or rule.get('text')!r}")
+    data, added = apply_review(rv, load_data(args.rules), args.issue_date)
+    if not added:
+        print("No new rules to save.")
+    else:
+        if not args.yes and _ask(f"Save {added} new rule(s) to {args.rules}? [y/N] ").strip().lower() not in ("y", "yes"):
+            raise CliError("cancelled; nothing saved")
+        save_data(data, args.rules)
+        print(f"saved {added} rule(s) to {args.rules}")
+    pdf = args.pdf or args.repo / "input" / f"TE_{args.issue_date}.pdf"
+    cover = issue_dir / "cover.jpg"
+    command = f"python -m scripts.cli issue {pdf} --cover {cover} --issue-date {args.issue_date} --out-root issues"
+    if not (pdf.is_file() and cover.is_file()):
+        print(f"To apply the rules, rebuild the issue from its PDF:" + chr(10) + f"  {command}")
+        return 0
+    if not (args.yes or _ask("Rebuild the issue now so full.md uses the rules? [y/N] ").strip().lower() in ("y", "yes")):
+        print(f"Not rebuilt. To apply the rules later:" + chr(10) + f"  {command}")
+        return 0
+    result = build_issue(pdf, cover, args.issue_date, args.repo / "issues", args.series)
+    errors, warnings = check_issue(issue_dir, rules=load_rules(args.rules))
+    print(f"rebuilt {issue_dir}: {result.article_count} articles; text check: "
+          f"{len(errors)} error(s), {len(warnings)} warning(s)")
+    for e in errors:
+        print(f"  ERROR {e}")
+    print("Next: review the result, then git add issues/%s config/text_rules.json, commit and push." % args.issue_date)
+    return 1 if errors else 0
+
+
 def cmd_headlines(args) -> int:
     """Ask which reviewed series notes to include, then write issues/<date>/headlines.md."""
     series = load_series(args.series)
@@ -505,6 +561,14 @@ def build_parser() -> argparse.ArgumentParser:
     hl.add_argument("--pick", metavar="LIST",
                     help="skip the question: 'all' or numbers like 1,2 (numbering as listed)")
     hl.add_argument("--yes", action="store_true", help="skip the final confirmation")
+    rt = sub.add_parser("review-text", help="AI review of full.md: find broken sentences, save rules, rebuild")
+    rt.add_argument("issue_date", metavar="YYYY-MM-DD")
+    rt.add_argument("--repo", type=Path, default=REPO_ROOT)
+    rt.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="default: <repo>/config/ai.yaml")
+    rt.add_argument("--rules", type=Path, default=RULES_FILE, help="default: <repo>/config/text_rules.json")
+    rt.add_argument("--series", type=Path, default=REPO_ROOT / "config" / "series.yaml")
+    rt.add_argument("--pdf", type=Path, default=None, help="default: <repo>/input/TE_<date>.pdf")
+    rt.add_argument("--yes", action="store_true", help="save the rules and rebuild without asking")
     rn = sub.add_parser("render", help="render a reviewed note for 公众号 (wechat) or 知识星球 (zsxq)")
     rn.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     rn.add_argument("--scene", required=True, choices=sorted(set(SCENES) - {"vault"}))
@@ -530,8 +594,10 @@ def main(argv=None, client=None) -> int:
             return cmd_series(args)
         if args.cmd == "headlines":
             return cmd_headlines(args)
+        if args.cmd == "review-text":
+            return cmd_review_text(args, client)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)
-    except (CliError, ConfigError, HeadlinesError, IssueError) as e:
+    except (CliError, ConfigError, HeadlinesError, IssueError, RulesError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     except Exception as e:  # noqa: BLE001 - last resort: a clean line instead of a traceback

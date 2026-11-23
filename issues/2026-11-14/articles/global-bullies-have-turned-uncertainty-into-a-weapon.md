@@ -18,9 +18,7 @@ To be sure, statesmen have been masters of ambiguity since they wore robes and s
 
 President Donald Trump is different. He breaks new ground by treating inconstancy as his superpower. This is true in foreign policy, as he threatens to bomb countries before offering them friendship in the next breath. It is the case in trade policy, as he adjusts tariff rates and export controls on a whim. When Trump aides are asked how foreign governments or investors are supposed to agree to big, long-term deals if the terms may later change, they serenely reply that “there is a value to uncertainty.” In their telling, doubt usefully reminds foreigners that access to America’s market is a privilege, not a right. They note the advice of the president himself: if outsiders wish to avoid tariffs, all they need to do is make things in America.
 
-In Trumpworld, American dominance is enhanced when foreigners do not know where they stand. In the context of the Ukraine war, that might involve Europeans pleading for continued access to American-made weapons or the Starlink satellite-internet system owned by Elon Musk. In future, it might involve access to the best
-
-AI models. Foreign pleading is the pay-off.
+In Trumpworld, American dominance is enhanced when foreigners do not know where they stand. In the context of the Ukraine war, that might involve Europeans pleading for continued access to American-made weapons or the Starlink satellite-internet system owned by Elon Musk. In future, it might involve access to the best AI models. Foreign pleading is the pay-off.
 
 China is also breaking new ground. It spent decades tut-tutting at America’s high-handed and changeable ways. Officials in Beijing would accuse America of nagging trade partners to open their markets, only to turn round and enact export controls and other curbs before a foreign rival became too formidable a competitor. America changes the rules when it fears losing a game, they would grumble. Worse, America claims to enjoy a “long-arm jurisdiction” to enforce its laws worldwide, as Chinese legal experts complained.
 

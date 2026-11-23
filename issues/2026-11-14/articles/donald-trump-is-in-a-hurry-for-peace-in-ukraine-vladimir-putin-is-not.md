@@ -14,9 +14,7 @@ The talks, which lasted just six hours, had set out to discuss the small matter 
 
 Read more of our recent coverage of the Ukraine war The Americans have dangled several sweeteners to coax Mr Putin into a deal. One is to plug Russia back into European energy markets (in breach of a new EU law). “Not a chance of us agreeing to that while the war is still raging,” added a senior Ukrainian official. Another is to discuss Russia’s dubious claims that Europe threatens its own security, something Mr Putin has been demanding since before his full-scale invasion in February 2022. “Discussing Europe’s security architecture with Putin is like asking a rat to approve the design of a rat trap,” wrote Andrei Kozyrev, a former Russian foreign minister, on X.
 
-Russia’s wish-list is long enough to spin talks out indefinitely. The Economist understands Russian negotiators want guarantees that
-
-NATO will “stop expanding east” and a pledge that the alliance will cut forces and weapons near its borders. They also want Ukraine to declare neutrality and shrink its army. (Ukraine wants the reverse: Western support for a defensive army at least 800,000-strong.)
+Russia’s wish-list is long enough to spin talks out indefinitely. The Economist understands Russian negotiators want guarantees that NATO will “stop expanding east” and a pledge that the alliance will cut forces and weapons near its borders. They also want Ukraine to declare neutrality and shrink its army. (Ukraine wants the reverse: Western support for a defensive army at least 800,000-strong.)
 
 Ahead of the talks, American officials insisted any new arrangement would have NATO “remaining central to European collective defence” and would respect Ukraine’s sovereignty. A source close to the White House claimed the proposals had the backing of European partners and NATO. “Nobody has been able to solve this conflict while everyone is telling us how [to do so],” the official said.
 

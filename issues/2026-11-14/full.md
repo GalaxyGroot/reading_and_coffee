@@ -125,7 +125,9 @@ What matters more is what happens to the technology itself. Silicon Valley’s t
 
 ## South Africans are giving up on Nelson Mandela’s party. Good
 
-The decline of the African National Congress shows that democracy is working “THE IMPATIENCE and dissatisfaction among ordinary people are justified,” Nelson Mandela warned his party in 1999. At the time, the African National Congress (ANC) utterly dominated South Africa. A generation on, after years of corruption, stagnation and collapsing public services, South Africans have run out of patience entirely. At local elections on November 4th they handed the ruling party its worst-ever result in a nationwide ballot. Though the ANC eked out 31% of all votes, more than any rival, that was less than half of what it recorded in 2004. In the country’s most dynamic places, it did especially badly. It is no longer the largest party in any big city, including Johannesburg, the commercial capital.
+The decline of the African National Congress shows that democracy is working
+
+“THE IMPATIENCE and dissatisfaction among ordinary people are justified,” Nelson Mandela warned his party in 1999. At the time, the African National Congress (ANC) utterly dominated South Africa. A generation on, after years of corruption, stagnation and collapsing public services, South Africans have run out of patience entirely. At local elections on November 4th they handed the ruling party its worst-ever result in a nationwide ballot. Though the ANC eked out 31% of all votes, more than any rival, that was less than half of what it recorded in 2004. In the country’s most dynamic places, it did especially badly. It is no longer the largest party in any big city, including Johannesburg, the commercial capital.
 
 This shows that a young, fragile democracy is working. For decades the ANC could count on the votes of black South Africans, who are 80% of the population, because of its role in ending apartheid in 1994. In the early years it also delivered the goods:
 
@@ -225,17 +227,11 @@ Lo-fi is a volume play. Hi-fi is a value one. But they have something in common:
 
 A24, an independent studio, has mastered the art of making people not only watch its films but talk about them. Even one of its documentaries—Nathan Fielder’s “You Can See Everything”—is close to blockbuster status.
 
-Each peak is relatively AI-proof. Owned by Google, YouTube offers
+Each peak is relatively AI-proof. Owned by Google, YouTube offers AI tools to creators. It is the biggest distribution platform for AI- made video content. At the other end, people watch World Cup football matches, and perhaps also films like “The Odyssey”, precisely because they are triumphs of human endeavour. This makes them hard for bots to copy.
 
-AI tools to creators. It is the biggest distribution platform for AI- made video content. At the other end, people watch World Cup football matches, and perhaps also films like “The Odyssey”, precisely because they are triumphs of human endeavour. This makes them hard for bots to copy.
+Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two Hollywood studios, is a case in point. Its two streaming platforms, HBO Max and Paramount Plus, cater respectively to film buffs and middle America. Its 50 cable channels range from CNN to the Food Network. Its sports rights straddle American football and tennis. From next year onwards, to satisfy one of the antitrust conditions of the merger, it aims to churn out a new film every fortnight or so. A similar spray-and-pray approach is common across mainstream music, gaming and publishing.
 
-Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two Hollywood studios, is a case in point. Its two streaming platforms,
-
-HBO Max and Paramount Plus, cater respectively to film buffs and middle America. Its 50 cable channels range from CNN to the Food Network. Its sports rights straddle American football and tennis. From next year onwards, to satisfy one of the antitrust conditions of the merger, it aims to churn out a new film every fortnight or so. A similar spray-and-pray approach is common across mainstream music, gaming and publishing.
-
-Combine all Skydance’s broadcast, cable and streaming services, and they still draw less attention than YouTube. Bundle together
-
-HBO and Paramount Plus, as planned early next year, and they will still be less than half the size of Netflix. As for producing upscale movies, it would be easier if Skydance’s acquisition spree had not saddled it with $87bn of debt.
+Combine all Skydance’s broadcast, cable and streaming services, and they still draw less attention than YouTube. Bundle together HBO and Paramount Plus, as planned early next year, and they will still be less than half the size of Netflix. As for producing upscale movies, it would be easier if Skydance’s acquisition spree had not saddled it with $87bn of debt.
 
 Netflix may be big enough to survive as a stand-alone streamer. Disney is buoyed by its theme parks. Skydance looks stuck in the mid-size trap. It could join forces with the American arm of TikTok, part-owned by Oracle, to counter YouTube (the chairmen of Oracle and Skydance are father and son). It could use AI to cut operating costs and invest more in premium films and TV. What it cannot do is muddle through. The valley between the peaks is a dangerous place to be. ■
 
@@ -301,9 +297,7 @@ Natasha Ferguson
 
 Founder N.F. Orange Economy Advisory Kingston, Jamaica Please leave the club I implore you to stop describing the OECD as a “club” of mostly rich countries, the latest example being in your Charlemagne column of October 17th. You correctly distinguish other global bodies by their structure, for instance, referring to the G7 more accurately as a “group” of rich countries. But while the G7 operates primarily as an informal, high-level political forum (a “group” or “club” format), the OECD is a formal, treaty-based international organisation with a permanent secretariat, structured directorates, and legally binding frameworks on international taxation, anti-bribery and economic policy.
 
-Continuing to apply a casual, reductive shorthand like “club” to the
-
-OECD conflates an institutional, data-driven regulatory body with informal political coalitions. It inadvertently diminishes the rigorous, global standard-setting work that the organisation performs.
+Continuing to apply a casual, reductive shorthand like “club” to the OECD conflates an institutional, data-driven regulatory body with informal political coalitions. It inadvertently diminishes the rigorous, global standard-setting work that the organisation performs.
 
 ERIC PARK
 
@@ -368,9 +362,7 @@ Such practical partnerships are more urgent than AI treaties, and the foundation
 
 Here, too, there is precedent. In 2021 America formed the International Counter Ransomware Initiative, now made up of nearly 70 countries. Members share threat warnings and forensic techniques, including how to trace ransoms laundered through the crypto ecosystem. They co-ordinate policy; for example, by pledging not to pay ransoms. Alongside law-enforcement takedowns of gangs and their money-laundering networks, the effort has squeezed the business: after peaking at over $1bn in 2023, ransom payments have fallen each year since.
 
-The time has come to use AI as aggressively on defence as adversaries will use it in attack. A serious international agenda for
-
-AI safety should explain not only how it will contain the risks of a new technology, but how it will keep the lights on for the world’s citizens, and how soon. ■
+The time has come to use AI as aggressively on defence as adversaries will use it in attack. A serious international agenda for AI safety should explain not only how it will contain the risks of a new technology, but how it will keep the lights on for the world’s citizens, and how soon. ■
 
 Anne Neuberger is a general partner and the head of global affairs at Andreessen Horowitz. She previously served as Deputy National Security Adviser of the United States.
 
@@ -1191,9 +1183,7 @@ The talks, which lasted just six hours, had set out to discuss the small matter 
 
 Read more of our recent coverage of the Ukraine war The Americans have dangled several sweeteners to coax Mr Putin into a deal. One is to plug Russia back into European energy markets (in breach of a new EU law). “Not a chance of us agreeing to that while the war is still raging,” added a senior Ukrainian official. Another is to discuss Russia’s dubious claims that Europe threatens its own security, something Mr Putin has been demanding since before his full-scale invasion in February 2022. “Discussing Europe’s security architecture with Putin is like asking a rat to approve the design of a rat trap,” wrote Andrei Kozyrev, a former Russian foreign minister, on X.
 
-Russia’s wish-list is long enough to spin talks out indefinitely. The Economist understands Russian negotiators want guarantees that
-
-NATO will “stop expanding east” and a pledge that the alliance will cut forces and weapons near its borders. They also want Ukraine to declare neutrality and shrink its army. (Ukraine wants the reverse: Western support for a defensive army at least 800,000-strong.)
+Russia’s wish-list is long enough to spin talks out indefinitely. The Economist understands Russian negotiators want guarantees that NATO will “stop expanding east” and a pledge that the alliance will cut forces and weapons near its borders. They also want Ukraine to declare neutrality and shrink its army. (Ukraine wants the reverse: Western support for a defensive army at least 800,000-strong.)
 
 Ahead of the talks, American officials insisted any new arrangement would have NATO “remaining central to European collective defence” and would respect Ukraine’s sovereignty. A source close to the White House claimed the proposals had the backing of European partners and NATO. “Nobody has been able to solve this conflict while everyone is telling us how [to do so],” the official said.
 
@@ -1247,9 +1237,7 @@ British ministers insist Mr Burnham is serious. Why else talk about free movemen
 
 Some in Brussels reckon the rejoin debate was inevitable. British public opinion has shifted decisively (see chart); economic growth has taken a hit. Mr Burnham is “the product of a decade of Britain after Brexit”, Lord Wood said. The Brexit gamble was premised on a world which has disappeared, with Britain no longer able to ride a wave of free trade governed by multilateral institutions. Instead, the country is being squeezed by the rivalry between America, the EU and China.
 
-That makes the current relationship an unstable equilibrium. As the
-
-EU tries to shield its market from aggressive competition—over cars, plastics, steel and more—Britain will be on the sharp end, compelled to lobby for exemptions every few months in an ill- tempered game of whack-a-mole.
+That makes the current relationship an unstable equilibrium. As the EU tries to shield its market from aggressive competition—over cars, plastics, steel and more—Britain will be on the sharp end, compelled to lobby for exemptions every few months in an ill- tempered game of whack-a-mole.
 
 Both sides see China as an early test of the rapprochement. Britain wants to be part of the “Made in Europe” scheme, which will use subsidies and procurement to protect European industry from Chinese rivals. Draft conclusions for the summit would, in effect, oblige Britain to raise its tariffs to match the EU’s for supply chains including electric cars if it wants to enjoy a “trusted partnership” on industrial policy. The EU worries that Britain’s relative openness to China has eroded the British market for European carmakers. But for some it has become a test of allegiance as much as economics. Does Britain want to be under the European umbrella, or not?
 
@@ -1507,9 +1495,7 @@ To be sure, statesmen have been masters of ambiguity since they wore robes and s
 
 President Donald Trump is different. He breaks new ground by treating inconstancy as his superpower. This is true in foreign policy, as he threatens to bomb countries before offering them friendship in the next breath. It is the case in trade policy, as he adjusts tariff rates and export controls on a whim. When Trump aides are asked how foreign governments or investors are supposed to agree to big, long-term deals if the terms may later change, they serenely reply that “there is a value to uncertainty.” In their telling, doubt usefully reminds foreigners that access to America’s market is a privilege, not a right. They note the advice of the president himself: if outsiders wish to avoid tariffs, all they need to do is make things in America.
 
-In Trumpworld, American dominance is enhanced when foreigners do not know where they stand. In the context of the Ukraine war, that might involve Europeans pleading for continued access to American-made weapons or the Starlink satellite-internet system owned by Elon Musk. In future, it might involve access to the best
-
-AI models. Foreign pleading is the pay-off.
+In Trumpworld, American dominance is enhanced when foreigners do not know where they stand. In the context of the Ukraine war, that might involve Europeans pleading for continued access to American-made weapons or the Starlink satellite-internet system owned by Elon Musk. In future, it might involve access to the best AI models. Foreign pleading is the pay-off.
 
 China is also breaking new ground. It spent decades tut-tutting at America’s high-handed and changeable ways. Officials in Beijing would accuse America of nagging trade partners to open their markets, only to turn round and enact export controls and other curbs before a foreign rival became too formidable a competitor. America changes the rules when it fears losing a game, they would grumble. Worse, America claims to enjoy a “long-arm jurisdiction” to enforce its laws worldwide, as Chinese legal experts complained.
 
@@ -1603,9 +1589,7 @@ Turn next to Mr Son’s $65bn bet on OpenAI. The model-maker has delayed its pla
 
 Another of Mr Son’s debt-fuelled bids, to buy the robotics arm of ABB, a European machinery-maker, is also in peril. This month regulators in China, the division’s biggest market, blocked the sale of the local business to SoftBank. They are said to be uncomfortable with the prospect of Mr Son harvesting data from ABB’s machines to help OpenAI and others train models. SoftBank and ABB are exploring whether a carve-out of the Chinese business would salvage the deal, though doing so would make the purchase less worthwhile.
 
-Last, and the latest to run into trouble, is SoftBank’s investment in
-
-AI infrastructure. This includes what will, if built, be one of the world’s largest data centres, a ten-gigawatt project in Ohio for which OpenAI is the primary tenant. Yet having rushed to nail down contracts for its data centres, SoftBank has cancelled reservations for power-generation equipment, taking a $3.7bn writedown.
+Last, and the latest to run into trouble, is SoftBank’s investment in AI infrastructure. This includes what will, if built, be one of the world’s largest data centres, a ten-gigawatt project in Ohio for which OpenAI is the primary tenant. Yet having rushed to nail down contracts for its data centres, SoftBank has cancelled reservations for power-generation equipment, taking a $3.7bn writedown.
 
 The company has given few details about the written-down kit, other than to deny that it was related to the project in Ohio. But the situation suggests that SoftBank may be rethinking its broader ambitions. Part of what lies behind the recent market turmoil surrounding AI is a change in the political wind. Several victorious Democratic candidates in America’s elections this month, including the next governor of Ohio, campaigned aggressively against data- centre development.
 
@@ -1709,9 +1693,7 @@ Competition increases the likelihood that consumers would be better off in a wor
 
 There are good reasons to worry about personalised pricing. Without robust privacy rules, firms will be tempted to use consumers’ personal data without their consent. There is a real benefit to having reference prices; if every price were tailored to individuals, customers might never be sure whether they were getting a good deal. But these concerns, combined with consumers’ instinctive aversion to the idea, is also reason to think that lots of firms will tread carefully.
 
-Amazon suffered a public backlash way back in 2000, when some
-
-DVD buyers were aggrieved to find that they were being charged a different price for the same title. The firm pledged then not to use customer demographics to set prices. In September John Furner, the boss of Walmart, made the same promise in an open letter. “We price the product, not the person,” he wrote. The crackdown on personalised pricing is understandable. But it risks hurting lower- income shoppers and piling on compliance costs in order to prevent something that may not materialise. That’s a bad deal. ■
+Amazon suffered a public backlash way back in 2000, when some DVD buyers were aggrieved to find that they were being charged a different price for the same title. The firm pledged then not to use customer demographics to set prices. In September John Furner, the boss of Walmart, made the same promise in an open letter. “We price the product, not the person,” he wrote. The crackdown on personalised pricing is understandable. But it risks hurting lower- income shoppers and piling on compliance costs in order to prevent something that may not materialise. That’s a bad deal. ■
 
 ![](articles/attachments/2026-11-14_the-panic-over-personalised-pricing-is-overdone-p245-1.png)
 
@@ -1781,9 +1763,7 @@ The clearest shift away from gerontocracy may be in public spending. Wonks at th
 
 Pots of money continue to flow to the elderly. But because so many people are ageing so fast, individual oldsters are losing out. By 2024 the American old were getting six times as much government largesse as younger cohorts rather than ten times. In the majority of the other 29 rich countries we examine, we find similar trends. In Italy old-age spending has gone from almost 15 times as much as spending on families and children before the pandemic to less than ten times as much.
 
-Some of the narrowing of the largesse gap has to do with how much governments are splurging on the old. Many have put a lid on health-care spending, which disproportionately flows to the elderly. After soaring during the 2000s, American health spending has been roughly flat as a share of the economy. Many other countries in the
-
-OECD have also bent the health-care curve, thanks to expanded use of cheap generics, stingier payments to health-care providers and other cost control.
+Some of the narrowing of the largesse gap has to do with how much governments are splurging on the old. Many have put a lid on health-care spending, which disproportionately flows to the elderly. After soaring during the 2000s, American health spending has been roughly flat as a share of the economy. Many other countries in the OECD have also bent the health-care curve, thanks to expanded use of cheap generics, stingier payments to health-care providers and other cost control.
 
 Public pensions are changing, too. Reforms in the 1990s had, bizarrely given ageing populations, reduced the average age at which people in the OECD retired, from about 65 to 61 (see chart 5). Pension systems thus had to support old folk for longer. Now governments are encouraging people to stay in work. In the past decade the average age at which an Italian man retires has increased by four years. Even in France, which has one of the world’s most generous pension systems, the age at which people hang up their boots is rising.
 
@@ -1837,9 +1817,7 @@ MOST OF THE world’s traders were still enjoying a weekend break on Sunday Nove
 
 Investors in India had plenty of reason to be optimistic. The Nifty 50, a benchmark, has risen by more than a tenth over the past month, becoming the best-performing stock-market index in Asia. In the week running up to Diwali, it stood out in a sea of red as investors elsewhere feared that an AI bubble had finally burst. The index rose by 2.4% on November 5th as the NASDAQ fell by 5.5%. The rally even extended to the rupee, which on November 6th reached its highest level since April.
 
-Indian equities have largely sat out the AI boom. Investors saw the country as a victim of disruption rather than a disruptor itself. In February 2026 the market plunged after the launch of Claude Code, an AI tool. A viral note from Citrini Research, a firm of analysts, added to the gloom, concocting a scenario in which India seeks an
-
-IMF bail-out in 2028 as its coding industry falters. India earns about 10% of its GDP from services exports. (Predictions of doom are still far from being borne out: employment in IT has grown and total Indian services exports are up by 8.7% so far this fiscal year.)
+Indian equities have largely sat out the AI boom. Investors saw the country as a victim of disruption rather than a disruptor itself. In February 2026 the market plunged after the launch of Claude Code, an AI tool. A viral note from Citrini Research, a firm of analysts, added to the gloom, concocting a scenario in which India seeks an IMF bail-out in 2028 as its coding industry falters. India earns about 10% of its GDP from services exports. (Predictions of doom are still far from being borne out: employment in IT has grown and total Indian services exports are up by 8.7% so far this fiscal year.)
 
 Now that investors are re-evaluating AI’s prospects, India has gained. Since May India’s tech stocks have traded in the opposite direction to AI hardware stocks (see chart). As investors have become concerned about overexposure to AI hardware (memory chips and the like), they have rotated to AI wetware, the coders who use the tools. The Nifty IT index, which includes consultancies such as Infosys and Wipro, has risen by 28% since July, having previously fallen by 36%. The seesawing is mostly about sentiment, points out Anmol Garg, of DAM Capital, an investment bank. Excessive pessimism about Indian IT companies was the counterpart of excessive optimism about chipmakers. Both excesses are now subsiding.
 
@@ -2034,9 +2012,7 @@ Until recently the best way to find invasive plants was to go into the field and
 
 To test whether such fingerprints might be visible from space, Dr Meerdink and her colleagues decided to turn EMIT’s camera onto the Everglades, a network of swamplands in Florida that is rife with alligators and challenging to survey in person. They first took high- resolution photographs from a helicopter of 242 locations to see where Brazilian peppertrees—an invasive species that grows rapidly and can endure brackish conditions—were present. The team then ran a computer analysis of EMIT images of the same locations, looking for the peppertree’s hyperspectral fingerprint.
 
-EMIT, they found, supported the conclusions of their helicopter survey. Satellites less sensitive to the wavelength of incoming light, by contrast, confused native plants with the invasive target. Since
-
-EMIT has already snapped pictures of most of Earth’s land-surface at least once, and the catalogue is expanding (and is freely available from NASA), it should now be possible to use it to track invasives more widely, and take appropriate action. ■
+EMIT, they found, supported the conclusions of their helicopter survey. Satellites less sensitive to the wavelength of incoming light, by contrast, confused native plants with the invasive target. Since EMIT has already snapped pictures of most of Earth’s land-surface at least once, and the catalogue is expanding (and is freely available from NASA), it should now be possible to use it to track invasives more widely, and take appropriate action. ■
 
 https://www.economist.com/science-and- invasive-plants-on-earth technology/2026/11/11/cameras-in-space-could-help-spot-
 
@@ -2250,9 +2226,7 @@ This vanishing was necessary, because he had no licence to practise medicine in 
 
 His aim was simple: to eliminate the gaps in care in government hospitals. He was often the first call for accidents caused by traffic, trains, machinery and cooking fires, though the hardest cases, needing operations, had to be sent elsewhere. Lepers, a priority, were given long-term holistic care; eye and skin diseases were quickly diagnosed and treated. TB was the most common serious illness, much of it drug-resistant, though he could seldom afford the new drugs to deal with that. He monitored and hoped.
 
-His greatest success, he felt, was to set up the first free clinic for
-
-HIV in West Bengal. The condition was rife in the brothels of Nilmoni Mitra Street, where he lived in a single room hung with washing on the top floor of one of his schools. There was just space to put a chair, a table, a WC, a shower and a bed, and to swing a very small cat. At night he would hear the women screaming over their takings. Time then for a very small nip from a toothmug of his one luxury, Irish whiskey.
+His greatest success, he felt, was to set up the first free clinic for HIV in West Bengal. The condition was rife in the brothels of Nilmoni Mitra Street, where he lived in a single room hung with washing on the top floor of one of his schools. There was just space to put a chair, a table, a WC, a shower and a bed, and to swing a very small cat. At night he would hear the women screaming over their takings. Time then for a very small nip from a toothmug of his one luxury, Irish whiskey.
 
 It was this room that he left, in 2019, to return to England. At 88, his strength was fading. He had to admit, too, that for all his labours the needs in Kolkata were not much reduced. But it was better to light one candle than to sit and curse the darkness. It was better to install arsenic filters in two village wells, as Calcutta Rescue did in Malda District, than to let the whole region go on drinking poisoned water. It was better, too, to give a handful of people second-line drugs for their TB, rather than give none. The fact that anyone had them at all would give other sufferers hope. It astonished him how much spirit and resilience the poor of Kolkata had.
 

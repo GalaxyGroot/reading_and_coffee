@@ -16,9 +16,7 @@ Until recently the best way to find invasive plants was to go into the field and
 
 To test whether such fingerprints might be visible from space, Dr Meerdink and her colleagues decided to turn EMIT’s camera onto the Everglades, a network of swamplands in Florida that is rife with alligators and challenging to survey in person. They first took high- resolution photographs from a helicopter of 242 locations to see where Brazilian peppertrees—an invasive species that grows rapidly and can endure brackish conditions—were present. The team then ran a computer analysis of EMIT images of the same locations, looking for the peppertree’s hyperspectral fingerprint.
 
-EMIT, they found, supported the conclusions of their helicopter survey. Satellites less sensitive to the wavelength of incoming light, by contrast, confused native plants with the invasive target. Since
-
-EMIT has already snapped pictures of most of Earth’s land-surface at least once, and the catalogue is expanding (and is freely available from NASA), it should now be possible to use it to track invasives more widely, and take appropriate action. ■
+EMIT, they found, supported the conclusions of their helicopter survey. Satellites less sensitive to the wavelength of incoming light, by contrast, confused native plants with the invasive target. Since EMIT has already snapped pictures of most of Earth’s land-surface at least once, and the catalogue is expanding (and is freely available from NASA), it should now be possible to use it to track invasives more widely, and take appropriate action. ■
 
 https://www.economist.com/science-and- invasive-plants-on-earth technology/2026/11/11/cameras-in-space-could-help-spot-
 

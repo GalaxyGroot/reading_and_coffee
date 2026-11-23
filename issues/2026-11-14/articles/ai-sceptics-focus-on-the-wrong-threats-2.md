@@ -32,9 +32,7 @@ Such practical partnerships are more urgent than AI treaties, and the foundation
 
 Here, too, there is precedent. In 2021 America formed the International Counter Ransomware Initiative, now made up of nearly 70 countries. Members share threat warnings and forensic techniques, including how to trace ransoms laundered through the crypto ecosystem. They co-ordinate policy; for example, by pledging not to pay ransoms. Alongside law-enforcement takedowns of gangs and their money-laundering networks, the effort has squeezed the business: after peaking at over $1bn in 2023, ransom payments have fallen each year since.
 
-The time has come to use AI as aggressively on defence as adversaries will use it in attack. A serious international agenda for
-
-AI safety should explain not only how it will contain the risks of a new technology, but how it will keep the lights on for the world’s citizens, and how soon. ■
+The time has come to use AI as aggressively on defence as adversaries will use it in attack. A serious international agenda for AI safety should explain not only how it will contain the risks of a new technology, but how it will keep the lights on for the world’s citizens, and how soon. ■
 
 Anne Neuberger is a general partner and the head of global affairs at Andreessen Horowitz. She previously served as Deputy National Security Adviser of the United States.
 

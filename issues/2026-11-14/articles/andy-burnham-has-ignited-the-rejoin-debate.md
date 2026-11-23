@@ -22,9 +22,7 @@ British ministers insist Mr Burnham is serious. Why else talk about free movemen
 
 Some in Brussels reckon the rejoin debate was inevitable. British public opinion has shifted decisively (see chart); economic growth has taken a hit. Mr Burnham is “the product of a decade of Britain after Brexit”, Lord Wood said. The Brexit gamble was premised on a world which has disappeared, with Britain no longer able to ride a wave of free trade governed by multilateral institutions. Instead, the country is being squeezed by the rivalry between America, the EU and China.
 
-That makes the current relationship an unstable equilibrium. As the
-
-EU tries to shield its market from aggressive competition—over cars, plastics, steel and more—Britain will be on the sharp end, compelled to lobby for exemptions every few months in an ill- tempered game of whack-a-mole.
+That makes the current relationship an unstable equilibrium. As the EU tries to shield its market from aggressive competition—over cars, plastics, steel and more—Britain will be on the sharp end, compelled to lobby for exemptions every few months in an ill- tempered game of whack-a-mole.
 
 Both sides see China as an early test of the rapprochement. Britain wants to be part of the “Made in Europe” scheme, which will use subsidies and procurement to protect European industry from Chinese rivals. Draft conclusions for the summit would, in effect, oblige Britain to raise its tariffs to match the EU’s for supply chains including electric cars if it wants to enjoy a “trusted partnership” on industrial policy. The EU worries that Britain’s relative openness to China has eroded the British market for European carmakers. But for some it has become a test of allegiance as much as economics. Does Britain want to be under the European umbrella, or not?
 

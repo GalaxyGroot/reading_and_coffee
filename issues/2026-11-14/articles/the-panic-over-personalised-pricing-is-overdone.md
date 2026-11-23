@@ -22,8 +22,6 @@ Competition increases the likelihood that consumers would be better off in a wor
 
 There are good reasons to worry about personalised pricing. Without robust privacy rules, firms will be tempted to use consumers’ personal data without their consent. There is a real benefit to having reference prices; if every price were tailored to individuals, customers might never be sure whether they were getting a good deal. But these concerns, combined with consumers’ instinctive aversion to the idea, is also reason to think that lots of firms will tread carefully.
 
-Amazon suffered a public backlash way back in 2000, when some
-
-DVD buyers were aggrieved to find that they were being charged a different price for the same title. The firm pledged then not to use customer demographics to set prices. In September John Furner, the boss of Walmart, made the same promise in an open letter. “We price the product, not the person,” he wrote. The crackdown on personalised pricing is understandable. But it risks hurting lower- income shoppers and piling on compliance costs in order to prevent something that may not materialise. That’s a bad deal. ■
+Amazon suffered a public backlash way back in 2000, when some DVD buyers were aggrieved to find that they were being charged a different price for the same title. The firm pledged then not to use customer demographics to set prices. In September John Furner, the boss of Walmart, made the same promise in an open letter. “We price the product, not the person,” he wrote. The crackdown on personalised pricing is understandable. But it risks hurting lower- income shoppers and piling on compliance costs in order to prevent something that may not materialise. That’s a bad deal. ■
 
 ![](attachments/2026-11-14_the-panic-over-personalised-pricing-is-overdone-p245-1.png)
