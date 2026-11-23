@@ -1,0 +1,19 @@
+{
+  "issue_date": "2026-11-07",
+  "article_count": 77,
+  "generated_at": "2026-11-23T06:34:25+00:00",
+  "source": {
+    "pdf_sha256": "ae23f1a0a294fa613352a1f7f1b2f59d699c18e74c50bba8912b3a8c8555c78a",
+    "cover_sha256": "5038cc17d0b36bc2e3b75e788b180819a7fddf61bfbfdafd00a86906909d96a4"
+  },
+  "series": {
+    "the-world-this-week": [
+      "politics",
+      "business"
+    ],
+    "cover-story": [
+      "donald-trump-s-humiliation-offers-america-an-opportunity",
+      "the-world-must-act-to-stop-a-cyber-disaster"
+    ]
+  }
+}
