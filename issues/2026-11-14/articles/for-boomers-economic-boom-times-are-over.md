@@ -8,9 +8,7 @@ source: TE_2026-11-14.pdf
 
 Across the rich world, the geriatric share of income and wealth is ebbing
 
-THE RIOTS in France gave another airing to a familiar grievance: that baby-boomers have cornered the market. After cushy careers, the gripe goes, people born between the mid-1940s and mid-1960s own all the best houses and most of the stock market, while receiving generous pensions to boot. Politicians, knowing that these oldies vote in large numbers, fall over themselves to hand them goodies. Younger adults are stuck with expensive housing, insecure work and a crumbling education system. In June Samuel Moyn of Yale University published a tome on the scourge, titled
-
-“Gerontocracy in America”.
+THE RIOTS in France gave another airing to a familiar grievance: that baby-boomers have cornered the market. After cushy careers, the gripe goes, people born between the mid-1940s and mid-1960s own all the best houses and most of the stock market, while receiving generous pensions to boot. Politicians, knowing that these oldies vote in large numbers, fall over themselves to hand them goodies. Younger adults are stuck with expensive housing, insecure work and a crumbling education system. In June Samuel Moyn of Yale University published a tome on the scourge, titled “Gerontocracy in America”.
 
 Mr Moyn’s book and the sentiment it reflects may, however, be out of date. A range of data analysed by The Economist suggests that the world has passed peak boomer. Elderly incomes are falling relative to those of working-age people, the young are accumulating more wealth and governments are introducing more policies that benefit the stripling. The unwinding of boomer communism, as the phenomenon is less charitably described, is a ray of hope for indebted governments, which cannot afford to continue to lavish perks on an ageing population. It also suggests that Western political systems are less ossified than commonly assumed.
 

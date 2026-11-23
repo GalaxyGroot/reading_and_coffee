@@ -6,9 +6,7 @@ id: 2026-11-14/andy-burnham-has-ignited-the-rejoin-debate
 source: TE_2026-11-14.pdf
 ---
 
-But Britain’s prime minister has yet to say what he really wants
-
-Nov 12, 2026 02:26 PM | Brussels and London
+But Britain’s prime minister has yet to say what he really wants Nov 12, 2026 02:26 PM | Brussels and London
 
 AT LABOUR’S CONFERENCE in September Andy Burnham suggested Britain might “go all the way” and rejoin the European Union. The prime minister’s counterparts in Brussels may have thought this an unserious basis on which to negotiate. The cabinet is split, as is Parliament. Mr Burnham sounds nonchalant. As he breezily remarked to The Economist: “Who knows how it plays out in the endgame here?”
 
@@ -34,9 +32,7 @@ Tell me what EU want
 
 In Labour, the debate is becoming binary—rejoin or the status quo. Halfway-house models like Norway’s are falling out of favour. Mr Burnham has killed a proposal by Rachel Reeves, the former chancellor, to seek further sector-by-sector participation in the single market through dynamic alignment with EU law, which was a non-starter for the bloc. Some expect Mr Burnham’s food deal, which will require the adoption of EU law without a say, to make the case for a seat at the table self-evident.
 
-Ironically, all this is happening just as Europe may soon look less attractive to progressive Labour voters. Marine Le Pen might become France’s president next year; the Alternative for Germany party is thriving, too. Both favour nationalist agendas that could paralyse European policymaking. Some in the British government think that strengthens, rather than weakens, the case for leaning in and buttressing Europe against Russia. Still, it would test Mr
-
-Burnham’s salesmanship.
+Ironically, all this is happening just as Europe may soon look less attractive to progressive Labour voters. Marine Le Pen might become France’s president next year; the Alternative for Germany party is thriving, too. Both favour nationalist agendas that could paralyse European policymaking. Some in the British government think that strengthens, rather than weakens, the case for leaning in and buttressing Europe against Russia. Still, it would test Mr Burnham’s salesmanship.
 
 Negotiations could nevertheless be surprisingly quick. Britain’s return would be a big win for the EU. The country’s laws are mostly still aligned with the bloc’s, and its negotiators are seasoned. But a return of Britain’s budget rebate is out of the question. European governments disagree over whether it would have to join the euro and the Schengen area. Some see British queasiness on these scores as a sign that, deep down, it does not want to be in the club.
 

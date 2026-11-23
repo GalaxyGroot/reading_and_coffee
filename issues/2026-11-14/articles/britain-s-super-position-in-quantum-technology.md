@@ -24,8 +24,6 @@ For now, quantum computers’ error rate is too high for them to be reliable. Br
 
 The most advanced machines will in all likelihood be built in the “golden triangle” spanned by Cambridge, London and Oxford, home to hardware firms such as Quantum Motion and ORCA. Yet pleasingly for jam-spreading politicians, the industry extends far more widely around the country than that for AI. Glasgow is one of the world’s top quantum clusters. The quantum supply chain runs through Sheffield in the north of England all the way to Newport in south Wales.
 
-Turning all this into a lasting lead will take more scale-up capital and infrastructure, says Sir Peter: “Every now and then, I wake up in the night thinking, ‘What happens if it doesn’t work?’” But over time he thinks the odds of that have fallen. “It’s going better than
-
-I’d hoped.” ■
+Turning all this into a lasting lead will take more scale-up capital and infrastructure, says Sir Peter: “Every now and then, I wake up in the night thinking, ‘What happens if it doesn’t work?’” But over time he thinks the odds of that have fallen. “It’s going better than I’d hoped.” ■
 
 ![](attachments/2026-11-14_britain-s-super-position-in-quantum-technology-p191-1.png)

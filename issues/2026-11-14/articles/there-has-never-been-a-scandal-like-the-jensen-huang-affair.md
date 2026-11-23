@@ -10,9 +10,7 @@ A journey through the annals of corporate crises
 
 Editor’s note (November 12th 2026): This article has been updated to take account of Jensen Huang’s resignation.
 
-IN THE GOSSIP columns it is the story of a steamy affair between an American billionaire who wears a leather jacket and a younger woman who allegedly works for Chinese intelligence. On Wall Street it illustrates a three-fold concentration risk: the danger of a stock market which depends on one technology, which depends on one firm, which depends on one man. In Washington they talk of a rotten Commerce Department, the closeness of President Donald Trump to tech bosses, and divisions in the Republican Party over China. “Two clichés make us laugh. A hundred clichés move us,” wrote Umberto Eco of the film “Casablanca”. And so it is with the
-
-Jensen Huang affair: not one scandal, but many.
+IN THE GOSSIP columns it is the story of a steamy affair between an American billionaire who wears a leather jacket and a younger woman who allegedly works for Chinese intelligence. On Wall Street it illustrates a three-fold concentration risk: the danger of a stock market which depends on one technology, which depends on one firm, which depends on one man. In Washington they talk of a rotten Commerce Department, the closeness of President Donald Trump to tech bosses, and divisions in the Republican Party over China. “Two clichés make us laugh. A hundred clichés move us,” wrote Umberto Eco of the film “Casablanca”. And so it is with the Jensen Huang affair: not one scandal, but many.
 
 The annals of corporate crisis contain nothing like it. Chief executives frequently face trouble in the boardroom over something that has happened in the bedroom. Every few years some more serious crisis fundamentally changes how the world views an important firm. These things do not happen simultaneously. John Browne was the oil industry’s “sun king”. In 2007 the BP boss resigned after telling a “white lie” in court about a relationship: a mark on the man, but not so much his firm. Conversely, there was not one individual to blame for, and nothing titillating about, BP’s oil spill in the Gulf of Mexico three years later. Rupert Murdoch’s media empire has been shaped by his five marriages and four divorces. But Wendi Deng, his wife at the time, never hacked phones for the News of the World.
 
@@ -20,11 +18,7 @@ After the crisis comes the crisis response. This means a press release which att
 
 Bad news often begets more bad news. Reports then emerged that Mr Huang may also have slept with a subordinate and on November 12th Nvidia announced that Mr Huang had resigned from the firm. He went quicker than most. Volkswagen’s boss resigned within a week after its emissions-rigging scandal in 2015. The boss of Wells Fargo lasted a month after the bank was fined for opening thousands of fake accounts in 2016. Boeing’s boss stuck around for a year after a 737 MAX crashed in 2018.
 
-The worst crises linger. Boeing’s next boss was felled by the same issue. The very worst become lengthy trials. In the early 2000s
-
-Roland Dumas, a French government minister, was tried (and eventually acquitted) over his girlfriend’s lobbying for a state- owned oil firm. Some end up immortalised in salacious books. The same girlfriend recounted the affair in a tell-all entitled “The
-
-Whore of the Republic”.
+The worst crises linger. Boeing’s next boss was felled by the same issue. The very worst become lengthy trials. In the early 2000s Roland Dumas, a French government minister, was tried (and eventually acquitted) over his girlfriend’s lobbying for a state- owned oil firm. Some end up immortalised in salacious books. The same girlfriend recounted the affair in a tell-all entitled “The Whore of the Republic”.
 
 Mr Huang’s Chinese affair could go down as the most expensive shag in history. Nvidia is worth perhaps $500bn less than it was at the end of last week, which ranks this among the most costly corporate crises of all time. (The sum is greater still when you consider that the rest of the market is up.) The ultimate financial cost depends on two hard questions. How much was the influence wielded by Mr Huang in the White House actually worth? And can Colette Kress, the chief financial officer who Nvidia’s board said will run the company until a permanent successor is found, maintain the carefully balanced financial deals that Mr Huang assembled? Both matter not only for the chipmaker’s shareholders, but all of Silicon Valley. Mr Huang was the industry’s most vocal lobbyist and its keenest financial backer.
 

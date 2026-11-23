@@ -6,11 +6,7 @@ id: 2026-11-14/spain-s-rail-crashes-are-a-grim-backdrop-to-the-election
 source: TE_2026-11-14.pdf
 ---
 
-Once a source of national pride, high-speed rail now causes anguish
-
-Nov 12, 2026 02:09 PM | MADRID
-
-Life of the party
+Once a source of national pride, high-speed rail now causes anguish Nov 12, 2026 02:09 PM | MADRID Life of the party
 
 WHEN SPAIN’S first high-speed train from Madrid to Seville was inaugurated in 1992, it was much more than just a railway line. It was a symbol of the country’s emergence as a modern democracy. In the years since, high-speed lines have covered much of the country, becoming a source of national pride.
 

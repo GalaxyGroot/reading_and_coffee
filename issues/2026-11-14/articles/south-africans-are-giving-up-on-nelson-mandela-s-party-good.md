@@ -6,9 +6,7 @@ id: 2026-11-14/south-africans-are-giving-up-on-nelson-mandela-s-party-good
 source: TE_2026-11-14.pdf
 ---
 
-The decline of the African National Congress shows that democracy is working
-
-“THE IMPATIENCE and dissatisfaction among ordinary people are justified,” Nelson Mandela warned his party in 1999. At the time, the African National Congress (ANC) utterly dominated South Africa. A generation on, after years of corruption, stagnation and collapsing public services, South Africans have run out of patience entirely. At local elections on November 4th they handed the ruling party its worst-ever result in a nationwide ballot. Though the ANC eked out 31% of all votes, more than any rival, that was less than half of what it recorded in 2004. In the country’s most dynamic places, it did especially badly. It is no longer the largest party in any big city, including Johannesburg, the commercial capital.
+The decline of the African National Congress shows that democracy is working “THE IMPATIENCE and dissatisfaction among ordinary people are justified,” Nelson Mandela warned his party in 1999. At the time, the African National Congress (ANC) utterly dominated South Africa. A generation on, after years of corruption, stagnation and collapsing public services, South Africans have run out of patience entirely. At local elections on November 4th they handed the ruling party its worst-ever result in a nationwide ballot. Though the ANC eked out 31% of all votes, more than any rival, that was less than half of what it recorded in 2004. In the country’s most dynamic places, it did especially badly. It is no longer the largest party in any big city, including Johannesburg, the commercial capital.
 
 This shows that a young, fragile democracy is working. For decades the ANC could count on the votes of black South Africans, who are 80% of the population, because of its role in ending apartheid in 1994. In the early years it also delivered the goods:
 

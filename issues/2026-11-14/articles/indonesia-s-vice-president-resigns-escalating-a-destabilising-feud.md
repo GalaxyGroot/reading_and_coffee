@@ -6,9 +6,7 @@ id: 2026-11-14/indonesia-s-vice-president-resigns-escalating-a-destabilising-feu
 source: TE_2026-11-14.pdf
 ---
 
-It could pit the country’s army and police against each other
-
-Nov 12, 2026 02:09 PM | SINGAPORE
+It could pit the country’s army and police against each other Nov 12, 2026 02:09 PM | SINGAPORE
 
 ON PAPER, THE resignation of Indonesia’s vice-president on November 11th was a simple question of eligibility. Indonesia’s electoral law requires that the vice-president possess a secondary- school diploma or its equivalent. Gibran Rakabuming Raka, who was elected in 2024, can do one better: he has a university degree. But on October 30th Indonesia’s Supreme Court ruled that he had got into university without completing high school. In the days that followed, over 120 members of parliament called for his impeachment. Mr Gibran leapt before he was pushed.
 
@@ -22,9 +20,7 @@ That might seem a straightforward allegation of abuse of power, but for Mr Listy
 
 Jokowi leaned on the police in part because soldiers have long been more sympathetic to Mr Prabowo, a former army special-forces commander. The two forces have had a sometimes bloody rivalry ever since the police were carved out of the army in 1999. One risk, then, is that as relations between the two presidents fracture, each will use units loyal to them to seek advantage against the other.
 
-This could amp up tensions between two large groups of men with guns. Already there are signs of this. On the evening of Mr Listyo’s arrest, Mr Prabowo ordered 21,000 troops to urgently deploy to
-
-Jakarta, the capital.
+This could amp up tensions between two large groups of men with guns. Already there are signs of this. On the evening of Mr Listyo’s arrest, Mr Prabowo ordered 21,000 troops to urgently deploy to Jakarta, the capital.
 
 That sets the stage for a tense environment as parliament prepares to fill the three years remaining in Mr Gibran’s term as vice- president. In the coming days the president will nominate two candidates, and the parliament will elect one of them as vice- president. Mr Prabowo enjoys a docile chamber, and will certainly get his pick of deputy. Undoubtedly a high-school diploma will be required this time. Unquestioning loyalty will be essential, too. ■
 

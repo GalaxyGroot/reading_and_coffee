@@ -6,19 +6,13 @@ id: 2026-11-14/ramayana-india-s-biggest-film-turns-a-hindu-god-into-a-star
 source: TE_2026-11-14.pdf
 ---
 
-But it won’t become the global phenomenon many hope
-
-Doesn’t quite hit the target
+But it won’t become the global phenomenon many hope Doesn’t quite hit the target
 
 NO SPOILER ALERTS are required. Every Indian knows the story of the “Ramayana”, an epic poem that dates back some 3,000 years. Ram, a Hindu god-king, battles Ravana, a demon. Good triumphs over evil, and cosmic order is restored.
 
 The tale has been retold many times. But “Ramayana: Rise of a Legend”, which opened on November 5th, is the splashiest version yet. (It is the first instalment in a two-part adaptation; the second will be released around Diwali in 2028.) With a budget of $430m, the duo are the most expensive films in Indian history. This is also the first adaptation with explicitly global ambitions. The producers have announced plans for a Marvel-style cinematic universe featuring spin-offs, video games, merchandise and theme parks.
 
-To help export the story, the film-makers have brought in Western talent. The soaring score was co-written by Hans Zimmer, an
-
-Oscar-winning composer known for “Gladiator” and “Pirates of the Caribbean”. DNEG, a visual-effects firm responsible for some of the spectacular imagery in “Dune” and “The Odyssey”, helped realise the mythological world. But can “Ramayana” follow “The
-
-Odyssey” in mastering the global box office?
+To help export the story, the film-makers have brought in Western talent. The soaring score was co-written by Hans Zimmer, an Oscar-winning composer known for “Gladiator” and “Pirates of the Caribbean”. DNEG, a visual-effects firm responsible for some of the spectacular imagery in “Dune” and “The Odyssey”, helped realise the mythological world. But can “Ramayana” follow “The Odyssey” in mastering the global box office?
 
 The investment has paid some divine dividends. “Ramayana” is a sumptuous visual feast, perhaps the most impressive Indian cinema has served up. Ravana delivers a knock-out blow to a flying elephant; a demi-god vulture attacks a flying chariot. There are plenty of heroic slow-mo shots that are a staple of Indian cinema.
 

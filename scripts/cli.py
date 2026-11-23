@@ -307,6 +307,10 @@ def cmd_issue(args) -> int:
     print(f"built {args.out_root / args.issue_date}: {result.article_count} articles")
     for slug, count in result.series_counts.items():
         print(f"series {slug}: {count}" if count else f"series {slug}: 0 articles matched")
+    if result.warnings:
+        print(f"REVIEW: {len(result.warnings)} item(s) to check in the converted text:")
+        for w in result.warnings:
+            print(f"  - {w}")
     return 0
 
 

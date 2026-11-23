@@ -18,9 +18,7 @@ Health costs spiked in 2021 as Americans resumed the surgeries and treatments th
 
 There are many reasons for this. Years of consolidation have given hospitals greater pricing power. Workers are seeking more treatment for behavioural health and innovative cancer medicines are helping to drive up premiums, too. GLP-1s, popular anti-obesity medicines, have probably pushed up premium costs by about a percentage point, according to Marsh. A similar share comes from new artificial-intelligence tools that help hospitals to spot extra charges that a human might miss.
 
-Some employers will shop around for different coverage, but all insurers face higher costs. So firms are changing their offer to staff. In 2026 roughly two in five large employers made workers pay a bigger share of their premiums, according to a survey by KFF. Next year, with costs rising even more quickly, monthly payment increases of around 10% are not out of the question, says Beth
-
-Umland of Marsh.
+Some employers will shop around for different coverage, but all insurers face higher costs. So firms are changing their offer to staff. In 2026 roughly two in five large employers made workers pay a bigger share of their premiums, according to a survey by KFF. Next year, with costs rising even more quickly, monthly payment increases of around 10% are not out of the question, says Beth Umland of Marsh.
 
 Another option for employers is to restrict who qualifies for insurance. Next year Disney, a big entertainment firm, will rescind coverage from employees’ spouses if they can get insurance through their own employer, a step that is hardly draconian. Other firms may impose more potent restrictions, for instance by limiting patients’ choice of doctors and services. Starbucks has stopped covering GLP-1s for weight loss, with more firms due to follow suit: 10% of the companies now offering GLP-1s to treat obesity don’t plan to do so next year, according to the Business Group on Health, an advocacy group.
 

@@ -6,13 +6,9 @@ id: 2026-11-14/colombia-s-el-tigre-is-taking-no-prisoners
 source: TE_2026-11-14.pdf
 ---
 
-Drug lords and social-justice warriors are in the president’s sights
+Drug lords and social-justice warriors are in the president’s sights Nov 14, 2026 09:11 PM | Bogotá
 
-Nov 14, 2026 09:11 PM | Bogotá
-
-PISTOL ON BELT and walkie-talkie in hand, President Abelardo de la Espriella strides along with security forces on night-time raids. Alleged criminals, paraded in handcuffs, are struck dumb. Colombia’s new sheriff taunts them, then packs them off to jail with one of his signature lines: Bienvenido a la Patria Milagro
-
-—“Welcome to the Miracle Nation.”
+PISTOL ON BELT and walkie-talkie in hand, President Abelardo de la Espriella strides along with security forces on night-time raids. Alleged criminals, paraded in handcuffs, are struck dumb. Colombia’s new sheriff taunts them, then packs them off to jail with one of his signature lines: Bienvenido a la Patria Milagro —“Welcome to the Miracle Nation.”
 
 The videos posted to the president’s social-media channels provide a gratifying show for Colombians tired of crime. Mr de la Espriella, a flamboyant right-wing populist who calls himself El Tigre, promised an iron fist and rip-roaring growth. Approaching 100 days in power, the Tiger has got started on both.
 

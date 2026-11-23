@@ -6,11 +6,7 @@ id: 2026-11-14/democrats-strategy-for-ending-the-war-in-iran
 source: TE_2026-11-14.pdf
 ---
 
-An unsuccessful attempt to impeach Pete Hegseth is a sign of more trouble ahead
-
-Nov 12, 2026 05:32 PM | WASHINGTON, DC
-
-Don’t worry, it’s all under control
+An unsuccessful attempt to impeach Pete Hegseth is a sign of more trouble ahead Nov 12, 2026 05:32 PM | WASHINGTON, DC Don’t worry, it’s all under control
 
 THE LAWMAKERS who attended an event hosted by Elect Democratic Women, a pro-choice group, on November 10th are unlikely to have much sympathy for Pete Hegseth, Donald Trump’s secretary of war, who has sacked female generals and questioned the role of women in the armed forces. But Mr Hegseth might thank them for his narrow escape in an impeachment vote in the House of Representatives that afternoon. Eleven Democrats missed the vote —more than the seven-vote margin—with some delayed in traffic on their way back from the event.
 
@@ -18,9 +14,7 @@ That failure points to a bigger problem for Democrats. More than seven in ten vo
 
 The articles of impeachment introduced by Thomas Massie, a maverick (and outgoing) Republican congressman, accused Mr Hegseth of starting the war illegally, ignoring congressional resolutions to withdraw and showing disregard for civilian harm, as well as transgressions relating to Venezuela, Yemen and strikes on drug-smuggling boats. Democrats and Republicans alike had expected that several Republicans would break with their party and vote against Mr Hegseth. In the end, Mr Massie was the only dissident. The department of war posted an AI-generated image of the congressman weeping.
 
-An impeachment vote will almost certainly succeed in January, when Democrats have a majority and better-whipped members. Even then, Mr Hegseth would be tried in the Senate, where at least 11 Republicans would need to break ranks with their party and join
-
-Democrats seeking to remove him.
+An impeachment vote will almost certainly succeed in January, when Democrats have a majority and better-whipped members. Even then, Mr Hegseth would be tried in the Senate, where at least 11 Republicans would need to break ranks with their party and join Democrats seeking to remove him.
 
 Many Republicans are privately advising the White House to replace Mr Hegseth now, while a Republican-controlled Senate could confirm a successor. Mr Trump seems untroubled. “He’s guilty of two things,” said the president on November 8th.
 

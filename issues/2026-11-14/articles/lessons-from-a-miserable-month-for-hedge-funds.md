@@ -16,7 +16,9 @@ One category, multi-strategy funds, has more to ponder than most. Whereas a typi
 
 Multi-strategy funds were pioneered by such luminaries as Ken Griffin of Citadel and Izzy Englander of Millennium. Others have enjoyed remarkable success, too. PivotalPath, a research firm, estimates that just ten large ones control gross assets worth $2.2trn. But in recent years their rise has levelled off—and in recent weeks the tight risk policies have begun to pinch. Many force managers to start unwinding positions when losses exceed only 5%. Lose more than 7.5%, and a pod may be shut down. With leverage, even small movements are enough to derail trades.
 
-October’s movements were more than enough to force liquidations. By November 9th, when investors had cooled on the financial instruments enabling the buildout of data centres by giant technology companies from Nvidia to Meta, 32% of hedge funds’ books were exposed to AI, down from 47% in June.
+October’s movements were more than enough to force liquidations. By November 9th, when investors had cooled on the financial instruments enabling the buildout of data centres by giant technology companies from Nvidia to Meta, 32% of hedge funds’
+
+books were exposed to AI, down from 47% in June.
 
 Managers became timid. Funds, which borrow from markets as well as using their investors’ cash, reduced their net leverage by eight percentage points in the week to November 6th, reports Morgan Stanley, another bank. This may reflect more than caution:
 

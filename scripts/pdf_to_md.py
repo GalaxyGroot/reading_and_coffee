@@ -24,6 +24,27 @@ NOISE = re.compile(
 )
 
 
+# A wrapped sentence is rejoined only when the first half is long enough to be body text
+# (not a subtitle or caption) and the next block is not a shouting drop-cap opening.
+MIN_BROKEN = 50
+_DROP_CAP = re.compile(r"^[A-Z]{2,}(?:\W|$)")
+_NOTE = re.compile(r"^(Editor|Correction|Note)"+chr(92)+"b")
+
+
+def continues(prev: str, nxt: str) -> bool:
+    """True when `nxt` is the second half of the sentence that `prev` leaves unfinished."""
+    if not prev or not nxt or prev[-1] in TERMINALS or prev[-1] in "’'»)":
+        return False
+    if nxt[:1].islower():
+        return True
+    return len(prev) >= MIN_BROKEN and not _DROP_CAP.match(nxt) and not _NOTE.match(nxt)
+
+
+def suspect_paragraphs(paras: list[str]) -> list[str]:
+    """Paragraphs that still end mid-sentence: worth a human look after conversion."""
+    return [p for p in paras if len(p) >= MIN_BROKEN and p[-1] not in TERMINALS and p[-1] not in "’'»)"]
+
+
 @dataclass
 class Article:
     id: str
@@ -196,7 +217,7 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> ConvertResult
                     raw.append(cur)
                 elif cur is not None:
                     paras = cur["paras"]
-                    if paras and b.text[:1].islower() and paras[-1][-1:] not in TERMINALS:
+                    if paras and continues(paras[-1], b.text):
                         paras[-1] += " " + b.text  # sentence continued across a column/page break
                     else:
                         paras.append(b.text)
@@ -245,6 +266,10 @@ def convert_pdf(pdf_path: Path, out_dir: Path, issue_date: str) -> ConvertResult
                   + "\n\n".join(a["paras"]) + "\n")
             if images:
                 md += "\n" + "\n".join(f"![](attachments/{p.name})" for p in images) + "\n"
+            odd = suspect_paragraphs(a["paras"])
+            if odd:
+                articles.warnings.append(
+                    f"{slug}: {len(odd)} paragraph(s) end mid-sentence, check them, e.g. ...{odd[0][-50:]!r}")
             path = out_dir / f"{slug}.md"
             path.write_text(md, encoding="utf-8")
             articles.append(Article(art_id, a["title"], a["section"], path, images, a["skipped"]))

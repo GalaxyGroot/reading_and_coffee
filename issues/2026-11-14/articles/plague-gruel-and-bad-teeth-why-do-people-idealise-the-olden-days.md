@@ -6,15 +6,11 @@ id: 2026-11-14/plague-gruel-and-bad-teeth-why-do-people-idealise-the-olden-days
 source: TE_2026-11-14.pdf
 ---
 
-A rip-roaring rebuttal of the idea that progress is a myth
-
-The Grim Old Days: An Introduction to the Preindustrial Past. By Chelsea Follett. Cato Institute; 536 pages; $25.95
+A rip-roaring rebuttal of the idea that progress is a myth The Grim Old Days: An Introduction to the Preindustrial Past. By Chelsea Follett. Cato Institute; 536 pages; $25.95
 
 MANY PEOPLE yearn for the good old days. In a global Ipsos poll, respondents given a choice of being born half a century ago or now picked the past by nearly two to one. A startling number think even the distant past was not so bad: in a YouGov poll, 40% of Britons were unsure that life was worse in the 1600s. Anti-capitalists on social media grouch that workers in Amazon warehouses are more oppressed than feudal farm labourers. “You have less free time than a medieval peasant,” and this is “frankly outrageous”, complained one on X.
 
-P.J. O’Rourke, an American satirist, once offered a one-word rebuttal of paeans to the pre-industrial past: “dentistry”. Chelsea Follett, a scholar at the Cato Institute, a free-market think-tank in Washington, expands on this incisive quip. The poor in pre-modern
-
-Europe ate cheap bread made by crooked bakers with grit, chalk, animal bones and other tooth-chipping hazards. The rich had sugar but no toothpaste. Queen Elizabeth I lost so many teeth that she stuffed her mouth with fine cloth to stop her cheeks from sagging.
+P.J. O’Rourke, an American satirist, once offered a one-word rebuttal of paeans to the pre-industrial past: “dentistry”. Chelsea Follett, a scholar at the Cato Institute, a free-market think-tank in Washington, expands on this incisive quip. The poor in pre-modern Europe ate cheap bread made by crooked bakers with grit, chalk, animal bones and other tooth-chipping hazards. The rich had sugar but no toothpaste. Queen Elizabeth I lost so many teeth that she stuffed her mouth with fine cloth to stop her cheeks from sagging.
 
 The ones that remained were famously black.
 

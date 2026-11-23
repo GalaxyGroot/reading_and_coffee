@@ -41,6 +41,7 @@ class Series:
 class IssueResult:
     article_count: int
     series_counts: dict[str, int]
+    warnings: list[str] = field(default_factory=list)
 
 
 def load_series(path: Path) -> list[Series]:
@@ -139,7 +140,8 @@ def _build(pdf_path: Path, cover_path: Path, issue_date: str, series: list[Serie
         "series": {slug: [a.path.stem for a in arts] for slug, arts in members.items()},
     }
     (dest / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    return IssueResult(len(articles), {slug: len(arts) for slug, arts in members.items()})
+    return IssueResult(len(articles), {slug: len(arts) for slug, arts in members.items()},
+                       list(articles.warnings))
 
 
 def _carry_over_headlines(old: Path, new: Path) -> None:

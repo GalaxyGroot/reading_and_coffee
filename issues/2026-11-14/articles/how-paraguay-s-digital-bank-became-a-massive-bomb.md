@@ -6,9 +6,7 @@ id: 2026-11-14/how-paraguay-s-digital-bank-became-a-massive-bomb
 source: TE_2026-11-14.pdf
 ---
 
-The country prospered under President Peña. Then his buddy’s business went bust
-
-Nov 12, 2026 02:10 PM | SAN BERNARDINO
+The country prospered under President Peña. Then his buddy’s business went bust Nov 12, 2026 02:10 PM | SAN BERNARDINO
 
 DRONES PILOTED by TV crews whirr over Santiago Peña’s mansion in the hills. Below, investigators debate how to open the former president of Paraguay’s walk-in safe, hidden inside a secret passage. A policeman is asked if reports that they might blow the vault open are true. “No,” he laughs. “People live nearby.” Besides, an explosion could bring an infinity pool that sits above it pouring down.
 
@@ -18,13 +16,13 @@ When preparing to take office in 2023, Mr Peña tapped Ueno’s chairman, Carlos
 
 In July a BCP regulator warned his superiors that Ueno’s finances were dire. They ignored, threatened and removed him. But his memo reached Horacio Cartes, a powerful former president and a businessman whose companies manufacture cement and cigarettes. Mr Cartes is the leader of the ruling, conservative Colorado Party; he was once a mentor to Mr Peña, though the two recently became enemies. Mr Cartes hinted in October that he had dynamite. “Word to the wise,” he smouldered to a camera, before triggering a detonation at his quarry. “Stand clear.”
 
-Both Ueno and Mr Peña’s political career are in smoking ruins. Those arrested alongside Mr Peña include Mr Vázquez, other Ueno executives and Mr Carvallo, who as recently as October was named Central Bank Governor of the Year by LatinFinance, a financial news service. (Most of those arrested deny any wrongdoing or knowledge of Ueno’s activities.) Pedro Alliana, Mr Peña’s anodyne vice-president, was sworn in as Paraguay’s new leader on November 6th. His cabinet is stacked with people loyal to Mr
-
-Cartes.
+Both Ueno and Mr Peña’s political career are in smoking ruins. Those arrested alongside Mr Peña include Mr Vázquez, other Ueno executives and Mr Carvallo, who as recently as October was named Central Bank Governor of the Year by LatinFinance, a financial news service. (Most of those arrested deny any wrongdoing or knowledge of Ueno’s activities.) Pedro Alliana, Mr Peña’s anodyne vice-president, was sworn in as Paraguay’s new leader on November 6th. His cabinet is stacked with people loyal to Mr Cartes.
 
 Thanks to a deposit-insurance scheme, over 1.8m people have begun getting their money back (up to a cap of $38,000). That covers the majority of Ueno depositors and has helped calm demonstrations. But the impact on the economy will take time to become clear. Paraguay’s GDP has more than doubled in real terms since the start of the century. But job losses linked to Ueno’s collapse could dent things. And worried people have stopped spending.
 
-Larger depositors are not guaranteed repayment. Ueno held some $520m in state pension funds. Some people aren’t receiving pensions; many fear they won’t get them in the future. “We feel disappointed, disillusioned, offended,” said Karina Fernández, a doctor, at a demonstration outside Congress. “It’s extremely painful.” The collapse will also affect remittances, the country’s third-largest source of foreign exchange (a record $1.35bn in 2025) after beef and soya. Ueno’s banking app made it far easier for the million Paraguayans who work in Argentina, Brazil and Spain to send money home, says Belarmino Balbuena, a rural organiser who travelled 300km to Asunción, the capital, to protest. “This issue affects the whole population.”
+Larger depositors are not guaranteed repayment. Ueno held some $520m in state pension funds. Some people aren’t receiving pensions; many fear they won’t get them in the future. “We feel disappointed, disillusioned, offended,” said Karina Fernández, a doctor, at a demonstration outside Congress. “It’s extremely painful.” The collapse will also affect remittances, the country’s third-largest source of foreign exchange (a record $1.35bn in 2025)
+
+after beef and soya. Ueno’s banking app made it far easier for the million Paraguayans who work in Argentina, Brazil and Spain to send money home, says Belarmino Balbuena, a rural organiser who travelled 300km to Asunción, the capital, to protest. “This issue affects the whole population.”
 
 Past political scandals in Paraguay have not dulled growth for long. But the harm done to perceptions of the central bank’s independence could weigh on foreign investment, says Fernando Masi of CADEP, a local think-tank. Brazilians have been founding factories and Argentines throwing up towers, driving record foreign direct investment of $1.2bn last year.
 

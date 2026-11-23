@@ -6,9 +6,7 @@ id: 2026-11-14/china-s-carbon-dioxide-emissions-have-begun-to-fall
 source: TE_2026-11-14.pdf
 ---
 
-Its progress with electrification has been a big help
-
-Nov 12, 2026 02:26 PM | BEIJING
+Its progress with electrification has been a big help Nov 12, 2026 02:26 PM | BEIJING
 
 IN THE EFFORT to slow the rise in global temperatures, no country matters more than China. It has been the biggest annual emitter of carbon dioxide for the past 20 years; its multitudes of factories, steel mills, cars and power plants released over 12bn tonnes of the gas last year, or nearly one-third of the world’s total. Still, that was a sliver less than the year before. In recent months, that fall has begun to speed up.
 
@@ -18,9 +16,7 @@ So Chinese officials have some cheering news to offer COP31, the annual UN clima
 
 Some factors that have helped reduce emissions will not last for ever. A campaign to enforce safety standards in coal mines—after an accident in May that killed dozens of workers—pushed up prices of coal, so less of it was burned. The Iran war raised oil prices, to similar effect. Unusually mild weather reduced demand for power.
 
-But a big reason for the fall is that China’s economy needs less fossil-fuel. A property bust has slashed demand for steel and cement, which are produced by burning coal. In the first half of this year the proportion of power supplied by coal plants dropped below 50% for the first time on record. That was enabled by breakneck investment in cleaner sources of energy. As well as plenty of hydro- and nuclear-power plants, China has installed 1,000 gigawatts (GW) of solar capacity since 2022—more than the rest of the world put together—along with over 300GW of wind
-
-(twice the total wind capacity in America).
+But a big reason for the fall is that China’s economy needs less fossil-fuel. A property bust has slashed demand for steel and cement, which are produced by burning coal. In the first half of this year the proportion of power supplied by coal plants dropped below 50% for the first time on record. That was enabled by breakneck investment in cleaner sources of energy. As well as plenty of hydro- and nuclear-power plants, China has installed 1,000 gigawatts (GW) of solar capacity since 2022—more than the rest of the world put together—along with over 300GW of wind (twice the total wind capacity in America).
 
 China’s transport is electrifying fast. In September EVs and plug-in hybrids made up two-thirds of passenger car sales, up from a tiny fraction a few years ago (see chart 2). This has helped reduce demand for oil. Sinopec, a state-owned oil giant, expects the country’s oil consumption to fall in 2026 for a third consecutive year, by nearly 4%.
 

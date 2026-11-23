@@ -22,9 +22,7 @@ The pattern is reflected at Mattel. On November 5th it reported that sales of Ho
 
 It will fall to Mattel’s new leadership to bring back the joy. Roger Lynch, who took over as its boss last month, previously ran Condé Nast, publisher of Vogue. Before that, he was in charge of Pandora, a music-streaming service. On his first earnings call he said that what drew him to Mattel was what had drawn him to Condé Nast: its intellectual property (IP). UBS reckons Mattel’s stable of names is worth $8.7bn, nearly double its current market value. They could form the basis of lucrative films, video games and live experiences.
 
-To date, Mattel has struggled to make use of this treasure trove. “Barbie”, the top-grossing film of 2023, boosted operating profit by around $100m (or 15%) that year. But the uplift in doll sales was short-lived. “It was more about ladies dressing up in pink and showing up at the movies,” says Jaime Katz of Morningstar, a research firm. Mattel’s latest films, “Masters of the Universe” and
-
-“Matchbox: The Movie”, have been flops.
+To date, Mattel has struggled to make use of this treasure trove. “Barbie”, the top-grossing film of 2023, boosted operating profit by around $100m (or 15%) that year. But the uplift in doll sales was short-lived. “It was more about ladies dressing up in pink and showing up at the movies,” says Jaime Katz of Morningstar, a research firm. Mattel’s latest films, “Masters of the Universe” and “Matchbox: The Movie”, have been flops.
 
 Video games have also been a disappointment. In 2018 Mattel set up a mobile-gaming studio in collaboration with NetEase, a Chinese gaming giant; this year it acquired its partner’s 50% stake in the venture. But releases such as UNO! Mobile, based on the card game, have been better at attracting eyeballs than generating money. Because mobile games are cheap to make—more so now with the rise of artificial intelligence—competition is fierce.
 

@@ -6,9 +6,7 @@ id: 2026-11-14/inside-america-s-first-new-submarine-base-abroad-for-53-years
 source: TE_2026-11-14.pdf
 ---
 
-AUKUS is beginning to make waves on Australia’s west coast
-
-Nov 12, 2026 05:33 PM | HMAS STIRLING
+AUKUS is beginning to make waves on Australia’s west coast Nov 12, 2026 05:33 PM | HMAS STIRLING
 
 SEAHORSE HOTELS had to be built first. The bony fish off Western Australia’s coasts are bad swimmers, spending most of their lives with their tails hooked around bits of rock, or human artefacts like piers and docks. So when the Royal Australian Navy began to upgrade HMAS Stirling naval base to host nuclear-powered submarines, divers were sent to relocate 263 of the creatures to grids of rebar nearby.
 
@@ -20,9 +18,7 @@ In a second phase, Australia is to buy from America and operate its own Virginia
 
 AUKUS remains controversial. Much of it was negotiated in secret because Australia was under contract at the time to buy French diesel-powered subs. When that contract was cancelled and AUKUS announced in 2021, it set off a big row. Only afterwards did it become clear to the plotters what a huge challenge it would be. Creaky shipyards in America and Britain would need a big jab of cash to meet the production targets. Some is coming from Australia, which has already handed over $2.6bn of a pledged $6.2bn. That, says Jennifer Parker of the Lowy Institute, a think- tank in Sydney, “is a drop in the bucket compared to what is needed”. But it is a real sign of Australia’s commitment.
 
-This may help explain why a transactional Donald Trump has mostly left the deal alone, last year saying it was moving “full speed ahead”. But if the cash infusion does not jolt the Anglo- American submarine industrial base out of its torpor, Australia risks ending up with fewer boats than promised. Hence some Australians, particularly those sceptical of the alliance with
-
-America, still oppose AUKUS.
+This may help explain why a transactional Donald Trump has mostly left the deal alone, last year saying it was moving “full speed ahead”. But if the cash infusion does not jolt the Anglo- American submarine industrial base out of its torpor, Australia risks ending up with fewer boats than promised. Hence some Australians, particularly those sceptical of the alliance with America, still oppose AUKUS.
 
 But Australia gets quite a bit else out of the deal. In order to share with a new partner the closely held technology used to build and operate nuclear reactors under the oceans, America and Britain have both had to revamp laws and regulations on sharing their most sensitive defence-tech secrets. These have brought Australia into the innermost sanctum of American alliances, in a circle previously occupied only by Britain. It has also unlocked related co-operation between the three on other cutting-edge technologies like AI, quantum computing and hypersonic missiles.
 

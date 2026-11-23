@@ -6,9 +6,7 @@ id: 2026-11-14/republicans-blame-israel-for-their-defeat
 source: TE_2026-11-14.pdf
 ---
 
-The Democrats’ victory could accelerate the decline of the Israeli-
-
-American alliance
+The Democrats’ victory could accelerate the decline of the Israeli- American alliance
 
 THE BLAME started before voting in America’s midterm elections ended and the extent of the Republicans’ drubbing was revealed. In an interview on election day Donald Trump said that America would cut off military aid to Israel “at the end of the year”. Israel no longer needs it, he explained; the country is “thriving”. But there was another reason, the president added: “It’s a bad talking point.” J.D. Vance, the vice-president, was more direct. On the day after the election, he blamed the war in Iran, and also America’s relationship with Israel, for the Republicans’ defeat.
 
@@ -26,9 +24,7 @@ The future of the relationship is unclear. Mr Trump has suggested that Israel wi
 
 That may be up for debate as well.
 
-An end to American aid would blow a $7bn hole in Israel’s finances in the next two years. After three years fighting multiple wars, it has been on a spending spree to refresh the IDF’s arsenal, ordering planes, helicopters and more. Israel will owe another $10bn after 2028 for kit it has already ordered, according to the
-
-Wall Street Journal.
+An end to American aid would blow a $7bn hole in Israel’s finances in the next two years. After three years fighting multiple wars, it has been on a spending spree to refresh the IDF’s arsenal, ordering planes, helicopters and more. Israel will owe another $10bn after 2028 for kit it has already ordered, according to the Wall Street Journal.
 
 Israel’s economy could withstand that, though it would mean cuts to the national budget in the coming years. “In financial terms it’s regrettable, but not an earthquake,” says Yigal Newman, a professor of finance at the Hebrew University in Jerusalem. “American aid is barely half a percent of Israel’s GDP.”
 
@@ -36,9 +32,7 @@ But, he points out, it would also be a blow to Israel’s standing as America’
 
 All is not lost for the alliance, which goes far beyond arms sales. America maintains radar and intelligence-gathering installations in Israel and recently expanded an airbase used by American aircraft in the Negev. The two countries co-operate intensively on missile defence and intelligence sharing. Israel has access to America’s surveillance satellites. America’s arms companies make use of the Israel Defence Forces  to test their weapons on the battlefield.
 
-And Israel still has supporters in Congress. Chuck Schumer, the probable majority leader in the senate, and Hakeem Jeffries, his counterpart in the House of Representatives, are on the more Israel- friendly wing of the Democrats. “The size of the Democratic victory suggests that the influence of the far-left on bills will be limited,” says Dov Waxman, a political scientist at University of
-
-California, Los Angeles.
+And Israel still has supporters in Congress. Chuck Schumer, the probable majority leader in the senate, and Hakeem Jeffries, his counterpart in the House of Representatives, are on the more Israel- friendly wing of the Democrats. “The size of the Democratic victory suggests that the influence of the far-left on bills will be limited,” says Dov Waxman, a political scientist at University of California, Los Angeles.
 
 But the relationship has fundamentally changed. Mr Netanyahu, who lost his majority in the Knesset on October 27th, has long presented himself to Israelis as the ultimate expert on America. Yet he has overseen the most drastic deterioration in his country’s standing in America in Israel’s history. Israeli diplomats privately accept that their prime minister, his hardline policies and hard-right coalition are “toxic in America”. A change in government in Jerusalem would help. But the alliance is becoming more brittle. ■
 

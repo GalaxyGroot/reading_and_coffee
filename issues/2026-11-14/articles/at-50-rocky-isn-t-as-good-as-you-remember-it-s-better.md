@@ -8,9 +8,7 @@ source: TE_2026-11-14.pdf
 
 Why Sylvester Stallone’s boxing parable is about more than the violent sport
 
-THE CAR starts flying over halfway through “Chitty Chitty Bang misremembered, reduced to striking moments or motifs. Such has been the fate of “Rocky”, released 50 years ago in November 1976. Sylvester Stallone’s knockout hit is not, in fact, a punchy fantasy about a fighter realising his dream. It is a great American movie because it honours dreams like Rocky’s yet sees that they can be
-
-Bang”. “Jaws” is very funny. Classic films are often chimerical.
+THE CAR starts flying over halfway through “Chitty Chitty Bang misremembered, reduced to striking moments or motifs. Such has been the fate of “Rocky”, released 50 years ago in November 1976. Sylvester Stallone’s knockout hit is not, in fact, a punchy fantasy about a fighter realising his dream. It is a great American movie because it honours dreams like Rocky’s yet sees that they can be Bang”. “Jaws” is very funny. Classic films are often chimerical.
 
 Half a century has shrouded “Rocky” in myth. Among film fans, the legend of how it was made has blurred with its plot. This fable is retold for the anniversary in “The Steps”, Mr Stallone’s moving new memoir, and the warm tribute film “I Play Rocky”, out now, in which Anthony Ippolito plays the star in the 1970s. In his book Mr Stallone evokes his dismal upbringing, his knock-backs as a young actor in New York and his gruelling day jobs: cutting fish in a deli, cleaning out lion cages at the zoo and as an usher in a cinema. He taped the dialogue to study in his flophouse room.
 

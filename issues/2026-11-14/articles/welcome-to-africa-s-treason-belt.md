@@ -6,11 +6,7 @@ id: 2026-11-14/welcome-to-africa-s-treason-belt
 source: TE_2026-11-14.pdf
 ---
 
-Why African autocrats favour lawfare to stymie opponents
-
-Nov 12, 2026 02:26 PM | Lusaka and Nairobi
-
-Tundu Lissu gets his latest day in court
+Why African autocrats favour lawfare to stymie opponents Nov 12, 2026 02:26 PM | Lusaka and Nairobi Tundu Lissu gets his latest day in court
 
 FROM THE moment Tundu Lissu was seized, after a public meeting in April 2025, it was clear that his would be no ordinary trial. The Tanzanian opposition leader had been cycling through jail cells with almost farcical regularity since his first arrest, on Christmas Eve in 2002. Between 2016 and 2017 he was arrested eight times and charged on six occasions, as well as shot with 16 bullets in 2017. Even so, this time felt different. Mr Lissu knew Samia Suluhu Hassan, Tanzania’s brittle and autocratic president, feared him. In the months following his detention, says a source close to Mr Lissu, police subjected him to psychological tricks meant to force a confession. Cameras tracked his every move, even to the toilet. He was put in a cell with death-row inmates.
 
@@ -20,9 +16,7 @@ If Mr Lissu’s case is egregious, it is hardly exceptional in the region. Score
 
 This corner of Africa has evolved its own authoritarian style, distinct from the coups of the Sahel or the wars of the Horn. Most of its countries are, like Tanzania, peaceful. Several have been ruled for decades by the same parties, which see themselves as guarantors of that stability and have become hard to distinguish from the state. Politics borrows a liberal lexicon of rights, elections and constitutionalism. Underneath, it is a dirty game where one player holds almost all the cards.
 
-In several countries this kind of hybrid rule is now being pulled apart from opposite directions. On the one hand, the erosion of democratic norms has reduced the incentive for would-be autocrats to keep up their liberal façades. The latest Mo Ibrahim index, a biennial report on African governance, finds that measures of democracy, including participation in formal politics, have worsened in most of Africa over the past decade. On the other hand, urbanisation and social media are making it harder for ruling parties to engineer consent, as leaders in Kenya, Madagascar,
-
-Mozambique and other places that have recently faced Gen-Z protests know well.
+In several countries this kind of hybrid rule is now being pulled apart from opposite directions. On the one hand, the erosion of democratic norms has reduced the incentive for would-be autocrats to keep up their liberal façades. The latest Mo Ibrahim index, a biennial report on African governance, finds that measures of democracy, including participation in formal politics, have worsened in most of Africa over the past decade. On the other hand, urbanisation and social media are making it harder for ruling parties to engineer consent, as leaders in Kenya, Madagascar, Mozambique and other places that have recently faced Gen-Z protests know well.
 
 Opposition leaders are increasingly disinclined to play along with elections they know they will not be allowed to win. “No reforms, no election” was Mr Lissu’s allegedly incendiary slogan, refusing to participate unless the process was made fair. Mr Mundubile and Mr Mondlane went so far as to declare themselves winners of tainted ballots (without giving evidence to support their claims).
 
@@ -30,9 +24,7 @@ Instead they are seeking alternative tactics, particularly street protests. Afte
 
 The line between violence and non-violence is blurry. Protests turn riotous in response to, or anticipation of, police aggression (and sometimes egged on by agent provocateurs). Opposition leaders are courageous and often principled, but like those in government, they too know how to fight dirty. Some may have been planning to go beyond civil disobedience.
 
-It is hard to know for certain, because courts are not really trying to uncover the truth. Entrenched regimes remember the Arab spring, and see even the mildest protest as potential insurrection. In Uganda, the army chief (and president’s son) has threatened to hang Mr Besigye and had one of his lawyers abducted. Mr Besigye has not been in court to defend himself since collapsing in the dock in July. Prosecutors claim he was caught plotting assassination. But even their main witness, a former soldier in the British Army who was secretly recording his meetings with Mr Besigye for Uganda’s government, testified that he thought the guns supposedly found on the defendant were planted there. “We are all in this pretend game, like there’s a trial going on, but it’s really not,” says Olive
-
-Kobusingye, Mr Besigye’s sister.
+It is hard to know for certain, because courts are not really trying to uncover the truth. Entrenched regimes remember the Arab spring, and see even the mildest protest as potential insurrection. In Uganda, the army chief (and president’s son) has threatened to hang Mr Besigye and had one of his lawyers abducted. Mr Besigye has not been in court to defend himself since collapsing in the dock in July. Prosecutors claim he was caught plotting assassination. But even their main witness, a former soldier in the British Army who was secretly recording his meetings with Mr Besigye for Uganda’s government, testified that he thought the guns supposedly found on the defendant were planted there. “We are all in this pretend game, like there’s a trial going on, but it’s really not,” says Olive Kobusingye, Mr Besigye’s sister.
 
 Since these trials are political processes more than legal ones, they are often surrounded by talk of negotiations or pardons. In Uganda, the president’s brother says he is negotiating for the release of Mr Besigye (whose allies deny talks have begun). In Tanzania, the authorities offered Mr Lissu in private to pardon him if he agreed to leave the country. The final verdict is likely to have turned less on the merits of the case than on the internal politics of Tanzania’s divided ruling party. Since the bloody crackdown that followed last year’s sham election, some within it have urged reconciliation with the opposition. Hardliners around Mrs Samia are said to prefer making a scapegoat of Mr Lissu.
 

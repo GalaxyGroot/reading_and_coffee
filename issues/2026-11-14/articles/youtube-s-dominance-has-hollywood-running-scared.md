@@ -6,9 +6,7 @@ id: 2026-11-14/youtube-s-dominance-has-hollywood-running-scared
 source: TE_2026-11-14.pdf
 ---
 
-Studios and streamers alike are struggling to respond to its success
-
-Nov 12, 2026 02:09 PM | LOS ANGELES
+Studios and streamers alike are struggling to respond to its success Nov 12, 2026 02:09 PM | LOS ANGELES
 
 IN THE MOVIE industry, there are two competing storylines. The darker one —call it old Hollywood—prevailed on November 9th when Skydance, the newly formed combination of Paramount and Warner Bros, laid out plans to reduce its $87bn debt. Like other media giants, such as Netflix, its near future is one of attrition and job cuts, glossed over by promises of big hits to come. The other storyline—call it new Hollywood—is less well known and more upbeat. It is made on YouTube.
 

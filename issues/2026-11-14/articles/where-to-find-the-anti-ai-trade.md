@@ -6,9 +6,7 @@ id: 2026-11-14/where-to-find-the-anti-ai-trade
 source: TE_2026-11-14.pdf
 ---
 
-The worse chipmakers do, the better Indian equities perform
-
-Nov 12, 2026 02:09 PM | MUMBAI
+The worse chipmakers do, the better Indian equities perform Nov 12, 2026 02:09 PM | MUMBAI
 
 MOST OF THE world’s traders were still enjoying a weekend break on Sunday November 8th after a rough few days in the markets— except those in Mumbai, India’s financial capital. Its two big bourses opened for a 70-minute special session to mark Diwali, the festival of lights, and to welcome Lakshmi, the goddess of wealth. Trades made during this so-called Muhurat session are meant to be particularly auspicious. Investors are supposed to make long-term purchases: buying gold and silver is common as are conviction bets for the sake of the grandchildren.
 

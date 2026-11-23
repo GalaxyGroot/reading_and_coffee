@@ -6,19 +6,13 @@ id: 2026-11-14/donald-trump-is-in-a-hurry-for-peace-in-ukraine-vladimir-putin-is
 source: TE_2026-11-14.pdf
 ---
 
-The American-brokered talks leave many questions unanswered
-
-Nov 12, 2026 02:09 PM | KYIV
+The American-brokered talks leave many questions unanswered Nov 12, 2026 02:09 PM | KYIV
 
 IT WAS NOT the first time—or even the third—that Donald Trump had trailed a “big beautiful” peace for Ukraine. But his latest promise, made days before the first trilateral peace talks since February, set alarm bells ringing in Kyiv and European capitals. In the event, negotiations in Abu Dhabi over November 10th and 11th raised more questions than they answered.
 
 The talks, which lasted just six hours, had set out to discuss the small matter of post-war European security. About the only firm outcome was a large prisoner swap, by now a ritual conclusion. The real test was due to come on November 12th when American negotiators Steve Witkoff and Jared Kushner took a set of ideas to Moscow for Vladimir Putin. These were understood to include “Article 5-style” security guarantees for Ukraine—from America, Britain, France and Germany, as well as NATO itself. For now, though, there is no expectation that Mr Putin will sign any sort of deal that strengthens Ukrainian’s security.
 
-Read more of our recent coverage of the Ukraine war
-
-The Americans have dangled several sweeteners to coax Mr Putin into a deal. One is to plug Russia back into European energy markets (in breach of a new EU law). “Not a chance of us agreeing to that while the war is still raging,” added a senior Ukrainian official. Another is to discuss Russia’s dubious claims that Europe threatens its own security, something Mr Putin has been demanding since before his full-scale invasion in February 2022. “Discussing Europe’s security architecture with Putin is like asking a rat to approve the design of a rat trap,” wrote Andrei Kozyrev, a former
-
-Russian foreign minister, on X.
+Read more of our recent coverage of the Ukraine war The Americans have dangled several sweeteners to coax Mr Putin into a deal. One is to plug Russia back into European energy markets (in breach of a new EU law). “Not a chance of us agreeing to that while the war is still raging,” added a senior Ukrainian official. Another is to discuss Russia’s dubious claims that Europe threatens its own security, something Mr Putin has been demanding since before his full-scale invasion in February 2022. “Discussing Europe’s security architecture with Putin is like asking a rat to approve the design of a rat trap,” wrote Andrei Kozyrev, a former Russian foreign minister, on X.
 
 Russia’s wish-list is long enough to spin talks out indefinitely. The Economist understands Russian negotiators want guarantees that
 

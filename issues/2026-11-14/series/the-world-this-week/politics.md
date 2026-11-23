@@ -10,13 +10,9 @@ Russia and Ukraine held their first peace negotiations in nine months. The talks
 
 The cold war
 
-France accused Iran’s revolutionary guards of being behind a spate of cyber-attacks on the food-refrigeration systems of big supermarkets. In mid-October the hackers tapped into the supermarkets’ cooling systems, which can be controlled over the internet, damaging goods worth tens of millions of euros and raising concerns about an attack on food security. Jean-Noël Barrot, the French foreign minister, blamed Iran, describing it as an act of
+France accused Iran’s revolutionary guards of being behind a spate of cyber-attacks on the food-refrigeration systems of big supermarkets. In mid-October the hackers tapped into the supermarkets’ cooling systems, which can be controlled over the internet, damaging goods worth tens of millions of euros and raising concerns about an attack on food security. Jean-Noël Barrot, the French foreign minister, blamed Iran, describing it as an act of “unprecedented aggressiveness”.
 
-“unprecedented aggressiveness”.
-
-In Spain unions held their first national strike· in 14 years to protest against the high cost of housing, a big issue in the general election that has been called for November 29th. The ruling
-
-Socialists are currently trailing in the polls.
+In Spain unions held their first national strike· in 14 years to protest against the high cost of housing, a big issue in the general election that has been called for November 29th. The ruling Socialists are currently trailing in the polls.
 
 A 24-year-old man shot dead six people in Krakow, Poland’s second-biggest city. He is also suspected of killing his parents and sister. The incident shocked Poland, where gun crime is rare. The perpetrator, who was shot by police and eventually died from his wounds, was described as a loner. It is unclear what his motives were. Ministers suggested he was inspired by far-right ideology, a claim that was disputed by conservatives.
 
@@ -26,9 +22,7 @@ Trying to regain the initiative after the Republicans’ stinging defeat in the 
 
 Scott Colom was declared the winner in Mississippi’s Senate election, becoming the first black person to represent the state in the Senate since the post-civil-war era. He is also the first Democrat from Mississippi to be elected to the Senate since 1982.
 
-Counting continued in Alaska’s close Senate race, where the
-
-Democrat holds a narrow lead over the Republican.
+Counting continued in Alaska’s close Senate race, where the Democrat holds a narrow lead over the Republican.
 
 Meanwhile, as the Republicans prepare to become the minority party in Congress, Republican senators re-elected John Thune to continue as their leader in the Senate. In the House of Representatives Republicans chose Jim Jordan, a vocal Trump supporter, to lead them. Mike Johnson, the current speaker, decided not to stand.
 

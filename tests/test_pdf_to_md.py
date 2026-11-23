@@ -112,3 +112,15 @@ def test_result_is_a_list_with_issue_level_skipped_pages(synthetic_pdf, tmp_path
     result = convert_pdf(synthetic_pdf, tmp_path / "out", "2026-11-01")
     assert isinstance(result, list) and len(result) == 2
     assert result.skipped_pages == [] and result.all_skipped_pages() == [4]
+
+
+def test_wrapped_sentence_rejoined_even_when_next_half_is_capitalised():
+    from scripts.pdf_to_md import continues, suspect_paragraphs
+    first = "Counting continued in Alaska's close Senate race, where the"
+    assert continues(first, "Democrat holds a narrow lead over the Republican.")
+    assert continues("short and", "lower case goes on")
+    assert not continues(first + " end.", "Democrat holds a lead.")        # finished sentence
+    assert not continues("But not necessarily a financial cataclysm", "COULD THE news be dramatic?")
+    assert not continues("Short subtitle", "Next paragraph starts here.")   # too short: a subtitle
+    assert not continues(first, "Editor's note: Jensen Huang resigned.")
+    assert suspect_paragraphs([first, "A finished sentence that is long enough to count here."]) == [first]

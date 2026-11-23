@@ -6,11 +6,7 @@ id: 2026-11-14/the-curious-case-of-the-surgeon-who-inspired-sherlock-holmes
 source: TE_2026-11-14.pdf
 ---
 
-Joseph Bell, Arthur Conan Doyle’s professor, had an extraordinary gift for deduction
-
-Mystery man
-
-Sleuth-Hound: The Case of the Real Sherlock Holmes. By Lindsey Fitzharris. Farrar, Straus and Giroux; 320 pages; $30.
+Joseph Bell, Arthur Conan Doyle’s professor, had an extraordinary gift for deduction Mystery man Sleuth-Hound: The Case of the Real Sherlock Holmes. By Lindsey Fitzharris. Farrar, Straus and Giroux; 320 pages; $30.
 
 Allen Lane; £25
 
@@ -22,9 +18,7 @@ Bell was preternaturally observant, able to glean information about patients bef
 
 Henry Duncan Littlejohn, Edinburgh’s police surgeon, called on Bell for help with criminal investigations. Together, they performed painstakingly detailed post-mortem examinations. Scientific experiments were conducted. To prove a man was murdered and had not accidentally discharged his gun into the back of his own head, for instance, shotguns were fired at human cadavers at various distances and with different types of powder and shot.
 
-So when Doyle decided to give detective fiction a go, at the age of 27, he based his protagonist on his old professor. He created an investigator who did not rely on chance or the blunders of criminals —such coincidences were an annoying trope of the genre, he thought—but one who succeeded with “the science of deduction and analysis”. Bell had shown that major clues could be found in seemingly minor details. “By scrutinising a scratch on a desk, a trace of cigar ash, or the guttering of a tallow candle, Holmes—and Bell—could build a case from what seemed like trivialities,” Ms
-
-Fitzharris writes. “Their genius lay not in knowing everything, but in noticing what others overlooked and uncovering its meaning.”
+So when Doyle decided to give detective fiction a go, at the age of 27, he based his protagonist on his old professor. He created an investigator who did not rely on chance or the blunders of criminals —such coincidences were an annoying trope of the genre, he thought—but one who succeeded with “the science of deduction and analysis”. Bell had shown that major clues could be found in seemingly minor details. “By scrutinising a scratch on a desk, a trace of cigar ash, or the guttering of a tallow candle, Holmes—and Bell—could build a case from what seemed like trivialities,” Ms Fitzharris writes. “Their genius lay not in knowing everything, but in noticing what others overlooked and uncovering its meaning.”
 
 “Sleuth-Hound” will fascinate anyone interested in literary or medical history, forensics or true crime. (Though you need a strong stomach to read about some of the cases Bell and Littlejohn worked on.) It reveals something essential about the nature of the creative process, too. Like so many writers of fiction, Doyle drew on real people and events, but he transmuted them into something new. He took Bell, Littlejohn and not one but two Dr Watsons, using them as the bones on which to put the flesh of his stories. He gave Holmes flaws and idiosyncrasies all his own: an Inverness cape, ear-flapped cap and magnifying glass (not to mention a cocaine habit). It is the combination of these traits and influences that makes for one of the world’s most enduring characters.
 

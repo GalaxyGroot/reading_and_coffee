@@ -14,13 +14,9 @@ The great-changes idea is probably not Mr Xi’s. The far more likely inventor i
 
 So officials would have taken note on November 3rd when People’s Daily, a party mouthpiece, published a bracing warning by Mr Wang: rather than steering history, the party risks becoming its victim. Mr Wang elaborated on a new phrase that was launched by Mr Xi at a meeting of the party’s Central Committee in late October. It is the “three even more formidables” (no doubt Mr Wang’s invention, too). It refers to growing challenges that the party leadership thinks it faces in safeguarding national security, sustaining reform and stability, and maintaining ideological purity.
 
-Mr Wang worries that a changing world may catch China off balance: he cites “all kinds of storms” and “challenges coming one after another”, from the artificial-intelligence revolution and protectionism to the erratic behaviour of certain countries
+Mr Wang worries that a changing world may catch China off balance: he cites “all kinds of storms” and “challenges coming one after another”, from the artificial-intelligence revolution and protectionism to the erratic behaviour of certain countries (meaning, obviously, America).
 
-(meaning, obviously, America).
-
-Changes in China are a growing threat, too. Mr Wang describes a country racked by inequality between people, regions and industries. He points to demographic headwinds as China ages and its population shrinks. “Intelligentisation” (presumably meaning AI) could cause social disruption, he writes. New ways of working, meaning the gig economy that employs 320m people, have eroded the party’s control over labour. These days in China “all kinds of ideas and values intertwine and clash”, frets Mr Wang. He calls
-
-“contradictions” in society “unprecedented”.
+Changes in China are a growing threat, too. Mr Wang describes a country racked by inequality between people, regions and industries. He points to demographic headwinds as China ages and its population shrinks. “Intelligentisation” (presumably meaning AI) could cause social disruption, he writes. New ways of working, meaning the gig economy that employs 320m people, have eroded the party’s control over labour. These days in China “all kinds of ideas and values intertwine and clash”, frets Mr Wang. He calls “contradictions” in society “unprecedented”.
 
 Many of these concerns have been aired before, including by Mr Xi (a book of worry-related extracts from his speeches was published in 2020). But Mr Wang’s attempt to summarise the party’s problems in one essay is unusually blunt. It relates how money- making opportunities and foreign ideas have corrupted some officials and caused others to lose faith in Mr Xi. The job of disciplining them, Mr Wang notes, is becoming harder as the party expands (it now has 100m members). At the Central Committee meeting, a resolution expressed concern about leaders born in the liberalising post-Mao years. They place “new demands on education”, it said.
 

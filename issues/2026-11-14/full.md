@@ -4,13 +4,9 @@ Russia and Ukraine held their first peace negotiations in nine months. The talks
 
 The cold war
 
-France accused Iran’s revolutionary guards of being behind a spate of cyber-attacks on the food-refrigeration systems of big supermarkets. In mid-October the hackers tapped into the supermarkets’ cooling systems, which can be controlled over the internet, damaging goods worth tens of millions of euros and raising concerns about an attack on food security. Jean-Noël Barrot, the French foreign minister, blamed Iran, describing it as an act of
+France accused Iran’s revolutionary guards of being behind a spate of cyber-attacks on the food-refrigeration systems of big supermarkets. In mid-October the hackers tapped into the supermarkets’ cooling systems, which can be controlled over the internet, damaging goods worth tens of millions of euros and raising concerns about an attack on food security. Jean-Noël Barrot, the French foreign minister, blamed Iran, describing it as an act of “unprecedented aggressiveness”.
 
-“unprecedented aggressiveness”.
-
-In Spain unions held their first national strike· in 14 years to protest against the high cost of housing, a big issue in the general election that has been called for November 29th. The ruling
-
-Socialists are currently trailing in the polls.
+In Spain unions held their first national strike· in 14 years to protest against the high cost of housing, a big issue in the general election that has been called for November 29th. The ruling Socialists are currently trailing in the polls.
 
 A 24-year-old man shot dead six people in Krakow, Poland’s second-biggest city. He is also suspected of killing his parents and sister. The incident shocked Poland, where gun crime is rare. The perpetrator, who was shot by police and eventually died from his wounds, was described as a loner. It is unclear what his motives were. Ministers suggested he was inspired by far-right ideology, a claim that was disputed by conservatives.
 
@@ -20,9 +16,7 @@ Trying to regain the initiative after the Republicans’ stinging defeat in the 
 
 Scott Colom was declared the winner in Mississippi’s Senate election, becoming the first black person to represent the state in the Senate since the post-civil-war era. He is also the first Democrat from Mississippi to be elected to the Senate since 1982.
 
-Counting continued in Alaska’s close Senate race, where the
-
-Democrat holds a narrow lead over the Republican.
+Counting continued in Alaska’s close Senate race, where the Democrat holds a narrow lead over the Republican.
 
 Meanwhile, as the Republicans prepare to become the minority party in Congress, Republican senators re-elected John Thune to continue as their leader in the Senate. In the House of Representatives Republicans chose Jim Jordan, a vocal Trump supporter, to lead them. Mike Johnson, the current speaker, decided not to stand.
 
@@ -57,9 +51,7 @@ https://www.economist.com/the-world-this- week/2026/11/12/politics
 
 Nvidia was engulfed in turmoil after Jensen Huang·, the chipmaker’s chief executive, admitted to having an extramarital affair with an executive at Megaspeed, a Singaporean cloud- computing company that buys Nvidia’s hardware. American officials suspect the woman is a Chinese agent and that Megaspeed helps China bypass export controls on American chips. The affair has raised questions about whether Nvidia intervened to thwart a government investigation into Megaspeed last year. Donald Trump said the FBI had started an inquiry. As reports surfaced that Mr Huang also had an affair with an executive at Nvidia, the board deliberated over removing him.
 
-Nvidia’s share price plunged· in reaction to the news about Mr Huang, unsettling already jittery investors. Chip stocks recently recorded one of their worst days ever, which saw the NASDAQ 100 drop by around 6%. The sell-off came on the heels of the Democrats’ victory in the midterms; the party has pledged to curb the construction of data centres and so slow investment in AI. Stock markets had clawed back some of their losses over subsequent days, though investors remain cautious. Markets in Japan and
-
-South Korea also sank.
+Nvidia’s share price plunged· in reaction to the news about Mr Huang, unsettling already jittery investors. Chip stocks recently recorded one of their worst days ever, which saw the NASDAQ 100 drop by around 6%. The sell-off came on the heels of the Democrats’ victory in the midterms; the party has pledged to curb the construction of data centres and so slow investment in AI. Stock markets had clawed back some of their losses over subsequent days, though investors remain cautious. Markets in Japan and South Korea also sank.
 
 Investors took some comfort from CoreWeave’s latest earnings, which suggested that its sales remain strong. CoreWeave is one of the neoclouds, a group of fast-growing companies that buy specialist AI chips and rent them out, but are also laden with debt. In October stock markets swooned when CoreWeave raised the prospect of taking on even more debt.
 
@@ -107,9 +99,7 @@ Read the rest of our cover package
 
 Can the AI boom make enough money to sustain itself?
 
-Even techno-optimists like The Economist should worry about a crunch today. The scale of expected investment in AI is vast, an annual average of 3.6% of America’s GDP between 2025 and 2032, by one forecast. AI-related shares have had a dizzying run: the top ten heavily AI-exposed stocks are now nearly 40% of America’s
-
-S&P 500 index. Corporate equities have reached 38% of American household net worth—nearly a quarter higher than at the peak of the dotcom boom. And over the 12 months to August net foreign inflows into American equities crossed $1trn for the first time, many times greater than for the entire 2010s.
+Even techno-optimists like The Economist should worry about a crunch today. The scale of expected investment in AI is vast, an annual average of 3.6% of America’s GDP between 2025 and 2032, by one forecast. AI-related shares have had a dizzying run: the top ten heavily AI-exposed stocks are now nearly 40% of America’s S&P 500 index. Corporate equities have reached 38% of American household net worth—nearly a quarter higher than at the peak of the dotcom boom. And over the 12 months to August net foreign inflows into American equities crossed $1trn for the first time, many times greater than for the entire 2010s.
 
 Jitters over whether all this is sustainable have left stocks roughly flat over six months. After the midterms the NASDAQ index of tech firms fell by 5.5% in a day, as investors fretted that Democrats would block data centres. The share price of Nvidia, whose balance-sheet underpins much of the AI industry, is down by nearly 30% from its peak. When Anthropic floats, bears argue, its prospects will be visible to all in its stock price, a fall in which could trigger a market-wide rout. Anthropic and its main rival, OpenAI, are the customer-facing companies feeding the entire AI supply chain, including data centres, chip designers and chipmakers. If they have too few sales or cannot charge high enough prices, disaster looms.
 
@@ -135,9 +125,7 @@ What matters more is what happens to the technology itself. Silicon Valley’s t
 
 ## South Africans are giving up on Nelson Mandela’s party. Good
 
-The decline of the African National Congress shows that democracy is working
-
-“THE IMPATIENCE and dissatisfaction among ordinary people are justified,” Nelson Mandela warned his party in 1999. At the time, the African National Congress (ANC) utterly dominated South Africa. A generation on, after years of corruption, stagnation and collapsing public services, South Africans have run out of patience entirely. At local elections on November 4th they handed the ruling party its worst-ever result in a nationwide ballot. Though the ANC eked out 31% of all votes, more than any rival, that was less than half of what it recorded in 2004. In the country’s most dynamic places, it did especially badly. It is no longer the largest party in any big city, including Johannesburg, the commercial capital.
+The decline of the African National Congress shows that democracy is working “THE IMPATIENCE and dissatisfaction among ordinary people are justified,” Nelson Mandela warned his party in 1999. At the time, the African National Congress (ANC) utterly dominated South Africa. A generation on, after years of corruption, stagnation and collapsing public services, South Africans have run out of patience entirely. At local elections on November 4th they handed the ruling party its worst-ever result in a nationwide ballot. Though the ANC eked out 31% of all votes, more than any rival, that was less than half of what it recorded in 2004. In the country’s most dynamic places, it did especially badly. It is no longer the largest party in any big city, including Johannesburg, the commercial capital.
 
 This shows that a young, fragile democracy is working. For decades the ANC could count on the votes of black South Africans, who are 80% of the population, because of its role in ending apartheid in 1994. In the early years it also delivered the goods:
 
@@ -163,19 +151,13 @@ His should not be the only head to roll
 
 Editor’s note: Jensen Huang resigned on November 12th.
 
-JENSEN HUANG is a brilliant man—and a fool. The boss of Nvidia, the world’s leading chip designer and until recently its most valuable company, had an extramarital affair. His lover was an executive at Megaspeed, a little-known cloud-computing firm that has bought billions of dollars’ worth of Nvidia hardware. American officials think she is a Chinese agent, and that her Singapore-based company is a front for smuggling the politically sensitive chips into
+JENSEN HUANG is a brilliant man—and a fool. The boss of Nvidia, the world’s leading chip designer and until recently its most valuable company, had an extramarital affair. His lover was an executive at Megaspeed, a little-known cloud-computing firm that has bought billions of dollars’ worth of Nvidia hardware. American officials think she is a Chinese agent, and that her Singapore-based company is a front for smuggling the politically sensitive chips into China.
 
-China.
-
-As we went to press, Nvidia’s board was meeting amid reports that it was planning to oust Mr Huang. If it had yet to find the courage to sack him, fresh allegations of another affair—this time with a direct report—will surely help. His position is untenable, and he must go. The same is true for American officials implicated in the
-
-Megaspeed scandal.
+As we went to press, Nvidia’s board was meeting amid reports that it was planning to oust Mr Huang. If it had yet to find the courage to sack him, fresh allegations of another affair—this time with a direct report—will surely help. His position is untenable, and he must go. The same is true for American officials implicated in the Megaspeed scandal.
 
 Dig deeper
 
-Jensen Huang’s recklessness leaves Nvidia with no good options·
-
-Mr Huang’s admission of infidelity on November 8th followed months of rumours about his relationship with Alice Huang (no relation). It remains unclear at what point Nvidia’s boss knew that his government thought her to be a Chinese agent, or when the affair ended. Nonetheless, he showed a catastrophic failure of judgment. Romance with a customer creates an obvious conflict of interest. And given his position as the steward of an American technology that China desperately covets, Mr Huang should have been extra wary. Instead, he lied publicly about the nature of their relationship as recently as last month.
+Jensen Huang’s recklessness leaves Nvidia with no good options· Mr Huang’s admission of infidelity on November 8th followed months of rumours about his relationship with Alice Huang (no relation). It remains unclear at what point Nvidia’s boss knew that his government thought her to be a Chinese agent, or when the affair ended. Nonetheless, he showed a catastrophic failure of judgment. Romance with a customer creates an obvious conflict of interest. And given his position as the steward of an American technology that China desperately covets, Mr Huang should have been extra wary. Instead, he lied publicly about the nature of their relationship as recently as last month.
 
 If it is true that he also had an affair with a subordinate, no self- respecting board could allow him to remain. And Mr Huang’s transgressions may prove to have been graver still. Questions swirl as to whether Nvidia’s chief counsel intervened last year in an investigation into Megaspeed by America’s Commerce Department, which is responsible for enforcing export controls. Mr Huang’s advocacy of looser chip controls, ostensibly to keep China hooked on American technology, now arouses suspicion, as does his championing of Chinese open-source models.
 
@@ -187,9 +169,7 @@ Mr Huang is not the only one to have shown dismal judgment in the Megaspeed deba
 
 Alas, the secretary of commerce is unlikely to resign. But as Democrats take control of Congress, they will interrogate not only Mr Lutnick but also President Donald Trump, who has bought Nvidia shares and tapped the company to fund his new ballroom. For two years incoherent policy and lax enforcement have allowed China to gain ground in the race for a technology that may prove more powerful than nuclear weapons. With luck, that will now change.
 
-For years Mr Huang has been courted by governments and treated as a rock star. Like many powerful leaders, including others in Silicon Valley, he came to believe that he was too important for the normal rules to apply to him. The same attitude can be found, in even larger doses, within the Trump administration. This culture of impunity must end. It has damaged one of America’s great corporate successes and undermined its national security. After Mr
-
-Huang's, other heads should roll, too. ■
+For years Mr Huang has been courted by governments and treated as a rock star. Like many powerful leaders, including others in Silicon Valley, he came to believe that he was too important for the normal rules to apply to him. The same attitude can be found, in even larger doses, within the Trump administration. This culture of impunity must end. It has damaged one of America’s great corporate successes and undermined its national security. After Mr Huang's, other heads should roll, too. ■
 
 Clarification (November 11th): An earlier version of this article mentioned that Cantor Fitzgerald, an investment bank run by Howard Lutnick’s sons, holds a large position in Nvidia. That stake reflects its asset-management and other activities on behalf of clients.
 
@@ -207,11 +187,7 @@ The humans who have to live with that changing weather need to take a slightly m
 
 Dig deeper
 
-China’s carbon-dioxide emissions have begun to fall·
-
-Africa’s solar revolution is vast and speedy·
-
-According to the Global Carbon Budget, a consortium that monitors the carbon cycle, carbon-dioxide emissions from fossil fuels will fall by 0.4% in 2026. That compares with an average rise of 0.8% a year over the past seven years. The fall is driven in large part by decreases in Chinese emissions·. These, as we report in the China section, have been dropping all year. In the third quarter they fell by 3.1% year-on-year, the largest such fall since the covid lockdowns.
+China’s carbon-dioxide emissions have begun to fall· Africa’s solar revolution is vast and speedy· According to the Global Carbon Budget, a consortium that monitors the carbon cycle, carbon-dioxide emissions from fossil fuels will fall by 0.4% in 2026. That compares with an average rise of 0.8% a year over the past seven years. The fall is driven in large part by decreases in Chinese emissions·. These, as we report in the China section, have been dropping all year. In the third quarter they fell by 3.1% year-on-year, the largest such fall since the covid lockdowns.
 
 Those assembled in Antalya, Turkey for the UN’s annual climate summit, COP31, would doubtless love to see this happy circumstance as an outcome of their unceasing efforts. Dream on. The principal reason is that the foolhardy war with Iran launched by America and Israel has pumped up the price of oil and natural gas. When fuel becomes more expensive, people burn less of it, and carbon emissions fall.
 
@@ -245,9 +221,7 @@ Dig deeper
 
 YouTube’s dominance has Hollywood running scared·
 
-On the other extreme is content so lavishly produced that watching it is an event in its own right. Take America’s top two blockbusters. They generated about a fifth of all box-office revenues this year; some IMAX tickets for “The Odyssey” sold out a year in advance. Sport and live entertainment also fit the bill. Last year 96 of
-
-America’s top 100 telecasts were sports-related.
+On the other extreme is content so lavishly produced that watching it is an event in its own right. Take America’s top two blockbusters. They generated about a fifth of all box-office revenues this year; some IMAX tickets for “The Odyssey” sold out a year in advance. Sport and live entertainment also fit the bill. Last year 96 of America’s top 100 telecasts were sports-related.
 
 Lo-fi is a volume play. Hi-fi is a value one. But they have something in common: human connection. YouTube’s creators establish an intimacy with their audiences, born of years of fandom. Driving people to glitzier fare is the thrill of sharing something special, such as the spectacle of the IMAX or the tension of the Super Bowl. Such experiences need not cost megabucks.
 
@@ -257,9 +231,7 @@ Each peak is relatively AI-proof. Owned by Google, YouTube offers
 
 AI tools to creators. It is the biggest distribution platform for AI- made video content. At the other end, people watch World Cup football matches, and perhaps also films like “The Odyssey”, precisely because they are triumphs of human endeavour. This makes them hard for bots to copy.
 
-Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two
-
-Hollywood studios, is a case in point. Its two streaming platforms,
+Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two Hollywood studios, is a case in point. Its two streaming platforms,
 
 HBO Max and Paramount Plus, cater respectively to film buffs and middle America. Its 50 cable channels range from CNN to the Food Network. Its sports rights straddle American football and tennis. From next year onwards, to satisfy one of the antitrust conditions of the merger, it aims to churn out a new film every fortnight or so. A similar spray-and-pray approach is common across mainstream music, gaming and publishing.
 
@@ -273,15 +245,7 @@ Netflix may be big enough to survive as a stand-alone streamer. Disney is buoyed
 
 ## Does porn change behaviour?
 
-Also this week, the midterms, Rastafari, describing the OECD, tongue-scraping, amoebae
-
-Letters are welcome via email to letters@economist.com
-
-Find out more about how we process your letter
-
-Some porn has to be banned
-
-Britain’s ban on some pornography is based on flimsy evidence, you said, and you questioned the basis of the new offences that have just come into force (“Gagging order”, November 7th). As the author of the government’s independent review of pornography, I approached the task with an open mind. Academic literature was reviewed and I heard extensive evidence from researchers, regulators, abuse charities, safeguarding professionals, police officers, teachers, parents and young people. The weight of that evidence demonstrated that some categories of pornography are causing harm, particularly to women and children, and that legislative action was justified.
+Also this week, the midterms, Rastafari, describing the OECD, tongue-scraping, amoebae Letters are welcome via email to letters@economist.com Find out more about how we process your letter Some porn has to be banned Britain’s ban on some pornography is based on flimsy evidence, you said, and you questioned the basis of the new offences that have just come into force (“Gagging order”, November 7th). As the author of the government’s independent review of pornography, I approached the task with an open mind. Academic literature was reviewed and I heard extensive evidence from researchers, regulators, abuse charities, safeguarding professionals, police officers, teachers, parents and young people. The weight of that evidence demonstrated that some categories of pornography are causing harm, particularly to women and children, and that legislative action was justified.
 
 It is alarming that much online pornography is dominated by depictions of violence against women. Were comparable levels of violence directed at almost any other group there would be little debate about society’s legitimate interest in restricting its commercial distribution.
 
@@ -307,9 +271,7 @@ Helen Holdsworth
 
 Salisbury, Wiltshire
 
-The Democrats must not waste time trying to impeach Donald Trump. Citizens are angry about prices and the Iran war. Stopping the war must be a priority. It has consumed too much money and human life. Declare victory and leave the quagmire behind. Also, the Democrats will need to deal with the looming insolvency of the
-
-Social Security trust fund .
+The Democrats must not waste time trying to impeach Donald Trump. Citizens are angry about prices and the Iran war. Stopping the war must be a priority. It has consumed too much money and human life. Declare victory and leave the quagmire behind. Also, the Democrats will need to deal with the looming insolvency of the Social Security trust fund .
 
 Ted Fisk
 
@@ -339,11 +301,7 @@ Recognition matters. But rights become real when they pay. Jamaica could registe
 
 Natasha Ferguson
 
-Founder N.F. Orange Economy Advisory Kingston, Jamaica
-
-Please leave the club
-
-I implore you to stop describing the OECD as a “club” of mostly rich countries, the latest example being in your Charlemagne column of October 17th. You correctly distinguish other global bodies by their structure, for instance, referring to the G7 more accurately as a “group” of rich countries. But while the G7 operates primarily as an informal, high-level political forum (a “group” or “club” format), the OECD is a formal, treaty-based international organisation with a permanent secretariat, structured directorates, and legally binding frameworks on international taxation, anti-bribery and economic policy.
+Founder N.F. Orange Economy Advisory Kingston, Jamaica Please leave the club I implore you to stop describing the OECD as a “club” of mostly rich countries, the latest example being in your Charlemagne column of October 17th. You correctly distinguish other global bodies by their structure, for instance, referring to the G7 more accurately as a “group” of rich countries. But while the G7 operates primarily as an informal, high-level political forum (a “group” or “club” format), the OECD is a formal, treaty-based international organisation with a permanent secretariat, structured directorates, and legally binding frameworks on international taxation, anti-bribery and economic policy.
 
 Continuing to apply a casual, reductive shorthand like “club” to the
 
@@ -382,9 +340,7 @@ Miami University Oxford, Ohio behaviour
 
 ## AI sceptics focus on the wrong threats
 
-They overlook how vulnerable the status quo is and how much AI can help defenders, writes
-
-Anne Neuberger
+They overlook how vulnerable the status quo is and how much AI can help defenders, writes Anne Neuberger
 
 ## AI sceptics focus on the wrong threats
 
@@ -406,25 +362,19 @@ Using AI available today, utilities can turn operational data into virtual repli
 
 Crucially, AI can fix flaws after finding them. In DARPA’s AI Cyber Challenge last year, AI systems scanning open-source software of the kind that underpins critical infrastructure patched 43 planted vulnerabilities, and uncovered 18 previously unknown flaws, fixing 11 of them. For ageing equipment that cannot safely be patched, AI can give each flaw a specific workaround, such as a firewall rule or a settings change, tested on a digital twin before it goes live. And AI is cheap enough that small, under-staffed utilities can use it too.
 
-None of this happens by default. AI favours defenders only if they move with urgency. Governments should start with the infrastructure operators and shared suppliers whose failure would cause the greatest disruption, enlisting AI labs to find flaws in their code or firmware and produce fixes by set deadlines. Governments should share the cost for smaller operators. Success should be measured by how quickly threats are contained and whether essential services survive an attack. Critical-infrastructure operators could address the highest-priority systems within a year, judging by how quickly they met the cyber-security standards issued by the
-
-Biden administration.
+None of this happens by default. AI favours defenders only if they move with urgency. Governments should start with the infrastructure operators and shared suppliers whose failure would cause the greatest disruption, enlisting AI labs to find flaws in their code or firmware and produce fixes by set deadlines. Governments should share the cost for smaller operators. Success should be measured by how quickly threats are contained and whether essential services survive an attack. Critical-infrastructure operators could address the highest-priority systems within a year, judging by how quickly they met the cyber-security standards issued by the Biden administration.
 
 Findings should be shared with trusted partners using the co- ordinated-disclosure practices that keep fixes from tipping off attackers before systems are patched. The aim should be for a discovery in one country to strengthen every country running the same technology.
 
 Such practical partnerships are more urgent than AI treaties, and the foundations exist. NATO’s annual Locked Shields exercise brings together thousands of participants from dozens of countries to defend power grids, water systems and other networks against live attacks. The exercises could be expanded to include using AI to generate patches and controls, sharing the results across the alliance.
 
-Here, too, there is precedent. In 2021 America formed the International Counter Ransomware Initiative, now made up of nearly 70 countries. Members share threat warnings and forensic techniques, including how to trace ransoms laundered through the crypto ecosystem. They co-ordinate policy; for example, by pledging not to pay ransoms. Alongside law-enforcement takedowns of gangs and their money-laundering networks, the effort has squeezed the business: after peaking at over $1bn in
-
-2023, ransom payments have fallen each year since.
+Here, too, there is precedent. In 2021 America formed the International Counter Ransomware Initiative, now made up of nearly 70 countries. Members share threat warnings and forensic techniques, including how to trace ransoms laundered through the crypto ecosystem. They co-ordinate policy; for example, by pledging not to pay ransoms. Alongside law-enforcement takedowns of gangs and their money-laundering networks, the effort has squeezed the business: after peaking at over $1bn in 2023, ransom payments have fallen each year since.
 
 The time has come to use AI as aggressively on defence as adversaries will use it in attack. A serious international agenda for
 
 AI safety should explain not only how it will contain the risks of a new technology, but how it will keep the lights on for the world’s citizens, and how soon. ■
 
-Anne Neuberger is a general partner and the head of global affairs at Andreessen Horowitz. She previously served as Deputy National
-
-Security Adviser of the United States.
+Anne Neuberger is a general partner and the head of global affairs at Andreessen Horowitz. She previously served as Deputy National Security Adviser of the United States.
 
 ![](articles/attachments/2026-11-14_ai-sceptics-focus-on-the-wrong-threats-2-p44-1.png)
 
@@ -452,17 +402,11 @@ The numbers are vast. The Economist calculates that AI needs around $3trn in rev
 
 Safe to say, AI isn’t quite there yet. Anthropic has reported that its annualised run-rate revenue at the end of October was $81bn. OpenAI’s was $50bn as of the end of September. Toss in smaller developers, as well as Google’s, Meta’s and Microsoft’s revenues from their own models, and the AI model-makers might be generating around $200bn in total.
 
-All that cash sits at the top of a funnel, cascading downward into the rest of the ecosystem—keeping other AI businesses afloat and persuading investors to hand them more money. The models that
+All that cash sits at the top of a funnel, cascading downward into the rest of the ecosystem—keeping other AI businesses afloat and persuading investors to hand them more money. The models that Anthropic, OpenAI and the others sell must be run on chips, most often designed by Nvidia and manufactured by Taiwan Semiconductor Manufacturing Company. Those chips in turn rely on a bevy of components. A shortage of one, RAM, a type of memory, sent the stocks of the main South Korean memory- makers, Samsung and SK Hynix, soaring in the spring. Those chips must then be housed in a data centre, festooned with further complicated electronics. All that needs electricity to power it, too: a windfall for the makers of gas turbines, which generate much of the electricity behind the AI boom. Everything in AI-world, in other words, relies on revenue at the top of that funnel continuing to flow in, ideally at an ever-increasing rate.
 
-Anthropic, OpenAI and the others sell must be run on chips, most often designed by Nvidia and manufactured by Taiwan Semiconductor Manufacturing Company. Those chips in turn rely on a bevy of components. A shortage of one, RAM, a type of memory, sent the stocks of the main South Korean memory- makers, Samsung and SK Hynix, soaring in the spring. Those chips must then be housed in a data centre, festooned with further complicated electronics. All that needs electricity to power it, too: a windfall for the makers of gas turbines, which generate much of the electricity behind the AI boom. Everything in AI-world, in other words, relies on revenue at the top of that funnel continuing to flow in, ideally at an ever-increasing rate.
+Getting from $200bn to $3trn means a leap of an order of magnitude (or an OOM, in Silicon Valley-speak). Could that happen? Because so many of the largest players in AI have been privately held, tracing the exact path of their revenues is tricky. But the previous OOM did not take long. The combined revenues of Anthropic, OpenAI and a number of smaller developers (but not Google, Meta and so on) probably crossed $10bn around March of 2025. Today, that figure is $130bn.
 
-Getting from $200bn to $3trn means a leap of an order of magnitude (or an OOM, in Silicon Valley-speak). Could that happen? Because so many of the largest players in AI have been privately held, tracing the exact path of their revenues is tricky. But the previous OOM did not take long. The combined revenues of Anthropic, OpenAI and a number of smaller developers (but not Google, Meta and so on) probably crossed $10bn around March of
-
-2025. Today, that figure is $130bn.
-
-The next leap will be tougher. One cause of AI’s recent wobble was a fear that revenue growth may be slowing. Alternative-data proxies like Ramp, which tracks AI spending on company credit cards, and TickerTrends, which collates data such as social-media posts and spending patterns from panels of businesses and consumers, point to slowing revenue growth among the AI developers. A model fitting those data sets to the revenue figures that Anthropic, OpenAI and others have released suggests three- month revenue growth slowed from 80-90% in the spring to 12% in
-
-October (see chart 2).
+The next leap will be tougher. One cause of AI’s recent wobble was a fear that revenue growth may be slowing. Alternative-data proxies like Ramp, which tracks AI spending on company credit cards, and TickerTrends, which collates data such as social-media posts and spending patterns from panels of businesses and consumers, point to slowing revenue growth among the AI developers. A model fitting those data sets to the revenue figures that Anthropic, OpenAI and others have released suggests three- month revenue growth slowed from 80-90% in the spring to 12% in October (see chart 2).
 
 By usual standards, even the smallest of those numbers reflects extraordinarily rapid gains. And not every proxy is gloomy; figures from OpenRouter, a tool which helps developers switch AI providers, now show spending on Anthropic’s, OpenAI‘s and Google’s models surging out of an earlier funk. Still, the more that revenue growth tapers off, the further out of reach the next OOM may slip. Once Anthropic and, eventually, OpenAI list, the reporting requirements of public markets will make any such slowdown far easier to spot.
 
@@ -492,9 +436,7 @@ Still, Anthropic’s and OpenAI’s pricing power has held up thus far. Breaknec
 
 Will cheaper models become a threat? Once a certain level of model intelligence is achieved, it tends to be commodified and plummet in price (see chart 5). That reflects competition between American AI players as well as the threat of Chinese fast-followers. Today’s best Chinese offering on the Epoch Capabilities Index, which aggregates a wide range of AI benchmarks, is Kimi K3.1 Pro, which scores around the same as GPT 5.5 Pro from OpenAI, which was the strongest publicly available American model just over six months ago, in April. Over the past few years, Chinese models have been consistently about that far behind.
 
-Cheap models could be especially worrying if trained cleverly. Researchers at Bridgewater, a hedge fund, using tools from Thinking Machines, an AI startup, found that a small fine-tuned
-
-Chinese model beat the then-leading models from Anthropic and OpenAI at processing financial documents. Such fine-tuning requires investments in data and computing that only big firms will deem worthwhile, but if the finding holds more broadly, it will be a tempting way to lower the AI bill.
+Cheap models could be especially worrying if trained cleverly. Researchers at Bridgewater, a hedge fund, using tools from Thinking Machines, an AI startup, found that a small fine-tuned Chinese model beat the then-leading models from Anthropic and OpenAI at processing financial documents. Such fine-tuning requires investments in data and computing that only big firms will deem worthwhile, but if the finding holds more broadly, it will be a tempting way to lower the AI bill.
 
 Still, some uses of AI will always demand the absolute best, especially those that are adversarial, like trading or cyber-security. There, success means staying ahead of rivals. And in other cases too it may be worth paying a premium. Large unsupervised swarms of AI agents, of the sort that OpenAI accidentally set loose to hack Hugging Face, an AI startup, earlier this year, still need top-flight intelligence.
 
@@ -527,9 +469,7 @@ None of that will stop Anthropic from raising gobsmacking sums. Nor has the buil
 
 ## Inside America’s first new submarine base abroad for 53 years
 
-AUKUS is beginning to make waves on Australia’s west coast
-
-Nov 12, 2026 05:33 PM | HMAS STIRLING
+AUKUS is beginning to make waves on Australia’s west coast Nov 12, 2026 05:33 PM | HMAS STIRLING
 
 SEAHORSE HOTELS had to be built first. The bony fish off Western Australia’s coasts are bad swimmers, spending most of their lives with their tails hooked around bits of rock, or human artefacts like piers and docks. So when the Royal Australian Navy began to upgrade HMAS Stirling naval base to host nuclear-powered submarines, divers were sent to relocate 263 of the creatures to grids of rebar nearby.
 
@@ -541,9 +481,7 @@ In a second phase, Australia is to buy from America and operate its own Virginia
 
 AUKUS remains controversial. Much of it was negotiated in secret because Australia was under contract at the time to buy French diesel-powered subs. When that contract was cancelled and AUKUS announced in 2021, it set off a big row. Only afterwards did it become clear to the plotters what a huge challenge it would be. Creaky shipyards in America and Britain would need a big jab of cash to meet the production targets. Some is coming from Australia, which has already handed over $2.6bn of a pledged $6.2bn. That, says Jennifer Parker of the Lowy Institute, a think- tank in Sydney, “is a drop in the bucket compared to what is needed”. But it is a real sign of Australia’s commitment.
 
-This may help explain why a transactional Donald Trump has mostly left the deal alone, last year saying it was moving “full speed ahead”. But if the cash infusion does not jolt the Anglo- American submarine industrial base out of its torpor, Australia risks ending up with fewer boats than promised. Hence some Australians, particularly those sceptical of the alliance with
-
-America, still oppose AUKUS.
+This may help explain why a transactional Donald Trump has mostly left the deal alone, last year saying it was moving “full speed ahead”. But if the cash infusion does not jolt the Anglo- American submarine industrial base out of its torpor, Australia risks ending up with fewer boats than promised. Hence some Australians, particularly those sceptical of the alliance with America, still oppose AUKUS.
 
 But Australia gets quite a bit else out of the deal. In order to share with a new partner the closely held technology used to build and operate nuclear reactors under the oceans, America and Britain have both had to revamp laws and regulations on sharing their most sensitive defence-tech secrets. These have brought Australia into the innermost sanctum of American alliances, in a circle previously occupied only by Britain. It has also unlocked related co-operation between the three on other cutting-edge technologies like AI, quantum computing and hypersonic missiles.
 
@@ -566,9 +504,7 @@ AUKUS-class boats due to enter service in the late 2030s, instead of the seven t
 
 ## Indonesia’s vice-president resigns, escalating a destabilising feud
 
-It could pit the country’s army and police against each other
-
-Nov 12, 2026 02:09 PM | SINGAPORE
+It could pit the country’s army and police against each other Nov 12, 2026 02:09 PM | SINGAPORE
 
 ON PAPER, THE resignation of Indonesia’s vice-president on November 11th was a simple question of eligibility. Indonesia’s electoral law requires that the vice-president possess a secondary- school diploma or its equivalent. Gibran Rakabuming Raka, who was elected in 2024, can do one better: he has a university degree. But on October 30th Indonesia’s Supreme Court ruled that he had got into university without completing high school. In the days that followed, over 120 members of parliament called for his impeachment. Mr Gibran leapt before he was pushed.
 
@@ -582,9 +518,7 @@ That might seem a straightforward allegation of abuse of power, but for Mr Listy
 
 Jokowi leaned on the police in part because soldiers have long been more sympathetic to Mr Prabowo, a former army special-forces commander. The two forces have had a sometimes bloody rivalry ever since the police were carved out of the army in 1999. One risk, then, is that as relations between the two presidents fracture, each will use units loyal to them to seek advantage against the other.
 
-This could amp up tensions between two large groups of men with guns. Already there are signs of this. On the evening of Mr Listyo’s arrest, Mr Prabowo ordered 21,000 troops to urgently deploy to
-
-Jakarta, the capital.
+This could amp up tensions between two large groups of men with guns. Already there are signs of this. On the evening of Mr Listyo’s arrest, Mr Prabowo ordered 21,000 troops to urgently deploy to Jakarta, the capital.
 
 That sets the stage for a tense environment as parliament prepares to fill the three years remaining in Mr Gibran’s term as vice- president. In the coming days the president will nominate two candidates, and the parliament will elect one of them as vice- president. Mr Prabowo enjoys a docile chamber, and will certainly get his pick of deputy. Undoubtedly a high-school diploma will be required this time. Unquestioning loyalty will be essential, too. ■
 
@@ -610,31 +544,19 @@ That does not make Kochi a feminist utopia. Women are severely underrepresented 
 
 ## Can anyone fix the China-Japan relationship?
 
-The two countries need a go-between. Donald Trump is not an ideal option
+The two countries need a go-between. Donald Trump is not an ideal option Nov 12, 2026 02:09 PM | TOKYO Lots to talk about
 
-Nov 12, 2026 02:09 PM | TOKYO
-
-Lots to talk about
-
-WHEN FUKUDA YASUO, a 90-year-old former prime minister of Japan, died last month, China’s supreme leader, Xi Jinping, sent condolences. Mr Fukuda had devoted much of his career to stabilising Sino-Japanese ties. He worked behind the scenes to calm Chinese anger in the early 2000s over the then prime minister’s visits to Yasukuni, the shrine in Tokyo that honours Japan’s war dead, including 14 class-A war criminals. In 2014, when relations had frozen again over the disputed Senkaku Islands, he convinced Mr Xi to meet then-prime minister Abe Shinzo at the
-
-Asia-Pacific (APEC) summit in Beijing that year.
+WHEN FUKUDA YASUO, a 90-year-old former prime minister of Japan, died last month, China’s supreme leader, Xi Jinping, sent condolences. Mr Fukuda had devoted much of his career to stabilising Sino-Japanese ties. He worked behind the scenes to calm Chinese anger in the early 2000s over the then prime minister’s visits to Yasukuni, the shrine in Tokyo that honours Japan’s war dead, including 14 class-A war criminals. In 2014, when relations had frozen again over the disputed Senkaku Islands, he convinced Mr Xi to meet then-prime minister Abe Shinzo at the Asia-Pacific (APEC) summit in Beijing that year.
 
 Another APEC summit, this one in the southern Chinese city of Shenzhen next week, could be the setting for a similar ice-breaking meeting between Mr Xi and Takaichi Sanae, Japan’s current leader. Relations have been dire since Ms Takaichi suggested a year ago that Japan might respond with force to a Chinese attack on Taiwan.
 
 Chinese officials demanded that she should retract; she has not. Since then China has discouraged tourism, banned seafood imports, imposed tougher export controls on dual-use items, crucially including rare earths, and cut off most high-level government communication. Last December a Chinese jet is said to have locked its fire-control radar onto Japanese fighters; when Japan called its defence hotline with China, no one answered.
 
-China’s animosity has become personal. Its state-controlled media slams Ms Takaichi as a “neo-militarist” because she is leading a big Japanese defence build-up in co-ordination with America (though it is in response to China’s many-times-greater expansion). Ms Takaichi has also long been outspoken about her belief that Japan is too apologetic about its past colonialism and wartime actions. She has not visited Yasukuni since becoming prime minister. But she still prayed to the shrine from a nearby car park in August, and sparked more Chinese rage when she sent a ritual offering in
+China’s animosity has become personal. Its state-controlled media slams Ms Takaichi as a “neo-militarist” because she is leading a big Japanese defence build-up in co-ordination with America (though it is in response to China’s many-times-greater expansion). Ms Takaichi has also long been outspoken about her belief that Japan is too apologetic about its past colonialism and wartime actions. She has not visited Yasukuni since becoming prime minister. But she still prayed to the shrine from a nearby car park in August, and sparked more Chinese rage when she sent a ritual offering in October.
 
-October.
+Mr Fukuda was a “responsible statesman” with a “correct view of history,” Mr Xi said, adding that Japan’s leaders should “cherish the older generation’s hard work” and adhere to the four political documents signed between the two countries. That was a pointed admonition for Ms Takaichi, since these documents formally state that Japan “fully understands and respects” China’s position on Taiwan.
 
-Mr Fukuda was a “responsible statesman” with a “correct view of history,” Mr Xi said, adding that Japan’s leaders should “cherish the older generation’s hard work” and adhere to the four political documents signed between the two countries. That was a pointed admonition for Ms Takaichi, since these documents formally state that Japan “fully understands and respects” China’s position on
-
-Taiwan.
-
-Ms Takaichi has insisted that her statements are consistent with Japan’s past policy on Taiwan. She has close ties to Taiwan’s ruling Democratic Progressive Party, which advocates Taiwanese self- determination, and flaunts it on social media: she posted 37 photos on Instagram of her visit to Taiwan in April 2025, months before she became prime minister. She also posted a photo of herself with
-
-Taiwan’s representative to APEC on X last year.
+Ms Takaichi has insisted that her statements are consistent with Japan’s past policy on Taiwan. She has close ties to Taiwan’s ruling Democratic Progressive Party, which advocates Taiwanese self- determination, and flaunts it on social media: she posted 37 photos on Instagram of her visit to Taiwan in April 2025, months before she became prime minister. She also posted a photo of herself with Taiwan’s representative to APEC on X last year.
 
 China has shown no signs of openness to a meeting at this year’s summit, though it has accepted several non-government Japanese delegations in recent months. The most notable was a group led by a former foreign minister, Iwaya Takeshi, who met China’s foreign minister and one of its vice-premiers in Beijing in September. But officials in Tokyo see the trip more as a Chinese attempt to exploit divisions within Japan than an invitation to reconcile, given that Mr Iwaya is part of an opposing faction to Ms Takaichi’s within the ruling party. “She hates him,” says one official.
 
@@ -676,9 +598,7 @@ Mr Mundhe’s answer is to involve the public. Among the first things he did upo
 
 ## China’s carbon-dioxide emissions have begun to fall
 
-Its progress with electrification has been a big help
-
-Nov 12, 2026 02:26 PM | BEIJING
+Its progress with electrification has been a big help Nov 12, 2026 02:26 PM | BEIJING
 
 IN THE EFFORT to slow the rise in global temperatures, no country matters more than China. It has been the biggest annual emitter of carbon dioxide for the past 20 years; its multitudes of factories, steel mills, cars and power plants released over 12bn tonnes of the gas last year, or nearly one-third of the world’s total. Still, that was a sliver less than the year before. In recent months, that fall has begun to speed up.
 
@@ -688,9 +608,7 @@ So Chinese officials have some cheering news to offer COP31, the annual UN clima
 
 Some factors that have helped reduce emissions will not last for ever. A campaign to enforce safety standards in coal mines—after an accident in May that killed dozens of workers—pushed up prices of coal, so less of it was burned. The Iran war raised oil prices, to similar effect. Unusually mild weather reduced demand for power.
 
-But a big reason for the fall is that China’s economy needs less fossil-fuel. A property bust has slashed demand for steel and cement, which are produced by burning coal. In the first half of this year the proportion of power supplied by coal plants dropped below 50% for the first time on record. That was enabled by breakneck investment in cleaner sources of energy. As well as plenty of hydro- and nuclear-power plants, China has installed 1,000 gigawatts (GW) of solar capacity since 2022—more than the rest of the world put together—along with over 300GW of wind
-
-(twice the total wind capacity in America).
+But a big reason for the fall is that China’s economy needs less fossil-fuel. A property bust has slashed demand for steel and cement, which are produced by burning coal. In the first half of this year the proportion of power supplied by coal plants dropped below 50% for the first time on record. That was enabled by breakneck investment in cleaner sources of energy. As well as plenty of hydro- and nuclear-power plants, China has installed 1,000 gigawatts (GW) of solar capacity since 2022—more than the rest of the world put together—along with over 300GW of wind (twice the total wind capacity in America).
 
 China’s transport is electrifying fast. In September EVs and plug-in hybrids made up two-thirds of passenger car sales, up from a tiny fraction a few years ago (see chart 2). This has helped reduce demand for oil. Sinopec, a state-owned oil giant, expects the country’s oil consumption to fall in 2026 for a third consecutive year, by nearly 4%.
 
@@ -717,19 +635,15 @@ Unlike in the European Union, governments don’t fret about the influx
 
 IN RECENT YEARS, China’s green-tech manufacturers have salivated over the market for their stuff in Europe. Demand there has surged as countries and consumers try to reduce their reliance on fossil fuels. European governments are becoming fretful about the impact on their industries and are trying to curb the influx, such as by imposing quotas on electric vehicles. But Chinese firms have options closer to home. Their exports to South-East Asia are soaring. Few in the region whinge.
 
-The Iran war has supercharged South-East Asian demand. Many countries there depend on supplies of oil and gas from the Gulf. Fighting over the Strait of Hormuz has choked the flow, pushing up electricity prices and prompting a scramble for cheaper sources of power. In May the Philippines became the world’s second-biggest buyer of Chinese solar panels, overtaking Pakistan, according to
+The Iran war has supercharged South-East Asian demand. Many countries there depend on supplies of oil and gas from the Gulf. Fighting over the Strait of Hormuz has choked the flow, pushing up electricity prices and prompting a scramble for cheaper sources of power. In May the Philippines became the world’s second-biggest buyer of Chinese solar panels, overtaking Pakistan, according to Ember, a think-tank in London.
 
-Ember, a think-tank in London.
+In recent months shops in the Philippines have barely coped with demand, says Ping Mendoza of the Philippine Solar and Storage Energy Alliance, a trade group. Waiting times for installing panels are now two or three months, instead of just a week. Unlike Pakistan’s relations with China, which are friendly, ties between the Philippines and China are bedevilled by territorial disputes in the South China Sea. But few in Manila worry about the tide of Chinese green tech. The Philippines does not have much industry that feels threatened. Westerners wonder whether some Chinese kit might pose security risks. There is little such angst in the Philippines.
 
-In recent months shops in the Philippines have barely coped with demand, says Ping Mendoza of the Philippine Solar and Storage Energy Alliance, a trade group. Waiting times for installing panels are now two or three months, instead of just a week. Unlike Pakistan’s relations with China, which are friendly, ties between the Philippines and China are bedevilled by territorial disputes in the South China Sea. But few in Manila worry about the tide of Chinese green tech. The Philippines does not have much industry that feels threatened. Westerners wonder whether some Chinese kit might pose security risks. There is little such angst in the
+Much of South-East Asia’s demand for clean gear from China does not relate to home markets. Countries in the region have been repackaging it for sale in the West, helping China evade American and European tariffs on Chinese goods. But the region is also rapidly emerging as an important end-market. In the first nine months of this year China’s exports of solar technology to South- East Asia leapt almost 60% by output capacity. To Europe, they fell by 11% (see chart).
 
-Philippines.
+Most governments in South-East Asia, eager for energy security, are pleased. In June Laos suspended the import of fossil-fuelled vehicles until the end of 2026. Malaysia is boosting tax incentives for firms to buy and use clean energy. Indonesia still subsidises coal, but its president, Prabowo Subianto, has vowed to increase the country’s solar-energy capacity from about 1.5 gigawatts (GW)
 
-Much of South-East Asia’s demand for clean gear from China does not relate to home markets. Countries in the region have been repackaging it for sale in the West, helping China evade American and European tariffs on Chinese goods. But the region is also rapidly emerging as an important end-market. In the first nine months of this year China’s exports of solar technology to South-
-
-East Asia leapt almost 60% by output capacity. To Europe, they fell by 11% (see chart).
-
-Most governments in South-East Asia, eager for energy security, are pleased. In June Laos suspended the import of fossil-fuelled vehicles until the end of 2026. Malaysia is boosting tax incentives for firms to buy and use clean energy. Indonesia still subsidises coal, but its president, Prabowo Subianto, has vowed to increase the country’s solar-energy capacity from about 1.5 gigawatts (GW) to 100GW by 2029.
+to 100GW by 2029.
 
 The prevailing desire in the Philippines is to “get as much [renewable capacity] built as possible”, says Colin Steley, an Australian who sells clean-energy kit there. Chinese firms are happy to help. ■
 
@@ -758,13 +672,9 @@ The great-changes idea is probably not Mr Xi’s. The far more likely inventor i
 
 So officials would have taken note on November 3rd when People’s Daily, a party mouthpiece, published a bracing warning by Mr Wang: rather than steering history, the party risks becoming its victim. Mr Wang elaborated on a new phrase that was launched by Mr Xi at a meeting of the party’s Central Committee in late October. It is the “three even more formidables” (no doubt Mr Wang’s invention, too). It refers to growing challenges that the party leadership thinks it faces in safeguarding national security, sustaining reform and stability, and maintaining ideological purity.
 
-Mr Wang worries that a changing world may catch China off balance: he cites “all kinds of storms” and “challenges coming one after another”, from the artificial-intelligence revolution and protectionism to the erratic behaviour of certain countries
+Mr Wang worries that a changing world may catch China off balance: he cites “all kinds of storms” and “challenges coming one after another”, from the artificial-intelligence revolution and protectionism to the erratic behaviour of certain countries (meaning, obviously, America).
 
-(meaning, obviously, America).
-
-Changes in China are a growing threat, too. Mr Wang describes a country racked by inequality between people, regions and industries. He points to demographic headwinds as China ages and its population shrinks. “Intelligentisation” (presumably meaning AI) could cause social disruption, he writes. New ways of working, meaning the gig economy that employs 320m people, have eroded the party’s control over labour. These days in China “all kinds of ideas and values intertwine and clash”, frets Mr Wang. He calls
-
-“contradictions” in society “unprecedented”.
+Changes in China are a growing threat, too. Mr Wang describes a country racked by inequality between people, regions and industries. He points to demographic headwinds as China ages and its population shrinks. “Intelligentisation” (presumably meaning AI) could cause social disruption, he writes. New ways of working, meaning the gig economy that employs 320m people, have eroded the party’s control over labour. These days in China “all kinds of ideas and values intertwine and clash”, frets Mr Wang. He calls “contradictions” in society “unprecedented”.
 
 Many of these concerns have been aired before, including by Mr Xi (a book of worry-related extracts from his speeches was published in 2020). But Mr Wang’s attempt to summarise the party’s problems in one essay is unusually blunt. It relates how money- making opportunities and foreign ideas have corrupted some officials and caused others to lose faith in Mr Xi. The job of disciplining them, Mr Wang notes, is becoming harder as the party expands (it now has 100m members). At the Central Committee meeting, a resolution expressed concern about leaders born in the liberalising post-Mao years. They place “new demands on education”, it said.
 
@@ -806,11 +716,7 @@ Other countries may not love it. But they know it.■
 
 ## Democrats’ strategy for ending the war in Iran
 
-An unsuccessful attempt to impeach Pete Hegseth is a sign of more trouble ahead
-
-Nov 12, 2026 05:32 PM | WASHINGTON, DC
-
-Don’t worry, it’s all under control
+An unsuccessful attempt to impeach Pete Hegseth is a sign of more trouble ahead Nov 12, 2026 05:32 PM | WASHINGTON, DC Don’t worry, it’s all under control
 
 THE LAWMAKERS who attended an event hosted by Elect Democratic Women, a pro-choice group, on November 10th are unlikely to have much sympathy for Pete Hegseth, Donald Trump’s secretary of war, who has sacked female generals and questioned the role of women in the armed forces. But Mr Hegseth might thank them for his narrow escape in an impeachment vote in the House of Representatives that afternoon. Eleven Democrats missed the vote —more than the seven-vote margin—with some delayed in traffic on their way back from the event.
 
@@ -818,9 +724,7 @@ That failure points to a bigger problem for Democrats. More than seven in ten vo
 
 The articles of impeachment introduced by Thomas Massie, a maverick (and outgoing) Republican congressman, accused Mr Hegseth of starting the war illegally, ignoring congressional resolutions to withdraw and showing disregard for civilian harm, as well as transgressions relating to Venezuela, Yemen and strikes on drug-smuggling boats. Democrats and Republicans alike had expected that several Republicans would break with their party and vote against Mr Hegseth. In the end, Mr Massie was the only dissident. The department of war posted an AI-generated image of the congressman weeping.
 
-An impeachment vote will almost certainly succeed in January, when Democrats have a majority and better-whipped members. Even then, Mr Hegseth would be tried in the Senate, where at least 11 Republicans would need to break ranks with their party and join
-
-Democrats seeking to remove him.
+An impeachment vote will almost certainly succeed in January, when Democrats have a majority and better-whipped members. Even then, Mr Hegseth would be tried in the Senate, where at least 11 Republicans would need to break ranks with their party and join Democrats seeking to remove him.
 
 Many Republicans are privately advising the White House to replace Mr Hegseth now, while a Republican-controlled Senate could confirm a successor. Mr Trump seems untroubled. “He’s guilty of two things,” said the president on November 8th.
 
@@ -854,9 +758,7 @@ Health costs spiked in 2021 as Americans resumed the surgeries and treatments th
 
 There are many reasons for this. Years of consolidation have given hospitals greater pricing power. Workers are seeking more treatment for behavioural health and innovative cancer medicines are helping to drive up premiums, too. GLP-1s, popular anti-obesity medicines, have probably pushed up premium costs by about a percentage point, according to Marsh. A similar share comes from new artificial-intelligence tools that help hospitals to spot extra charges that a human might miss.
 
-Some employers will shop around for different coverage, but all insurers face higher costs. So firms are changing their offer to staff. In 2026 roughly two in five large employers made workers pay a bigger share of their premiums, according to a survey by KFF. Next year, with costs rising even more quickly, monthly payment increases of around 10% are not out of the question, says Beth
-
-Umland of Marsh.
+Some employers will shop around for different coverage, but all insurers face higher costs. So firms are changing their offer to staff. In 2026 roughly two in five large employers made workers pay a bigger share of their premiums, according to a survey by KFF. Next year, with costs rising even more quickly, monthly payment increases of around 10% are not out of the question, says Beth Umland of Marsh.
 
 Another option for employers is to restrict who qualifies for insurance. Next year Disney, a big entertainment firm, will rescind coverage from employees’ spouses if they can get insurance through their own employer, a step that is hardly draconian. Other firms may impose more potent restrictions, for instance by limiting patients’ choice of doctors and services. Starbucks has stopped covering GLP-1s for weight loss, with more firms due to follow suit: 10% of the companies now offering GLP-1s to treat obesity don’t plan to do so next year, according to the Business Group on Health, an advocacy group.
 
@@ -871,17 +773,9 @@ With unemployment still low, companies have tried to avoid severe cuts, lest the
 
 ## How Florida withstood a blue wave
 
-The quintessential swing state of 2000 is the bastion of
+The quintessential swing state of 2000 is the bastion of Republicanism in 2026 Enjoying an alternate reality “TO CALL IT a wave I don’t think would be fully accurate,” Ron DeSantis, the governor of Florida, said the morning after Democrats won control of Congress. “It’s the political equivalent of a meteor strike that went all around the United States—blue states, red states, everything in between. And the one state that was able to hold the line and withstand that is right here in the free state of Florida.”
 
-Republicanism in 2026
-
-Enjoying an alternate reality
-
-“TO CALL IT a wave I don’t think would be fully accurate,” Ron DeSantis, the governor of Florida, said the morning after Democrats won control of Congress. “It’s the political equivalent of a meteor strike that went all around the United States—blue states, red states, everything in between. And the one state that was able to hold the line and withstand that is right here in the free state of Florida.”
-
-Indeed, even as Democrats popped champagne in states that had once been deep crimson, Republicans in Florida were elected to all open statewide offices. They held their congressional seats and retained control of both legislative chambers. They were not immune to Mr Trump’s unpopularity—they lost their supermajority in the legislature and, compared with 2024, Florida swung 10.2 percentage points to the left. But that was less than the national average of 15 points, and far below swings of 20 points or more in
-
-Texas, Georgia, South Carolina and Mississippi, where Democrats flipped crucial seats. Florida, long since evolved from being a swing state, is Republicans’ most defiant stronghold.
+Indeed, even as Democrats popped champagne in states that had once been deep crimson, Republicans in Florida were elected to all open statewide offices. They held their congressional seats and retained control of both legislative chambers. They were not immune to Mr Trump’s unpopularity—they lost their supermajority in the legislature and, compared with 2024, Florida swung 10.2 percentage points to the left. But that was less than the national average of 15 points, and far below swings of 20 points or more in Texas, Georgia, South Carolina and Mississippi, where Democrats flipped crucial seats. Florida, long since evolved from being a swing state, is Republicans’ most defiant stronghold.
 
 There are three main reasons Florida was spared the uprising against Republicans. The first is demographics, an advantage that Republicans elsewhere will struggle to mimic. For six years Florida politicians have advanced policies, from rejecting covid lockdowns to enacting universal school vouchers, to make the state a sanctuary for MAGA refugees. Although Democrats turned out a higher share of their voters this year, they could not overpower Republicans, who came into the election with 1.5m more registered voters. It helped Republicans that Hispanics, who propelled swings in other red states, were less keen on Democrats in Florida. Cubans make up half the state’s Hispanic voters and, unlike Mexicans or Puerto Ricans, have been fused to the Republican Party since the days of Ronald Reagan. Exit polls show they moved left but didn’t flip.
 
@@ -891,13 +785,9 @@ National Democrats refused to cough up much cash themselves, both because they d
 
 The third reason that Florida Republicans thrived is that their message reflected the politics of 2026, not 2024. David Johnson, a Republican operative in Tallahassee, had warned candidates against fighting culture wars, largely because Republicans in Florida had already won them—the state had banned firms with state contracts from promoting diversity, and transgender women from competing in women’s sports in public schools. On the campaign trail Mr Donalds duly emphasised affordability, promising to cut insurance and health-care costs to preserve the “Florida dream”. Mr DeSantis contends that Republicans elsewhere had lost the plot.
 
-Which Republican politician might offer a model of how to do better? Mr DeSantis, of course, at least according to him. “The most dangerous place in Florida last week was between Ron and a Fox News camera,” says a Republican strategist. A massive property-tax cut that Republicans put on the ballot, Mr DeSantis says, gave their base a reason to turn out. Even as Washington failed to deliver what Mr DeSantis calls “bold conservative change”, the governor managed to halve the state’s debt and shrink its government to make the economy boom. “Florida shows how you can build a coalition not only to convert on all your promises in good times but also to withstand the bad times,” he declared on
+Which Republican politician might offer a model of how to do better? Mr DeSantis, of course, at least according to him. “The most dangerous place in Florida last week was between Ron and a Fox News camera,” says a Republican strategist. A massive property-tax cut that Republicans put on the ballot, Mr DeSantis says, gave their base a reason to turn out. Even as Washington failed to deliver what Mr DeSantis calls “bold conservative change”, the governor managed to halve the state’s debt and shrink its government to make the economy boom. “Florida shows how you can build a coalition not only to convert on all your promises in good times but also to withstand the bad times,” he declared on Fox News on November 4th.
 
-Fox News on November 4th.
-
-That same day, Mr DeSantis’s odds of becoming the Republican presidential nominee in 2028 jumped from 5% to 18% on Kalshi, a betting website. The last time Mr DeSantis ran for president, in
-
-2024, his campaign flopped, his robotic delivery no match for Mr Trump’s enduring appeal. Now Mr DeSantis’s narrative is sufficiently compelling that Republican voters will give him another chance, argues Steve Vancore, a Florida pollster.
+That same day, Mr DeSantis’s odds of becoming the Republican presidential nominee in 2028 jumped from 5% to 18% on Kalshi, a betting website. The last time Mr DeSantis ran for president, in 2024, his campaign flopped, his robotic delivery no match for Mr Trump’s enduring appeal. Now Mr DeSantis’s narrative is sufficiently compelling that Republican voters will give him another chance, argues Steve Vancore, a Florida pollster.
 
 The trouble with narratives is that they can change. Mr DeSantis has much to boast about now, but some of his policies may not age well. The measure to slash the state’s property taxes on primary residences may look less like a victory by 2028, when towns in Florida are slashing budgets for police and fire departments. Mr DeSantis admits that the state, which has no income tax, may need a trust fund to help local governments. In 2026, Florida has become America’s most important red state. If these midterms have taught America anything, though, it is that no politics are permanent.■
 
@@ -925,11 +815,7 @@ In a sign of shifting politics, James Talarico, the incoming Democratic senator 
 
 ## The fight over Republicans’ future has begun
 
-After a staggering loss, the party is battling over whom to blame and how to move forward
-
-Nov 12, 2026 02:10 PM | WASHINGTON, DC
-
-You’re on fire! (Not in a good way.)
+After a staggering loss, the party is battling over whom to blame and how to move forward Nov 12, 2026 02:10 PM | WASHINGTON, DC You’re on fire! (Not in a good way.)
 
 AS THE DIRE results came in on November 3rd, young Republicans at Butterworth’s, a MAGA haunt a stone’s throw from the Capitol in Washington, sipped glumly on cocktails such as the “Senate Majority Martini” and “The Red Wave”. “This is historic”, noted one, “in the same way the Hindenburg was historic.”
 
@@ -937,9 +823,7 @@ Donald Trump has commandeered the Republican party for over a decade. It is now 
 
 The Nvidia scandal adds further uncertainty; the party is only beginning to grapple with questions of how the administration handled intelligence that Jensen Huang, Nvidia’s boss, was having an affair with an alleged spy·. The president’s support of artificial intelligence had become a divisive issue among Republicans, even before this scandal erupted over the industry’s most important executive. Mr Trump’s dominance of the party has for years papered over its fissures. They are now being laid bare.
 
-The president himself remains defiant. On November 6th Mr Trump told CBS that his deportation drive had been “too tough” and that he was open to a deal on immigration with Democrats. An hour later, as if to declare himself the most MAGA of all, he appointed Stephen Miller, a nationalist and immigration hardliner who spearheaded that drive, as his new chief of staff. Within MAGA, loyalists to the president remain. Sarah Huckabee Sanders, the governor of Arkansas, was among those to parrot Mr Trump’s line that he was not on the ballot: “I don’t think that this can be a line drawn against him.” A few MAGA media figures, namely Mark Levin and Laura Loomer, continue to support the Iran war and
-
-America’s relationship with Israel.
+The president himself remains defiant. On November 6th Mr Trump told CBS that his deportation drive had been “too tough” and that he was open to a deal on immigration with Democrats. An hour later, as if to declare himself the most MAGA of all, he appointed Stephen Miller, a nationalist and immigration hardliner who spearheaded that drive, as his new chief of staff. Within MAGA, loyalists to the president remain. Sarah Huckabee Sanders, the governor of Arkansas, was among those to parrot Mr Trump’s line that he was not on the ballot: “I don’t think that this can be a line drawn against him.” A few MAGA media figures, namely Mark Levin and Laura Loomer, continue to support the Iran war and America’s relationship with Israel.
 
 Yet all this compounds problems for the president, who is already vulnerable to critics blaming the midterm loss on his policies and hubris. Since the election a noisy group of MAGA purists have contended that Mr Trump let the movement down. On November 4th J.D. Vance, Mr Trump’s vice-president, did not blame Mr Trump by name, but took the stunning step of blaming his boss’s policies, including the war, a failure to lower costs and the relationship with Israel.
 
@@ -989,21 +873,15 @@ There is one further possibility for progress, which sets Mr Trump apart from hi
 
 Ms Lee says. “And if he alienates the party sufficiently, he won’t be.”
 
-That may be Mr Trump’s fate regardless, given the policy to which he has shown the greatest ideological commitment. Although he has succeeded in persuading even Democrats to embrace some tariffs, such as on electric cars from China, his enthusiasm for a global trade war is unpopular. Yet he seems certain to battle any attempt by Congress to restrain his use of tariffs. Here he may find a precedent in the only other president to serve non-consecutive terms, Grover Cleveland, a Democrat whose doctrinaire commitment to the gold standard split his party when it nominated his successor, William Jennings Bryan, in 1896. Bryan was defeated, and the Democrats did not find their way back to the
-
-White House for 16 years. ■
+That may be Mr Trump’s fate regardless, given the policy to which he has shown the greatest ideological commitment. Although he has succeeded in persuading even Democrats to embrace some tariffs, such as on electric cars from China, his enthusiasm for a global trade war is unpopular. Yet he seems certain to battle any attempt by Congress to restrain his use of tariffs. Here he may find a precedent in the only other president to serve non-consecutive terms, Grover Cleveland, a Democrat whose doctrinaire commitment to the gold standard split his party when it nominated his successor, William Jennings Bryan, in 1896. Bryan was defeated, and the Democrats did not find their way back to the White House for 16 years. ■
 
 ![](articles/attachments/2026-11-14_donald-trump-has-an-unusual-chance-to-make-progress-p122-1.png)
 
 ## Colombia’s El Tigre is taking no prisoners
 
-Drug lords and social-justice warriors are in the president’s sights
+Drug lords and social-justice warriors are in the president’s sights Nov 14, 2026 09:11 PM | Bogotá
 
-Nov 14, 2026 09:11 PM | Bogotá
-
-PISTOL ON BELT and walkie-talkie in hand, President Abelardo de la Espriella strides along with security forces on night-time raids. Alleged criminals, paraded in handcuffs, are struck dumb. Colombia’s new sheriff taunts them, then packs them off to jail with one of his signature lines: Bienvenido a la Patria Milagro
-
-—“Welcome to the Miracle Nation.”
+PISTOL ON BELT and walkie-talkie in hand, President Abelardo de la Espriella strides along with security forces on night-time raids. Alleged criminals, paraded in handcuffs, are struck dumb. Colombia’s new sheriff taunts them, then packs them off to jail with one of his signature lines: Bienvenido a la Patria Milagro —“Welcome to the Miracle Nation.”
 
 The videos posted to the president’s social-media channels provide a gratifying show for Colombians tired of crime. Mr de la Espriella, a flamboyant right-wing populist who calls himself El Tigre, promised an iron fist and rip-roaring growth. Approaching 100 days in power, the Tiger has got started on both.
 
@@ -1035,9 +913,7 @@ The streets are already heating up. The Historic Pact, the left-wing opposition,
 
 ## How Paraguay’s digital bank became a massive bomb
 
-The country prospered under President Peña. Then his buddy’s business went bust
-
-Nov 12, 2026 02:10 PM | SAN BERNARDINO
+The country prospered under President Peña. Then his buddy’s business went bust Nov 12, 2026 02:10 PM | SAN BERNARDINO
 
 DRONES PILOTED by TV crews whirr over Santiago Peña’s mansion in the hills. Below, investigators debate how to open the former president of Paraguay’s walk-in safe, hidden inside a secret passage. A policeman is asked if reports that they might blow the vault open are true. “No,” he laughs. “People live nearby.” Besides, an explosion could bring an infinity pool that sits above it pouring down.
 
@@ -1047,13 +923,13 @@ When preparing to take office in 2023, Mr Peña tapped Ueno’s chairman, Carlos
 
 In July a BCP regulator warned his superiors that Ueno’s finances were dire. They ignored, threatened and removed him. But his memo reached Horacio Cartes, a powerful former president and a businessman whose companies manufacture cement and cigarettes. Mr Cartes is the leader of the ruling, conservative Colorado Party; he was once a mentor to Mr Peña, though the two recently became enemies. Mr Cartes hinted in October that he had dynamite. “Word to the wise,” he smouldered to a camera, before triggering a detonation at his quarry. “Stand clear.”
 
-Both Ueno and Mr Peña’s political career are in smoking ruins. Those arrested alongside Mr Peña include Mr Vázquez, other Ueno executives and Mr Carvallo, who as recently as October was named Central Bank Governor of the Year by LatinFinance, a financial news service. (Most of those arrested deny any wrongdoing or knowledge of Ueno’s activities.) Pedro Alliana, Mr Peña’s anodyne vice-president, was sworn in as Paraguay’s new leader on November 6th. His cabinet is stacked with people loyal to Mr
-
-Cartes.
+Both Ueno and Mr Peña’s political career are in smoking ruins. Those arrested alongside Mr Peña include Mr Vázquez, other Ueno executives and Mr Carvallo, who as recently as October was named Central Bank Governor of the Year by LatinFinance, a financial news service. (Most of those arrested deny any wrongdoing or knowledge of Ueno’s activities.) Pedro Alliana, Mr Peña’s anodyne vice-president, was sworn in as Paraguay’s new leader on November 6th. His cabinet is stacked with people loyal to Mr Cartes.
 
 Thanks to a deposit-insurance scheme, over 1.8m people have begun getting their money back (up to a cap of $38,000). That covers the majority of Ueno depositors and has helped calm demonstrations. But the impact on the economy will take time to become clear. Paraguay’s GDP has more than doubled in real terms since the start of the century. But job losses linked to Ueno’s collapse could dent things. And worried people have stopped spending.
 
-Larger depositors are not guaranteed repayment. Ueno held some $520m in state pension funds. Some people aren’t receiving pensions; many fear they won’t get them in the future. “We feel disappointed, disillusioned, offended,” said Karina Fernández, a doctor, at a demonstration outside Congress. “It’s extremely painful.” The collapse will also affect remittances, the country’s third-largest source of foreign exchange (a record $1.35bn in 2025) after beef and soya. Ueno’s banking app made it far easier for the million Paraguayans who work in Argentina, Brazil and Spain to send money home, says Belarmino Balbuena, a rural organiser who travelled 300km to Asunción, the capital, to protest. “This issue affects the whole population.”
+Larger depositors are not guaranteed repayment. Ueno held some $520m in state pension funds. Some people aren’t receiving pensions; many fear they won’t get them in the future. “We feel disappointed, disillusioned, offended,” said Karina Fernández, a doctor, at a demonstration outside Congress. “It’s extremely painful.” The collapse will also affect remittances, the country’s third-largest source of foreign exchange (a record $1.35bn in 2025)
+
+after beef and soya. Ueno’s banking app made it far easier for the million Paraguayans who work in Argentina, Brazil and Spain to send money home, says Belarmino Balbuena, a rural organiser who travelled 300km to Asunción, the capital, to protest. “This issue affects the whole population.”
 
 Past political scandals in Paraguay have not dulled growth for long. But the harm done to perceptions of the central bank’s independence could weigh on foreign investment, says Fernando Masi of CADEP, a local think-tank. Brazilians have been founding factories and Argentines throwing up towers, driving record foreign direct investment of $1.2bn last year.
 
@@ -1070,11 +946,7 @@ Mr Peña and his ilk are responsible for “eroding everything we built”, says
 
 ## Machu Picchu’s “mafias” are costing Peru real cash
 
-The astonishing Inca site deserves more wrathful management
-
-Nov 12, 2026 05:10 PM | LIMA
-
-Cómo se llama?
+The astonishing Inca site deserves more wrathful management Nov 12, 2026 05:10 PM | LIMA Cómo se llama?
 
 MACHU PICCHU has a reputation for being tough to visit. Head to the Taj Mahal or famous spots on the Great Wall of China, and you can secure tickets a few days ahead. But until recently the ticketing platform for Peru’s famed Inca ruins often showed the site fully booked for nearly six months. Although tourists can queue up for a shot at some of the 1,000 tickets sold daily at the foot of the mountain, many have simply gone elsewhere, says Juan Stoessel of Casa Andina, a hotel chain. “We constantly got calls from guests cancelling their reservations because they realised they couldn’t secure tickets.”
 
@@ -1094,17 +966,13 @@ says Mr Stoessel. “The big loser is Peru.” ■
 
 ## Gadi Eisenkot has a chance to form a new government in Israel
 
-Both his foes and his supposed allies may yet prevent him
-
-Nov 12, 2026 02:44 PM | JERUSALEM
+Both his foes and his supposed allies may yet prevent him Nov 12, 2026 02:44 PM | JERUSALEM
 
 GADI EISENKOT cleared the first hurdle on his path to power on November 8th when Israel’s president, Isaac Herzog, gave him the mandate to form a new government. But he will have to overcome more formidable trials, including the breaking of election promises, if he is to replace Binyamin Netanyahu, the prime minister who lost his coalition’s majority in the election on October 27th.
 
 In a short ceremony at the president’s residence, Mr Eisenkot conceded that “no one can stand for all the commitments they made. We will all have to make compromises.” He hopes to swear in a minority “emergency” government, formed of four Jewish opposition parties. Neither Arab nor Jewish ultra-Orthodox parties would formally be part of his coalition—at least to start with—but they would offer support when needed.
 
-Mr Eisenkot’s rationale is that removing Mr Netanyahu is the most urgent priority. In recent weeks the prime minister has tried to drag
-
-Israel into another war with Iran and urged the head of the country’s secret service to investigate the Arab votes and disqualify the election results. To form a coalition with a majority would mean lengthy negotiations and he has only six weeks before the president asks someone else to try forming a government.
+Mr Eisenkot’s rationale is that removing Mr Netanyahu is the most urgent priority. In recent weeks the prime minister has tried to drag Israel into another war with Iran and urged the head of the country’s secret service to investigate the Arab votes and disqualify the election results. To form a coalition with a majority would mean lengthy negotiations and he has only six weeks before the president asks someone else to try forming a government.
 
 Persuading enough parties to secure a majority would mean a lot of promise-breaking. During the election campaign the four Jewish opposition parties committed themselves to universal national service. The ultra-Orthodox parties are demanding, as a condition for joining a coalition, exemption from military service for students of religious seminaries. Three of the four Jewish parties oppose including the Arab parties in a coalition. Mr Eisenkot himself has set a series of conditions, including condemning Hamas, the Islamist militant movement responsible for the massacres of October 7th three years ago, as a terror organisation. Those are difficult for the Arab parties to accept.
 
@@ -1116,9 +984,7 @@ Chief among them is Avigdor Lieberman, of the nationalist Yisrael Beiteinu party
 
 Meanwhile, Mr Netanyahu has not bowed out. Lawyers for his Likud party are trying to challenge the election result, claiming foreign interference and irregularities among the Arab voters. The Shin Bet security agency, headed by one of Mr Netanyahu’s loyalists, is investigating these claims but the resolutely independent attorney-general has ruled that there is insufficient evidence to question the vote-count or haul Arab politicians in for questioning. The election results have been ratified.
 
-The prime minister’s fallback is to try to stymie the opposition’s coalition-building. On November 7th Mr Netanyahu called for a unity government, which presumably he would lead, instead of “a government relying on Islamists that will dismantle Israel from within”. He warned that “with a government such as this Israel simply will not survive.” Mr Eisenkot’s response was to describe the prime minister as “hysterical”. He will need his wits about him if he is yet to fulfill his election promise and replace Mr
-
-Netanyahu. ■
+The prime minister’s fallback is to try to stymie the opposition’s coalition-building. On November 7th Mr Netanyahu called for a unity government, which presumably he would lead, instead of “a government relying on Islamists that will dismantle Israel from within”. He warned that “with a government such as this Israel simply will not survive.” Mr Eisenkot’s response was to describe the prime minister as “hysterical”. He will need his wits about him if he is yet to fulfill his election promise and replace Mr Netanyahu. ■
 
 https://www.economist.com/middle-east-and- government-in-israel africa/2026/11/08/gadi-eisenkot-has-a-chance-to-form-a-new-
 
@@ -1126,9 +992,7 @@ https://www.economist.com/middle-east-and- government-in-israel africa/2026/11/0
 
 ## Republicans blame Israel for their defeat
 
-The Democrats’ victory could accelerate the decline of the Israeli-
-
-American alliance
+The Democrats’ victory could accelerate the decline of the Israeli- American alliance
 
 THE BLAME started before voting in America’s midterm elections ended and the extent of the Republicans’ drubbing was revealed. In an interview on election day Donald Trump said that America would cut off military aid to Israel “at the end of the year”. Israel no longer needs it, he explained; the country is “thriving”. But there was another reason, the president added: “It’s a bad talking point.” J.D. Vance, the vice-president, was more direct. On the day after the election, he blamed the war in Iran, and also America’s relationship with Israel, for the Republicans’ defeat.
 
@@ -1146,9 +1010,7 @@ The future of the relationship is unclear. Mr Trump has suggested that Israel wi
 
 That may be up for debate as well.
 
-An end to American aid would blow a $7bn hole in Israel’s finances in the next two years. After three years fighting multiple wars, it has been on a spending spree to refresh the IDF’s arsenal, ordering planes, helicopters and more. Israel will owe another $10bn after 2028 for kit it has already ordered, according to the
-
-Wall Street Journal.
+An end to American aid would blow a $7bn hole in Israel’s finances in the next two years. After three years fighting multiple wars, it has been on a spending spree to refresh the IDF’s arsenal, ordering planes, helicopters and more. Israel will owe another $10bn after 2028 for kit it has already ordered, according to the Wall Street Journal.
 
 Israel’s economy could withstand that, though it would mean cuts to the national budget in the coming years. “In financial terms it’s regrettable, but not an earthquake,” says Yigal Newman, a professor of finance at the Hebrew University in Jerusalem. “American aid is barely half a percent of Israel’s GDP.”
 
@@ -1156,9 +1018,7 @@ But, he points out, it would also be a blow to Israel’s standing as America’
 
 All is not lost for the alliance, which goes far beyond arms sales. America maintains radar and intelligence-gathering installations in Israel and recently expanded an airbase used by American aircraft in the Negev. The two countries co-operate intensively on missile defence and intelligence sharing. Israel has access to America’s surveillance satellites. America’s arms companies make use of the Israel Defence Forces  to test their weapons on the battlefield.
 
-And Israel still has supporters in Congress. Chuck Schumer, the probable majority leader in the senate, and Hakeem Jeffries, his counterpart in the House of Representatives, are on the more Israel- friendly wing of the Democrats. “The size of the Democratic victory suggests that the influence of the far-left on bills will be limited,” says Dov Waxman, a political scientist at University of
-
-California, Los Angeles.
+And Israel still has supporters in Congress. Chuck Schumer, the probable majority leader in the senate, and Hakeem Jeffries, his counterpart in the House of Representatives, are on the more Israel- friendly wing of the Democrats. “The size of the Democratic victory suggests that the influence of the far-left on bills will be limited,” says Dov Waxman, a political scientist at University of California, Los Angeles.
 
 But the relationship has fundamentally changed. Mr Netanyahu, who lost his majority in the Knesset on October 27th, has long presented himself to Israelis as the ultimate expert on America. Yet he has overseen the most drastic deterioration in his country’s standing in America in Israel’s history. Israeli diplomats privately accept that their prime minister, his hardline policies and hard-right coalition are “toxic in America”. A change in government in Jerusalem would help. But the alliance is becoming more brittle. ■
 
@@ -1203,11 +1063,7 @@ https://www.economist.com/middle-east-and- jihadism africa/2026/11/12/jordan-is-
 
 ## Welcome to Africa’s treason belt
 
-Why African autocrats favour lawfare to stymie opponents
-
-Nov 12, 2026 02:26 PM | Lusaka and Nairobi
-
-Tundu Lissu gets his latest day in court
+Why African autocrats favour lawfare to stymie opponents Nov 12, 2026 02:26 PM | Lusaka and Nairobi Tundu Lissu gets his latest day in court
 
 FROM THE moment Tundu Lissu was seized, after a public meeting in April 2025, it was clear that his would be no ordinary trial. The Tanzanian opposition leader had been cycling through jail cells with almost farcical regularity since his first arrest, on Christmas Eve in 2002. Between 2016 and 2017 he was arrested eight times and charged on six occasions, as well as shot with 16 bullets in 2017. Even so, this time felt different. Mr Lissu knew Samia Suluhu Hassan, Tanzania’s brittle and autocratic president, feared him. In the months following his detention, says a source close to Mr Lissu, police subjected him to psychological tricks meant to force a confession. Cameras tracked his every move, even to the toilet. He was put in a cell with death-row inmates.
 
@@ -1217,9 +1073,7 @@ If Mr Lissu’s case is egregious, it is hardly exceptional in the region. Score
 
 This corner of Africa has evolved its own authoritarian style, distinct from the coups of the Sahel or the wars of the Horn. Most of its countries are, like Tanzania, peaceful. Several have been ruled for decades by the same parties, which see themselves as guarantors of that stability and have become hard to distinguish from the state. Politics borrows a liberal lexicon of rights, elections and constitutionalism. Underneath, it is a dirty game where one player holds almost all the cards.
 
-In several countries this kind of hybrid rule is now being pulled apart from opposite directions. On the one hand, the erosion of democratic norms has reduced the incentive for would-be autocrats to keep up their liberal façades. The latest Mo Ibrahim index, a biennial report on African governance, finds that measures of democracy, including participation in formal politics, have worsened in most of Africa over the past decade. On the other hand, urbanisation and social media are making it harder for ruling parties to engineer consent, as leaders in Kenya, Madagascar,
-
-Mozambique and other places that have recently faced Gen-Z protests know well.
+In several countries this kind of hybrid rule is now being pulled apart from opposite directions. On the one hand, the erosion of democratic norms has reduced the incentive for would-be autocrats to keep up their liberal façades. The latest Mo Ibrahim index, a biennial report on African governance, finds that measures of democracy, including participation in formal politics, have worsened in most of Africa over the past decade. On the other hand, urbanisation and social media are making it harder for ruling parties to engineer consent, as leaders in Kenya, Madagascar, Mozambique and other places that have recently faced Gen-Z protests know well.
 
 Opposition leaders are increasingly disinclined to play along with elections they know they will not be allowed to win. “No reforms, no election” was Mr Lissu’s allegedly incendiary slogan, refusing to participate unless the process was made fair. Mr Mundubile and Mr Mondlane went so far as to declare themselves winners of tainted ballots (without giving evidence to support their claims).
 
@@ -1227,9 +1081,7 @@ Instead they are seeking alternative tactics, particularly street protests. Afte
 
 The line between violence and non-violence is blurry. Protests turn riotous in response to, or anticipation of, police aggression (and sometimes egged on by agent provocateurs). Opposition leaders are courageous and often principled, but like those in government, they too know how to fight dirty. Some may have been planning to go beyond civil disobedience.
 
-It is hard to know for certain, because courts are not really trying to uncover the truth. Entrenched regimes remember the Arab spring, and see even the mildest protest as potential insurrection. In Uganda, the army chief (and president’s son) has threatened to hang Mr Besigye and had one of his lawyers abducted. Mr Besigye has not been in court to defend himself since collapsing in the dock in July. Prosecutors claim he was caught plotting assassination. But even their main witness, a former soldier in the British Army who was secretly recording his meetings with Mr Besigye for Uganda’s government, testified that he thought the guns supposedly found on the defendant were planted there. “We are all in this pretend game, like there’s a trial going on, but it’s really not,” says Olive
-
-Kobusingye, Mr Besigye’s sister.
+It is hard to know for certain, because courts are not really trying to uncover the truth. Entrenched regimes remember the Arab spring, and see even the mildest protest as potential insurrection. In Uganda, the army chief (and president’s son) has threatened to hang Mr Besigye and had one of his lawyers abducted. Mr Besigye has not been in court to defend himself since collapsing in the dock in July. Prosecutors claim he was caught plotting assassination. But even their main witness, a former soldier in the British Army who was secretly recording his meetings with Mr Besigye for Uganda’s government, testified that he thought the guns supposedly found on the defendant were planted there. “We are all in this pretend game, like there’s a trial going on, but it’s really not,” says Olive Kobusingye, Mr Besigye’s sister.
 
 Since these trials are political processes more than legal ones, they are often surrounded by talk of negotiations or pardons. In Uganda, the president’s brother says he is negotiating for the release of Mr Besigye (whose allies deny talks have begun). In Tanzania, the authorities offered Mr Lissu in private to pardon him if he agreed to leave the country. The final verdict is likely to have turned less on the merits of the case than on the internal politics of Tanzania’s divided ruling party. Since the bloody crackdown that followed last year’s sham election, some within it have urged reconciliation with the opposition. Hardliners around Mrs Samia are said to prefer making a scapegoat of Mr Lissu.
 
@@ -1243,11 +1095,7 @@ africa/2026/11/12/welcome-to-africas-treason-belt
 
 ## Africa’s solar revolution is vast and speedy
 
-Zimbabwe shows that official statistics probably underestimate its scale
-
-Nov 12, 2026 02:09 PM | Harare
-
-Walking on sunshine
+Zimbabwe shows that official statistics probably underestimate its scale Nov 12, 2026 02:09 PM | Harare Walking on sunshine
 
 IF AT FIRST you cannot find the new power project in an industrial area of Harare, Zimbabwe’s capital, try looking up. The Limpopo Way Power solar farm has no conventional site, just rows of panels across the rooftops of two tobacco warehouses, and an agreement to supply a factory. In Zimbabwe, as in much of Africa and Asia, the signs of an energy revolution· are everywhere.
 
@@ -1276,15 +1124,11 @@ africa/2026/11/12/africas-solar-revolution-is-vast-and-speedy
 
 ## Europe has been living beyond its means. Now the bills are due
 
-It accounts for half the world’s social spending, but its fractured politics make cuts difficult
-
-Nov 12, 2026 05:42 PM | BERLIN AND PARIS
+It accounts for half the world’s social spending, but its fractured politics make cuts difficult Nov 12, 2026 05:42 PM | BERLIN AND PARIS
 
 EUROPE’S COBBLED squares have echoed this autumn to the sound of police sirens and shattered glass. The continent is undergoing one of those periodic spasms, when parliamentary politics struggle to handle social discontent. In France and Germany, protests began against underinvestment in education. In Spain and Italy, it was a housing crisis. Across the continent there is anger at rising prices. The shared underlying problem is this: many Europeans want levels of public spending they can no longer afford, while fragmented parliaments and populist politics make it almost impossible to fix the problems.
 
-For decades Europe has offered its citizens an unusually comfortable level of benefits and protections. European Union countries spend 10% of GDP on public pensions, on average, nearly twice the share in America. EU countries devote nearly 30% of GDP to public social spending, compared with less than 20% in
-
-America. Angela Merkel, a German former chancellor, once noted with disapproval that Europe accounts for 7% of the world’s population, 25% of global GDP and 50% of global social spending. Europe, she concluded, “will have to work very hard to maintain its prosperity and way of life.”
+For decades Europe has offered its citizens an unusually comfortable level of benefits and protections. European Union countries spend 10% of GDP on public pensions, on average, nearly twice the share in America. EU countries devote nearly 30% of GDP to public social spending, compared with less than 20% in America. Angela Merkel, a German former chancellor, once noted with disapproval that Europe accounts for 7% of the world’s population, 25% of global GDP and 50% of global social spending. Europe, she concluded, “will have to work very hard to maintain its prosperity and way of life.”
 
 Some countries, notably hers and the Nordics, did the hard work and made the protective state more affordable, although even Germany is now facing a crunch over social spending. Less responsible countries have kept on borrowing and ducking hard choices. Five have public debt levels at or above 100% of GDP, including France, Italy and Spain. Ten, including Belgium, France and Italy, are now subject to the EU’s “excessive-deficit procedure”. This is a sort of naughty step, designed to put those who break the union’s rules (which cap debt at 60% of GDP and budget deficits at 3% of GDP) under scrutiny and correct their wayward behaviour.
 
@@ -1331,11 +1175,7 @@ Polling analysts do not take Mr Riner’s bid too seriously. He has a small team
 
 ## Spain’s rail crashes are a grim backdrop to the election
 
-Once a source of national pride, high-speed rail now causes anguish
-
-Nov 12, 2026 02:09 PM | MADRID
-
-Life of the party
+Once a source of national pride, high-speed rail now causes anguish Nov 12, 2026 02:09 PM | MADRID Life of the party
 
 WHEN SPAIN’S first high-speed train from Madrid to Seville was inaugurated in 1992, it was much more than just a railway line. It was a symbol of the country’s emergence as a modern democracy. In the years since, high-speed lines have covered much of the country, becoming a source of national pride.
 
@@ -1355,19 +1195,13 @@ On November 10th King Felipe and some political leaders attended a sombre state 
 
 ## Donald Trump is in a hurry for peace in Ukraine. Vladimir Putin is not
 
-The American-brokered talks leave many questions unanswered
-
-Nov 12, 2026 02:09 PM | KYIV
+The American-brokered talks leave many questions unanswered Nov 12, 2026 02:09 PM | KYIV
 
 IT WAS NOT the first time—or even the third—that Donald Trump had trailed a “big beautiful” peace for Ukraine. But his latest promise, made days before the first trilateral peace talks since February, set alarm bells ringing in Kyiv and European capitals. In the event, negotiations in Abu Dhabi over November 10th and 11th raised more questions than they answered.
 
 The talks, which lasted just six hours, had set out to discuss the small matter of post-war European security. About the only firm outcome was a large prisoner swap, by now a ritual conclusion. The real test was due to come on November 12th when American negotiators Steve Witkoff and Jared Kushner took a set of ideas to Moscow for Vladimir Putin. These were understood to include “Article 5-style” security guarantees for Ukraine—from America, Britain, France and Germany, as well as NATO itself. For now, though, there is no expectation that Mr Putin will sign any sort of deal that strengthens Ukrainian’s security.
 
-Read more of our recent coverage of the Ukraine war
-
-The Americans have dangled several sweeteners to coax Mr Putin into a deal. One is to plug Russia back into European energy markets (in breach of a new EU law). “Not a chance of us agreeing to that while the war is still raging,” added a senior Ukrainian official. Another is to discuss Russia’s dubious claims that Europe threatens its own security, something Mr Putin has been demanding since before his full-scale invasion in February 2022. “Discussing Europe’s security architecture with Putin is like asking a rat to approve the design of a rat trap,” wrote Andrei Kozyrev, a former
-
-Russian foreign minister, on X.
+Read more of our recent coverage of the Ukraine war The Americans have dangled several sweeteners to coax Mr Putin into a deal. One is to plug Russia back into European energy markets (in breach of a new EU law). “Not a chance of us agreeing to that while the war is still raging,” added a senior Ukrainian official. Another is to discuss Russia’s dubious claims that Europe threatens its own security, something Mr Putin has been demanding since before his full-scale invasion in February 2022. “Discussing Europe’s security architecture with Putin is like asking a rat to approve the design of a rat trap,” wrote Andrei Kozyrev, a former Russian foreign minister, on X.
 
 Russia’s wish-list is long enough to spin talks out indefinitely. The Economist understands Russian negotiators want guarantees that
 
@@ -1409,9 +1243,7 @@ The EU machinery in Brussels, the final boss of the continent’s norm-setting a
 
 ## Andy Burnham has ignited the Rejoin debate
 
-But Britain’s prime minister has yet to say what he really wants
-
-Nov 12, 2026 02:26 PM | Brussels and London
+But Britain’s prime minister has yet to say what he really wants Nov 12, 2026 02:26 PM | Brussels and London
 
 AT LABOUR’S CONFERENCE in September Andy Burnham suggested Britain might “go all the way” and rejoin the European Union. The prime minister’s counterparts in Brussels may have thought this an unserious basis on which to negotiate. The cabinet is split, as is Parliament. Mr Burnham sounds nonchalant. As he breezily remarked to The Economist: “Who knows how it plays out in the endgame here?”
 
@@ -1437,9 +1269,7 @@ Tell me what EU want
 
 In Labour, the debate is becoming binary—rejoin or the status quo. Halfway-house models like Norway’s are falling out of favour. Mr Burnham has killed a proposal by Rachel Reeves, the former chancellor, to seek further sector-by-sector participation in the single market through dynamic alignment with EU law, which was a non-starter for the bloc. Some expect Mr Burnham’s food deal, which will require the adoption of EU law without a say, to make the case for a seat at the table self-evident.
 
-Ironically, all this is happening just as Europe may soon look less attractive to progressive Labour voters. Marine Le Pen might become France’s president next year; the Alternative for Germany party is thriving, too. Both favour nationalist agendas that could paralyse European policymaking. Some in the British government think that strengthens, rather than weakens, the case for leaning in and buttressing Europe against Russia. Still, it would test Mr
-
-Burnham’s salesmanship.
+Ironically, all this is happening just as Europe may soon look less attractive to progressive Labour voters. Marine Le Pen might become France’s president next year; the Alternative for Germany party is thriving, too. Both favour nationalist agendas that could paralyse European policymaking. Some in the British government think that strengthens, rather than weakens, the case for leaning in and buttressing Europe against Russia. Still, it would test Mr Burnham’s salesmanship.
 
 Negotiations could nevertheless be surprisingly quick. Britain’s return would be a big win for the EU. The country’s laws are mostly still aligned with the bloc’s, and its negotiators are seasoned. But a return of Britain’s budget rebate is out of the question. European governments disagree over whether it would have to join the euro and the Schengen area. Some see British queasiness on these scores as a sign that, deep down, it does not want to be in the club.
 
@@ -1452,11 +1282,7 @@ EU. The nightmare scenario is a narrow victory for rejoin in a referendum, won o
 
 ## Britain’s Tories want even more Brexit
 
-By saying they will pull out of the European Convention on Human
-
-Rights, they threaten big trouble
-
-Nov 12, 2026 02:09 PM | Brussels and London
+By saying they will pull out of the European Convention on Human Rights, they threaten big trouble Nov 12, 2026 02:09 PM | Brussels and London
 
 IT IS ALWAYS harder to deal with the European Union when political consensus is lacking at home. Looked at from Brussels, why bother with the effort to agree on a closer relationship with Andy Burnham’s Britain? After all, opposition parties say they will tear it up.
 
@@ -1464,9 +1290,7 @@ Neither the Conservatives nor Reform UK talk much about Brexit these days, becau
 
 What worries the EU more is the opposition’s pledge to pull out of the European Convention on Human Rights (ECHR). Kemi Badenoch, the Tory leader, now requires all her parliamentary candidates to support this. EU diplomats suggest she may not have thought through the consequences. It is not just the embarrassment of Britain, a creator of the ECHR, joining Belarus and Russia as the only European countries outside it. More seriously, ECHR membership is assumed in both the post-Brexit trade and co- operation agreement (TCA) and the Windsor framework that softens the customs border between Great Britain and Northern Ireland. It is also in the Good Friday Agreement.
 
-Some Tories argue that other EU countries dislike the ECHR, and especially the court that enforces it. But disapproval and withdrawal are different matters. A forthcoming paper by the Centre for a Better Britain, a think-tank linked to Reform, outlines various options for scrapping all post-Brexit EU treaties, identifying which can be expected to trigger retaliation. One such is pulling out of the ECHR. These treaties are built like a Jenga tower: pull out one key brick and the whole edifice can fall. The most likely response to British ECHR withdrawal would be scrapping the Windsor framework and the TCA as a whole—in effect implementing a version of Brexit so hard that even Boris Johnson avoided it in
-
-2020.
+Some Tories argue that other EU countries dislike the ECHR, and especially the court that enforces it. But disapproval and withdrawal are different matters. A forthcoming paper by the Centre for a Better Britain, a think-tank linked to Reform, outlines various options for scrapping all post-Brexit EU treaties, identifying which can be expected to trigger retaliation. One such is pulling out of the ECHR. These treaties are built like a Jenga tower: pull out one key brick and the whole edifice can fall. The most likely response to British ECHR withdrawal would be scrapping the Windsor framework and the TCA as a whole—in effect implementing a version of Brexit so hard that even Boris Johnson avoided it in 2020.
 
 At the next general election voters may therefore face a perverse choice. No party favours the status quo. Labour and the Liberal Democrats will probably campaign for a closer relationship with the EU. At the same time the Tories and Reform will promise to pull out of the ECHR. Anand Menon of UK in a Changing Europe, a think- tank, says this points to just two alternatives: moving to rejoin or reverting to a no-deal Brexit. The mushy compromise that has so far prevailed may no longer be on offer.■
 
@@ -1482,9 +1306,7 @@ Even better than the darts
 
 “THIS WAS just a wasteland.” Graeme Miller, who ran Sunderland City Council for six years until 2024, gestures out of the window of the newish and still sparkling City Hall building. The site lay vacant for nearly two decades after the Vaux brewery closed in 1999. Now City Hall stands at the centre of a fresh clutch of office buildings facing the River Wear.
 
-Sunderland, once the world’s biggest shipbuilding hub, has been in decline for decades. Its last shipyard closed in 1988. Tucked on England’s north-east coast, the city of 290,000 sits third-bottom for earnings in a ranking of Britain’s 63 largest urban areas. It is dead last for businesses per person. Voters showed their discontent at local elections in May, handing the populist-right Reform UK 58 of the council’s 75 seats. Labour went from 54 councillors to five. “People still are not happy, even with all of this,” laments Mr
-
-Miller.
+Sunderland, once the world’s biggest shipbuilding hub, has been in decline for decades. Its last shipyard closed in 1988. Tucked on England’s north-east coast, the city of 290,000 sits third-bottom for earnings in a ranking of Britain’s 63 largest urban areas. It is dead last for businesses per person. Voters showed their discontent at local elections in May, handing the populist-right Reform UK 58 of the council’s 75 seats. Labour went from 54 councillors to five. “People still are not happy, even with all of this,” laments Mr Miller.
 
 Might e-sports help give Sunderland a brighter future? Enter British Esports, founded in 2016 by Chester King, who also runs a health-care business, and chaired by Andy Payne, a veteran of the video-games industry. Their venture has set up shop in what was a vacant Audi dealership next to Sunderland Football Club’s Stadium of Light. It has also turned a row of town houses and connected office space into its National Esports Performance Campus, where touring gaming pros can stay.
 
@@ -1492,15 +1314,11 @@ The former car dealership has been transformed into a 15,000- square-foot (1,400
 
 Mr King wants the British Arena to be more than just an entertainment venue. He hopes it will help elite gamers learn to perform to a crowd, while supporting careers in hospitality, broadcasting and coaching, too. E-sports can teach skills in business and marketing to those who may not be drawn to formal education, says Gregg Hill, a lecturer in e-sports event management at the University of Sunderland. Being the home of British Esports will build Sunderland’s reputation as a forward-looking digital city, enthuses Liz St Louis, the local authority’s aspirationally titled director of smart cities and enabling services.
 
-Sunderland Council is not the only part of the British state putting faith in e-sports. So are the armed forces, aware that Ukraine’s battlefields have swarmed with drones piloted by youths with PlayStation controllers. The British Arena’s first official event was the International Defence Esports Games, at which Canadian personnel beat France in Counter-Strike 2 and Britain took the
-
-Rocket League title.
+Sunderland Council is not the only part of the British state putting faith in e-sports. So are the armed forces, aware that Ukraine’s battlefields have swarmed with drones piloted by youths with PlayStation controllers. The British Arena’s first official event was the International Defence Esports Games, at which Canadian personnel beat France in Counter-Strike 2 and Britain took the Rocket League title.
 
 Where once the armed forces recruited from the playing fields of Eton, they now see value in gamers. The Ministry of Defence formally recognises e-sports and last year installed a room of gaming PCs on the Royal Navy’s flagship aircraft-carrier.
 
-Back at City Hall Mr Miller insists that Sunderland’s economy is on the up. Ocado, an online grocer, and Apexon, a technology- services firm, have taken space in the new offices. A takeaway app,
-
-Just Eat, is testing robot deliveries in the city.
+Back at City Hall Mr Miller insists that Sunderland’s economy is on the up. Ocado, an online grocer, and Apexon, a technology- services firm, have taken space in the new offices. A takeaway app, Just Eat, is testing robot deliveries in the city.
 
 So far, e-sports and Sunderland seem a good fit. The city gets an optimistic owner for underused buildings; British Esports gets low prices and a welcoming local authority. Not to mention revenue from all those football fans’ pre-match pints. ■
 
@@ -1526,17 +1344,13 @@ For now, quantum computers’ error rate is too high for them to be reliable. Br
 
 The most advanced machines will in all likelihood be built in the “golden triangle” spanned by Cambridge, London and Oxford, home to hardware firms such as Quantum Motion and ORCA. Yet pleasingly for jam-spreading politicians, the industry extends far more widely around the country than that for AI. Glasgow is one of the world’s top quantum clusters. The quantum supply chain runs through Sheffield in the north of England all the way to Newport in south Wales.
 
-Turning all this into a lasting lead will take more scale-up capital and infrastructure, says Sir Peter: “Every now and then, I wake up in the night thinking, ‘What happens if it doesn’t work?’” But over time he thinks the odds of that have fallen. “It’s going better than
-
-I’d hoped.” ■
+Turning all this into a lasting lead will take more scale-up capital and infrastructure, says Sir Peter: “Every now and then, I wake up in the night thinking, ‘What happens if it doesn’t work?’” But over time he thinks the odds of that have fallen. “It’s going better than I’d hoped.” ■
 
 ![](articles/attachments/2026-11-14_britain-s-super-position-in-quantum-technology-p191-1.png)
 
 ## What is killing Britain’s prisoners?
 
-Less violence and drugs than heart disease and cancer
-
-“FECULENT AND noxious”, said John Howard of England’s prisons in 1777. Convicts, the reformer wrote, were “pining under diseases” and “expiring on the floors”. Conditions have improved since. And yet in 2017 Annabella, a 45-year-old diabetic, died after having spent 21 hours lying unresponsive on her cell floor.
+Less violence and drugs than heart disease and cancer “FECULENT AND noxious”, said John Howard of England’s prisons in 1777. Convicts, the reformer wrote, were “pining under diseases” and “expiring on the floors”. Conditions have improved since. And yet in 2017 Annabella, a 45-year-old diabetic, died after having spent 21 hours lying unresponsive on her cell floor.
 
 There has scarcely been a worse time to be a British prisoner since detailed records began in the early 2000s. Rates of violence, self- harm and drug use are at or near record highs. With prisons running at 98% capacity, it is not unusual for prisoners to spend over 22 hours a day locked in a cell no bigger than a garden shed.
 
@@ -1544,9 +1358,7 @@ More than ever, they are dying there. Between 1992 and 2012 prisons in England a
 
 Why? Headlines about violence, or synthetic opioids smuggled in on drones, suggest an epidemic of dramatic deaths. But our analysis of over 5,000 fatal-incident reports, from the Prisons and Probation Ombudsman, suggests a more prosaic reality. Britain’s prisoners are getting older and frailer. Though drug deaths have crept up, most of the rise in prisoners’ mortality rate comes from “natural deaths”, meaning those caused by routine ailments like heart disease and cancer (see chart 1).
 
-Sad, quiet deaths in jail are not new. Compared with other people, prisoners are sicker and more likely to come from deprived areas, meaning they are more likely to die a natural death at a younger age. But last year there were 2.6 such deaths for every 1,000 prisoners, more than double the average rate between 2000 and
-
-2010.
+Sad, quiet deaths in jail are not new. Compared with other people, prisoners are sicker and more likely to come from deprived areas, meaning they are more likely to die a natural death at a younger age. But last year there were 2.6 such deaths for every 1,000 prisoners, more than double the average rate between 2000 and 2010.
 
 The ticking clock
 
@@ -1586,9 +1398,7 @@ Judging from the Ministry of Justice’s annual performance ratings, it is Haver
 
 Haverigg is an “open prison”, a category that tends to outperform the rest in part because of who is sent there. Open prisons are generally reserved for low-risk offenders who are often close to the end of their sentences. As a result, they can afford prisoners a much greater degree of freedom than others. Inmates can move around the prison, and can apply for temporary licences to leave and attend medical appointments, visit family or work.
 
-Selection bias, however, is not the whole story. Prisoners who can get to hospital under their own steam find it a great deal easier to stay on top of chronic health conditions. Those with a licence to work have a much better chance of getting a job after they are freed, which in turn makes them less likely to reoffend. Six weeks after release from an open prison, 43% of ex-inmates are employed —over double the national average. For those released from
-
-Haverigg, that rises to 58%.
+Selection bias, however, is not the whole story. Prisoners who can get to hospital under their own steam find it a great deal easier to stay on top of chronic health conditions. Those with a licence to work have a much better chance of getting a job after they are freed, which in turn makes them less likely to reoffend. Six weeks after release from an open prison, 43% of ex-inmates are employed —over double the national average. For those released from Haverigg, that rises to 58%.
 
 Open prisons also excel at getting inmates into behavioural and education programmes (probably in part because their prisoners are already relatively well behaved). Declining access to such activity is one reason for the sense of crisis in other British prisons. Self- harm and drug use are more likely among those who feel bored and hopeless from spending 22 hours a day in a cell. Yet programmes that give them a sense of purpose are among the first things to be cut when staff are short. Their survival in open prisons suggests they could help reduce the chaos in others. In Haverigg, prisoners train to be equine therapists at an onsite racehorse rescue.
 
@@ -1614,9 +1424,7 @@ Any politician expecting a thank-you is in for disappointment. Some parts of the
 
 Other aspects of the immigration debate have already shifted, with concern about the flow turning to concern about the stock. Britain has undergone a sweeping demographic change. In 2004, when it opened its doors to migrants from eastern Europe, about one in ten people in Britain were foreign-born. Now, the number is one in five. Between 2021 and 2024 alone the number of foreign nationals rose by about 2m people, points out the Migration Observatory. Shabana Mahmood, the home secretary (and also the first to say “Boriswave” at the dispatch box), has made it difficult for recent arrivals to make their stay permanent.
 
-And so a migration debate about stopping people coming turns into one about kicking people out. Reform has promised mass deportations; Mr Farage erected a mock airport-departure board for one press conference. Others go further: “Millions. Must. Go” is the slogan of Restore Britain, a far-right party. A lesson learned by Lord Cameron and Baroness May is now being learned by Mr
-
-Farage. Someone, somewhere is always harder.
+And so a migration debate about stopping people coming turns into one about kicking people out. Reform has promised mass deportations; Mr Farage erected a mock airport-departure board for one press conference. Others go further: “Millions. Must. Go” is the slogan of Restore Britain, a far-right party. A lesson learned by Lord Cameron and Baroness May is now being learned by Mr Farage. Someone, somewhere is always harder.
 
 Enormous numbers shifted the debate, with concern about immigration shooting up after the ONS confirmed quite how big the recent influx had been. Will tiny ones—or negative ones—have the opposite effect? While opinion barely budged among Leave voters for whom immigration is an existential topic, liberal opinion moved sharply when arrivals exceeded one million. A majority of Remainers, Labour voters and even Liberal Democrats now think immigration has been too high for the past decade.
 
@@ -1632,9 +1440,7 @@ Perhaps even older neuroses can emerge anew. A country being flooded is one thin
 
 ## Despite recent misses, political polling is more accurate than ever
 
-But elections in America and Brazil illustrate how hard the task is becoming
-
-“WE SHOULD ALWAYS be afraid of many things,” muses Andrei Roman. “There’s not much we can do about them, though.” His gloom is not for humanity in general, but for one of its less celebrated endeavours: election polling.
+But elections in America and Brazil illustrate how hard the task is becoming “WE SHOULD ALWAYS be afraid of many things,” muses Andrei Roman. “There’s not much we can do about them, though.” His gloom is not for humanity in general, but for one of its less celebrated endeavours: election polling.
 
 Mr Roman’s polling firm, AtlasIntel, was spot on in its soundings of American voters before the recent midterm elections. But most pollsters underestimated the Democrats’ support. And AtlasIntel did get it wrong twice in Brazil’s recent presidential election, first suggesting that Luiz Inácio Lula da Silva, the left-wing incumbent, would win the first round of voting and then that Flávio Bolsonaro, his opponent, was ahead in the run-off. Many other pollsters made the same mistake.
 
@@ -1648,13 +1454,9 @@ The principle behind public-opinion surveys is simple. If you ask a large enough
 
 In practice, it can be very difficult to ensure that a sample is truly random. Famously the Literary Digest, an American magazine, inferred in 1936 from 2.4m postcards sent in by readers—a sample size unheard of today—that Republican Alf Landon would be elected president. Instead, Franklin Roosevelt was re-elected in a landslide. The sample may have been huge, but it was not random.
 
-What followed was the first of many reinventions for the polling industry as it embraced “scientific” methods. In the 1950s and 1960s most pollsters relied on face-to-face interviews at random addresses. In the 1970s and 1980s many shifted to telephone interviews, calling numbers at random. But the willingness of ordinary voters to speak to pollsters has waned. “When I started doing this, the idea was you could do a phone survey and get a 50% response rate,” recalls Doug Rivers of YouGov, a polling firm that partners with The Economist. Now he reckons the response rate is
+What followed was the first of many reinventions for the polling industry as it embraced “scientific” methods. In the 1950s and 1960s most pollsters relied on face-to-face interviews at random addresses. In the 1970s and 1980s many shifted to telephone interviews, calling numbers at random. But the willingness of ordinary voters to speak to pollsters has waned. “When I started doing this, the idea was you could do a phone survey and get a 50% response rate,” recalls Doug Rivers of YouGov, a polling firm that partners with The Economist. Now he reckons the response rate is 1-2%.
 
-1-2%.
-
-As a result, a majority of pollsters have given up on using strictly random samples. Instead, the most common form of polling now involves self-selected panels of online survey-takers, who are paid for each survey they complete. Rather than randomness, pollsters rely on quotas of different types of respondents and post facto “weights”, which adjust a sample to make it representative of the whole population. In a recent poll of Americans by Léger, a Canadian firm, 60% of respondents were 55 or older, for example. After weights were applied, they made up only 41% of the survey
-
-—a far cry from the ideal of random sampling.
+As a result, a majority of pollsters have given up on using strictly random samples. Instead, the most common form of polling now involves self-selected panels of online survey-takers, who are paid for each survey they complete. Rather than randomness, pollsters rely on quotas of different types of respondents and post facto “weights”, which adjust a sample to make it representative of the whole population. In a recent poll of Americans by Léger, a Canadian firm, 60% of respondents were 55 or older, for example. After weights were applied, they made up only 41% of the survey —a far cry from the ideal of random sampling.
 
 Contrary to some conspiracy theories, pollsters have a strong interest in getting election surveys right. Rather than money- makers, election polls are in effect advertisements intended to persuade customers to commission research on other topics. If pollsters fumble an election, it hurts their reputation. “We always used to say political polling is 90% of the publicity and less than 1% of the revenue,” says Ben Page, a former boss of Ipsos, another polling firm.
 
@@ -1678,9 +1480,7 @@ For Democrats, this enthusiasm advantage was partly driven by black voters, espe
 
 The elections expose a particular weakness of opinion polls. “My general view is that surveys are totally crappy these days about getting non-voters,” says Mr Rivers. By their nature, those who respond to polls are more likely to be highly engaged, and more likely to vote, than those who do not. At the same time, respondents are optimistic (or dishonest) when answering questions about their likelihood to vote. Unlike demographic questions, which are fairly consistent over time and which respondents tend to answer accurately, turnout is fluid. “The typical approach would be to ask people on a scale of one to ten how likely you are to vote,” says Mr Page. “But if you get a big increase in the number of people who say they are eight, nine or ten, do you believe them or not?”
 
-Despite this weakness, the polling misses also show that pollsters are striving to improve their estimates. In Brazil polling firms re- weighted their surveys after the first round to reflect the electorate that voted for Mr Bolsonaro. This was methodologically sound, even though it led them to overstate his support in the second round. Meanwhile, American pollsters were trying to correct their errors in the election of 2024, when they underestimated
-
-Republicans (see chart 2).
+Despite this weakness, the polling misses also show that pollsters are striving to improve their estimates. In Brazil polling firms re- weighted their surveys after the first round to reflect the electorate that voted for Mr Bolsonaro. This was methodologically sound, even though it led them to overstate his support in the second round. Meanwhile, American pollsters were trying to correct their errors in the election of 2024, when they underestimated Republicans (see chart 2).
 
 The similarities in the polling misses in America and Brazil might lead some observers to predict the same skew in polling of other elections. Optimistic centrists might, for example, conclude that polarising right-wing candidates will always galvanise centre-left voters to defy the polls. Indeed, that is the hope of French centrists, who are looking warily towards next year’s presidential election. Marine Le Pen, the leader of the populist-right National Rally, leads opinion polls of the first round with around 35% of the vote, on average. She also leads most hypothetical polls of the second round. In the past two presidential elections, Emmanuel Macron, France’s centrist president, defeated Ms Le Pen soundly, with a slightly higher vote share than polls had predicted.
 
@@ -1688,17 +1488,13 @@ Who will turn out?
 
 However, the historical evidence for repeated polling errors is thin, let alone across different countries, or in presidential elections with different candidates. Indeed, the second-placed candidate in most polls is a left-wing firebrand, Jean-Luc Mélenchon, with around 17% support. He is one of the most polarising and unpopular figures in France, whereas voters have warmed to Ms Le Pen since 2022. A contest between the two is unlikely, therefore, to inspire a surge of voters determined to foil Ms Le Pen. What is more, French pollsters may have learned from their previous mistakes, or even overcorrected. Though a polling error is certainly possible, relying on one is never a good idea. (The Economist’s forecast model of the French election will be published next year.)
 
-Likewise, social democrats hope that Pedro Sánchez—a left-wing escape-artist who is prime minister of Spain—can repeat his poll- defying feat in 2023 and cling to power. That year, polls underestimated his Socialist Party (PSOE) by around three percentage points. It was just enough to cobble together a coalition of leftist and regionalist parties to stay in power. The Economist’s poll tracker for the election on November 29th shows 27% support for PSOE, just behind the centre-right People’s Party on 31%. However, since 2023 Mr Sánchez’s coalition partners have taken a tumble and the populist-right Vox has gained ground. The combined right-wing parties are polling at 50%, so should secure a majority under Spain’s electoral system. The left trails on 35%, with regional parties on 9%. There is still time for public opinion to shift, but if the polls hold, only an unusually large error would save
-
-Mr Sánchez.
+Likewise, social democrats hope that Pedro Sánchez—a left-wing escape-artist who is prime minister of Spain—can repeat his poll- defying feat in 2023 and cling to power. That year, polls underestimated his Socialist Party (PSOE) by around three percentage points. It was just enough to cobble together a coalition of leftist and regionalist parties to stay in power. The Economist’s poll tracker for the election on November 29th shows 27% support for PSOE, just behind the centre-right People’s Party on 31%. However, since 2023 Mr Sánchez’s coalition partners have taken a tumble and the populist-right Vox has gained ground. The combined right-wing parties are polling at 50%, so should secure a majority under Spain’s electoral system. The left trails on 35%, with regional parties on 9%. There is still time for public opinion to shift, but if the polls hold, only an unusually large error would save Mr Sánchez.
 
 Totem polls
 
 Next year anxious poll-watchers will no doubt hope for a polling miss that favours their preferred candidates in Poland and Italy, too. However, there is no sign that polling errors are growing, nor that their slight past skew to the left has become a bias to the right. An average absolute polling error of two points does not preclude the possibility of a big miss but, given the ever deeper potential pitfalls, is remarkably accurate. From early in the midterm campaign, the polls clearly indicated a big win for Democrats and a swing from Latinos in particular. That the polling averages foresaw the biggest blue wave in a generation, rather than two, seems forgivable.
 
-Most important, polls look better than the alternatives. In many of the most infamous polling misses, such as Britain’s vote to leave the European Union or Mr Trump’s election in 2016, the polls came closer to the final result than most pundits did. A survey of 33 British journalists before the Brexit referendum found that 32 of them expected the country to vote to remain in the EU, for example. Some vaunted alternatives, such as social-media monitoring, have never taken off. Others, such as prediction markets or AI-generated surveys, themselves depend on polling. The famous prediction- market “whale”, who made $80m betting on Mr Trump’s re- election in 2024, reportedly commissioned private polling from
-
-YouGov, for example.
+Most important, polls look better than the alternatives. In many of the most infamous polling misses, such as Britain’s vote to leave the European Union or Mr Trump’s election in 2016, the polls came closer to the final result than most pundits did. A survey of 33 British journalists before the Brexit referendum found that 32 of them expected the country to vote to remain in the EU, for example. Some vaunted alternatives, such as social-media monitoring, have never taken off. Others, such as prediction markets or AI-generated surveys, themselves depend on polling. The famous prediction- market “whale”, who made $80m betting on Mr Trump’s re- election in 2024, reportedly commissioned private polling from YouGov, for example.
 
 As good as the polls’ record is, their creators should be clear about their imperfections. For pollsters that chiefly means being transparent. Methodological notes by the Washington Post and the New York Times about the surveys they had commissioned helped contextualise their polling in this election, for example. More information about sampling and weighting can improve scrutiny, making it easier to weed out fake polls and cowboy pollsters. Publishing survey results even when they are surprising can help avoid “herding”, whereby polling is skewed by pollsters’ reluctance to go out on a limb.
 
@@ -1737,9 +1533,7 @@ If a multinational firm is now paralysed with doubt, not knowing how to balance 
 
 If carrots do not work, China has sticks to use on foreigners trying to de-risk and diversify away from dependence on its supply chains. Specific rules aim to stop foreigners building up stockpiles of critical minerals, and even govern the export of machines to process and recycle them. Some Chinese controls are currently suspended as trade talks continue with America and Europe, yet hang like a sword over negotiators.
 
-America and China would rather be feared than trusted
-
-At least China is still bashful about weaponising uncertainty. Even as it keeps countries on edge, its officials insist that their government is a rule-abiding champion of globalisation and openness, though nobody actually believes this. In contrast, Trump administration officials do not pretend that their president’s word is his bond. Unblushingly, they portray his unreliability as a sign of strength and cleverness. In this, Trump-era America resembles Russia and Iran more than it does a traditional great power.
+America and China would rather be feared than trusted At least China is still bashful about weaponising uncertainty. Even as it keeps countries on edge, its officials insist that their government is a rule-abiding champion of globalisation and openness, though nobody actually believes this. In contrast, Trump administration officials do not pretend that their president’s word is his bond. Unblushingly, they portray his unreliability as a sign of strength and cleverness. In this, Trump-era America resembles Russia and Iran more than it does a traditional great power.
 
 For the mark of a true rogue is to inspire fear, but not care about getting caught. On November 9th France blamed Iran’s Revolutionary Guard Corps for cyber-attacks that remotely turned freezers into ovens in hundreds of French supermarkets. The attacks were not subtle: traces of Persian were found in the hackers’ computer code. What logic guides Iran to spoil food in a French supermarket, without hiding its traces? Logic has nothing to do with it. In brutal times, sowing doubt is the win. ■
 
@@ -1747,15 +1541,11 @@ For the mark of a true rogue is to inspire fear, but not care about getting caug
 
 ## Jensen Huang’s recklessness leaves Nvidia with no good options
 
-His affair will bring lasting damage to the company
-
-Nov 19, 2026 11:21 AM | San Francisco
+His affair will bring lasting damage to the company Nov 19, 2026 11:21 AM | San Francisco
 
 FEW COMPANIES have looked as unassailable as Nvidia in recent years. Its whizzy chips, together with its software and networking gear, made it indispensable to the artificial-intelligence boom, affording it an outsize share of the profits from the technology. Now Jensen Huang, who co-founded the company and has led it for over three decades, has weakened Nvidia to a degree that no rival could have hoped to achieve. On November 12th, as The Economist went to press, its board was reportedly preparing to oust him.
 
-Mr Huang’s unravelling has been swift. In a short memo on November 8th he confessed to an extramarital affair, apologising to his family and his company. At the same time Nvidia’s board announced it had launched an investigation into whether he had “been the target of a foreign-intelligence effort”. The admission followed reports that he had been romantically involved with Alice Huang (no relation), a Chinese executive at Megaspeed, a
-
-Singaporean data-centre company that buys Nvidia’s chips. American officials suspect Megaspeed of smuggling banned chips into China—and believe Ms Huang to be a Chinese agent (a claim rejected by the Chinese government).
+Mr Huang’s unravelling has been swift. In a short memo on November 8th he confessed to an extramarital affair, apologising to his family and his company. At the same time Nvidia’s board announced it had launched an investigation into whether he had “been the target of a foreign-intelligence effort”. The admission followed reports that he had been romantically involved with Alice Huang (no relation), a Chinese executive at Megaspeed, a Singaporean data-centre company that buys Nvidia’s chips. American officials suspect Megaspeed of smuggling banned chips into China—and believe Ms Huang to be a Chinese agent (a claim rejected by the Chinese government).
 
 Then on November 11th The New York Times reported that Mr Huang also had an affair with an executive who reported directly to him. Nvidia’s share price, which had been down by 7% since Mr Huang’s memo, plunged by a further 9% in after-hours trading after reports his job was in jeopardy. Colette Kress, Nvidia’s finance chief, is widely tipped to step in as interim boss if he goes.
 
@@ -1763,9 +1553,7 @@ Two questions now loom large. Can Nvidia, until recently the world’s most valu
 
 It may be the affair with a subordinate that seals Mr Huang’s fate, but it was his entanglement with the Megaspeed executive that raises the most troubling questions. Since October 2022 America has barred the sales of its leading-edge chips to China. Yet Chinese firms have found ways round the ban. Some do so by renting computing power in data centres abroad. Others rely on intermediaries in South-East Asia that smuggle chips into China.
 
-Megaspeed, a “neocloud” that rents out access to AI processors, is suspected by American officials of operating across both routes. It took its current name in 2023, the year Ms Huang was listed as its managing director, and soon became one of the biggest buyers of Nvidia’s chips in South-East Asia. Culper Research, a short-seller, estimates that Speedmatrix, Megaspeed’s Malaysian subsidiary, imported $4.6bn-worth of goods between December 2024 and January 2026, most of them servers packed with Nvidia chips. As far back as September 2024 American officials began investigating
-
-Megaspeed. (The firm denies the allegations.)
+Megaspeed, a “neocloud” that rents out access to AI processors, is suspected by American officials of operating across both routes. It took its current name in 2023, the year Ms Huang was listed as its managing director, and soon became one of the biggest buyers of Nvidia’s chips in South-East Asia. Culper Research, a short-seller, estimates that Speedmatrix, Megaspeed’s Malaysian subsidiary, imported $4.6bn-worth of goods between December 2024 and January 2026, most of them servers packed with Nvidia chips. As far back as September 2024 American officials began investigating Megaspeed. (The firm denies the allegations.)
 
 None of this seemed to give Nvidia’s boss pause. He and Ms Huang were repeatedly photographed together, and his company continued to vouch for its customer. Late last year Nvidia said its own checks had found no evidence of diversion. Last month Mr Huang called his dealings with Ms Huang “completely normal and not unusual”, and insisted that Nvidia had “counted every one” of Megaspeed’s chips. In recent days Bloomberg and the New York Times have independently reported that Tim Teter, Nvidia’s general counsel, intervened last year in the Commerce Department’s investigation of Megaspeed. An Nvidia spokesperson says that the company regularly consults export-control officials to share knowledge.
 
@@ -1789,11 +1577,7 @@ Mr Goldberg also thinks that Mr Huang’s exit would “take a lot of the spirit
 
 ## A franchise revolution is stirring in China
 
-It is bringing buzzy retail brands to every corner of the country— and beyond
-
-Nov 12, 2026 02:09 PM | NANCHANG AND SHANGHAI
-
-Snow storm
+It is bringing buzzy retail brands to every corner of the country— and beyond Nov 12, 2026 02:09 PM | NANCHANG AND SHANGHAI Snow storm
 
 YANG GUOFU spent much of the 1990s running from the chengguan, a dreaded troop of goons with the authority to rough up street vendors in the name of tidier cities. At the time he was grilling squid from a cart in a north-eastern town. Since then Mr Yang has turned his business into a global restaurant franchise with more than 7,000 outlets. His company, Yangguofu, dishes up a spicy Chinese soup known as malatang. Most of its shops are in China, but it has expanded to more than 20 other countries, opening in London and Rome last year, and in Luxembourg last month, far from the reach of the chengguan.
 
@@ -1811,13 +1595,9 @@ Ferocious competition in China has been another factor. Tepid consumer demand in
 
 This model, which helps to lower prices, suits China’s reluctant spenders. Cotti, a coffee chain that has opened 18,000 shops since 2022, charges nothing upfront to its franchisees. Yangguofu asks for just 8,888 yuan to open one of its shops, and then an annual management charge of 5,000. The cost of renting the outlet, refurbishing it and stocking it with the brand’s equipment is covered by the franchisee. The main financial arrangement between Yangguofu and its restaurant operators is for the soup base that goes into its malatang, sales of which account for about 90% of the company’s revenue.
 
-The final ingredient is capital. Funding retail enterprises in China is notoriously difficult. For years the central government has frowned on retail brands raising public capital. It would rather funds be channeled into favoured industries, such as chipmaking and artificial intelligence. Since 2022 retail businesses have managed to grab less than 2% of the total equity-capital raised on mainland
+The final ingredient is capital. Funding retail enterprises in China is notoriously difficult. For years the central government has frowned on retail brands raising public capital. It would rather funds be channeled into favoured industries, such as chipmaking and artificial intelligence. Since 2022 retail businesses have managed to grab less than 2% of the total equity-capital raised on mainland Chinese bourses.
 
-Chinese bourses.
-
-China’s ascendant retail brands have instead been built on household savings. Not long ago Chinese workers poured their savings into the property market. At its peak in 2021 up to 80% of household wealth was tied up in the value of flats. But a popping of the property bubble that occurred around that time has meant fewer funds flowing to the sector. Much wealth has ended up in bank deposits, but more than ever it is going into franchise outlets, says
-
-Chen Luo of Bank of America.
+China’s ascendant retail brands have instead been built on household savings. Not long ago Chinese workers poured their savings into the property market. At its peak in 2021 up to 80% of household wealth was tied up in the value of flats. But a popping of the property bubble that occurred around that time has meant fewer funds flowing to the sector. Much wealth has ended up in bank deposits, but more than ever it is going into franchise outlets, says Chen Luo of Bank of America.
 
 Many of these franchises are going global. As of the end of last year the top 50 Chinese food- and beverage-retailers were thought to have opened at least 6,800 overseas shops cumulatively. These outlets are important because margins are often juicier outside China. Extending supply chains to other countries can be difficult, but some are trying. One Chinese hotel chain has just started shipping room modules to Europe in a bid to make its hotels there cheaper to construct and more uniform.
 
@@ -1860,9 +1640,7 @@ AI. He may yet be vindicated, if Arm’s data-centre business takes off or OpenA
 
 ## YouTube’s dominance has Hollywood running scared
 
-Studios and streamers alike are struggling to respond to its success
-
-Nov 12, 2026 02:09 PM | LOS ANGELES
+Studios and streamers alike are struggling to respond to its success Nov 12, 2026 02:09 PM | LOS ANGELES
 
 IN THE MOVIE industry, there are two competing storylines. The darker one —call it old Hollywood—prevailed on November 9th when Skydance, the newly formed combination of Paramount and Warner Bros, laid out plans to reduce its $87bn debt. Like other media giants, such as Netflix, its near future is one of attrition and job cuts, glossed over by promises of big hits to come. The other storyline—call it new Hollywood—is less well known and more upbeat. It is made on YouTube.
 
@@ -1910,9 +1688,7 @@ The pattern is reflected at Mattel. On November 5th it reported that sales of Ho
 
 It will fall to Mattel’s new leadership to bring back the joy. Roger Lynch, who took over as its boss last month, previously ran Condé Nast, publisher of Vogue. Before that, he was in charge of Pandora, a music-streaming service. On his first earnings call he said that what drew him to Mattel was what had drawn him to Condé Nast: its intellectual property (IP). UBS reckons Mattel’s stable of names is worth $8.7bn, nearly double its current market value. They could form the basis of lucrative films, video games and live experiences.
 
-To date, Mattel has struggled to make use of this treasure trove. “Barbie”, the top-grossing film of 2023, boosted operating profit by around $100m (or 15%) that year. But the uplift in doll sales was short-lived. “It was more about ladies dressing up in pink and showing up at the movies,” says Jaime Katz of Morningstar, a research firm. Mattel’s latest films, “Masters of the Universe” and
-
-“Matchbox: The Movie”, have been flops.
+To date, Mattel has struggled to make use of this treasure trove. “Barbie”, the top-grossing film of 2023, boosted operating profit by around $100m (or 15%) that year. But the uplift in doll sales was short-lived. “It was more about ladies dressing up in pink and showing up at the movies,” says Jaime Katz of Morningstar, a research firm. Mattel’s latest films, “Masters of the Universe” and “Matchbox: The Movie”, have been flops.
 
 Video games have also been a disappointment. In 2018 Mattel set up a mobile-gaming studio in collaboration with NetEase, a Chinese gaming giant; this year it acquired its partner’s 50% stake in the venture. But releases such as UNO! Mobile, based on the card game, have been better at attracting eyeballs than generating money. Because mobile games are cheap to make—more so now with the rise of artificial intelligence—competition is fierce.
 
@@ -1947,9 +1723,7 @@ Lawmakers are getting ahead of themselves
 
 ONE OF THE great promises of artificial intelligence is personalisation. The ability to crunch vast amounts of data and generate tailored content at scale raises all sorts of possibilities: individualised lesson plans for pupils in a classroom, treatments geared to the needs of specific patients, financial advice for a person rather than a persona. But in one area in particular, personalisation looks poisonous.
 
-Legislators in America and beyond are queuing up against personalised pricing, the idea of charging people different prices for the same product based on what firms know about them personally. The states of Maryland, Connecticut and New Jersey have all passed laws this year restricting the practice. New York already requires the use of personalised pricing to be disclosed; a more draconian law is awaiting the signature of Kathy Hochul, the state’s governor. On October 28th the Federal Trade Commission ordered some of the country’s best-known firms, including Delta, Uber and Walmart, to hand over information as part of an investigation into personalised pricing. Regulators across the
-
-Atlantic are also swarming around the topic.
+Legislators in America and beyond are queuing up against personalised pricing, the idea of charging people different prices for the same product based on what firms know about them personally. The states of Maryland, Connecticut and New Jersey have all passed laws this year restricting the practice. New York already requires the use of personalised pricing to be disclosed; a more draconian law is awaiting the signature of Kathy Hochul, the state’s governor. On October 28th the Federal Trade Commission ordered some of the country’s best-known firms, including Delta, Uber and Walmart, to hand over information as part of an investigation into personalised pricing. Regulators across the Atlantic are also swarming around the topic.
 
 This is both unsurprising and misguided. It is unsurprising because the public hates the idea. Dynamic pricing, the practice of varying the price of things like airline seats or ride-hailing fares over time in response to demand, is controversial enough. Personalised pricing, which means you might pay more than someone else who is buying an identical product at the same time, sounds even more galling. When people are asked how they feel about this possibility, they give it a big thumbs-down. Given the march of AI and widespread concerns over “affordability”, it’s no great shock that policymakers are rushing to curtail the practice.
 
@@ -1957,9 +1731,7 @@ That doesn’t make them right to do so. In the proper circumstances, personalis
 
 Personalised pricing would make products cheaper for some. In a paper published in 2022, Jean-Pierre Dubé and Sanjog Misra of the University of Chicago conducted an experiment with ZipRecruiter, a jobs marketplace, to see how differential pricing plays out. They found that adjusting prices based on employers’ willingness to pay yielded both higher profits overall for ZipRecruiter and lower prices for a majority of its subscribers. In June Colorado’s governor, Jared Polis, vetoed a state law on personalised pricing for fear that it would make life less affordable for most consumers.
 
-Competition increases the likelihood that consumers would be better off in a world of individualised pricing. In an earlier paper,
-
-Mr Dubé and his colleagues looked at what happened when two Chinese cinemas started to offer discounts to consumers based on their smartphone location data. Each chain had an incentive to offer deeper discounts when people were closer to a rival chain, encouraging the other to respond with defensive price cuts of their own.
+Competition increases the likelihood that consumers would be better off in a world of individualised pricing. In an earlier paper, Mr Dubé and his colleagues looked at what happened when two Chinese cinemas started to offer discounts to consumers based on their smartphone location data. Each chain had an incentive to offer deeper discounts when people were closer to a rival chain, encouraging the other to respond with defensive price cuts of their own.
 
 There are good reasons to worry about personalised pricing. Without robust privacy rules, firms will be tempted to use consumers’ personal data without their consent. There is a real benefit to having reference prices; if every price were tailored to individuals, customers might never be sure whether they were getting a good deal. But these concerns, combined with consumers’ instinctive aversion to the idea, is also reason to think that lots of firms will tread carefully.
 
@@ -1975,9 +1747,7 @@ A journey through the annals of corporate crises
 
 Editor’s note (November 12th 2026): This article has been updated to take account of Jensen Huang’s resignation.
 
-IN THE GOSSIP columns it is the story of a steamy affair between an American billionaire who wears a leather jacket and a younger woman who allegedly works for Chinese intelligence. On Wall Street it illustrates a three-fold concentration risk: the danger of a stock market which depends on one technology, which depends on one firm, which depends on one man. In Washington they talk of a rotten Commerce Department, the closeness of President Donald Trump to tech bosses, and divisions in the Republican Party over China. “Two clichés make us laugh. A hundred clichés move us,” wrote Umberto Eco of the film “Casablanca”. And so it is with the
-
-Jensen Huang affair: not one scandal, but many.
+IN THE GOSSIP columns it is the story of a steamy affair between an American billionaire who wears a leather jacket and a younger woman who allegedly works for Chinese intelligence. On Wall Street it illustrates a three-fold concentration risk: the danger of a stock market which depends on one technology, which depends on one firm, which depends on one man. In Washington they talk of a rotten Commerce Department, the closeness of President Donald Trump to tech bosses, and divisions in the Republican Party over China. “Two clichés make us laugh. A hundred clichés move us,” wrote Umberto Eco of the film “Casablanca”. And so it is with the Jensen Huang affair: not one scandal, but many.
 
 The annals of corporate crisis contain nothing like it. Chief executives frequently face trouble in the boardroom over something that has happened in the bedroom. Every few years some more serious crisis fundamentally changes how the world views an important firm. These things do not happen simultaneously. John Browne was the oil industry’s “sun king”. In 2007 the BP boss resigned after telling a “white lie” in court about a relationship: a mark on the man, but not so much his firm. Conversely, there was not one individual to blame for, and nothing titillating about, BP’s oil spill in the Gulf of Mexico three years later. Rupert Murdoch’s media empire has been shaped by his five marriages and four divorces. But Wendi Deng, his wife at the time, never hacked phones for the News of the World.
 
@@ -1985,11 +1755,7 @@ After the crisis comes the crisis response. This means a press release which att
 
 Bad news often begets more bad news. Reports then emerged that Mr Huang may also have slept with a subordinate and on November 12th Nvidia announced that Mr Huang had resigned from the firm. He went quicker than most. Volkswagen’s boss resigned within a week after its emissions-rigging scandal in 2015. The boss of Wells Fargo lasted a month after the bank was fined for opening thousands of fake accounts in 2016. Boeing’s boss stuck around for a year after a 737 MAX crashed in 2018.
 
-The worst crises linger. Boeing’s next boss was felled by the same issue. The very worst become lengthy trials. In the early 2000s
-
-Roland Dumas, a French government minister, was tried (and eventually acquitted) over his girlfriend’s lobbying for a state- owned oil firm. Some end up immortalised in salacious books. The same girlfriend recounted the affair in a tell-all entitled “The
-
-Whore of the Republic”.
+The worst crises linger. Boeing’s next boss was felled by the same issue. The very worst become lengthy trials. In the early 2000s Roland Dumas, a French government minister, was tried (and eventually acquitted) over his girlfriend’s lobbying for a state- owned oil firm. Some end up immortalised in salacious books. The same girlfriend recounted the affair in a tell-all entitled “The Whore of the Republic”.
 
 Mr Huang’s Chinese affair could go down as the most expensive shag in history. Nvidia is worth perhaps $500bn less than it was at the end of last week, which ranks this among the most costly corporate crises of all time. (The sum is greater still when you consider that the rest of the market is up.) The ultimate financial cost depends on two hard questions. How much was the influence wielded by Mr Huang in the White House actually worth? And can Colette Kress, the chief financial officer who Nvidia’s board said will run the company until a permanent successor is found, maintain the carefully balanced financial deals that Mr Huang assembled? Both matter not only for the chipmaker’s shareholders, but all of Silicon Valley. Mr Huang was the industry’s most vocal lobbyist and its keenest financial backer.
 
@@ -2007,9 +1773,7 @@ The best precedent for the Huang affair has nothing to do with Silicon Valley, a
 
 Across the rich world, the geriatric share of income and wealth is ebbing
 
-THE RIOTS in France gave another airing to a familiar grievance: that baby-boomers have cornered the market. After cushy careers, the gripe goes, people born between the mid-1940s and mid-1960s own all the best houses and most of the stock market, while receiving generous pensions to boot. Politicians, knowing that these oldies vote in large numbers, fall over themselves to hand them goodies. Younger adults are stuck with expensive housing, insecure work and a crumbling education system. In June Samuel Moyn of Yale University published a tome on the scourge, titled
-
-“Gerontocracy in America”.
+THE RIOTS in France gave another airing to a familiar grievance: that baby-boomers have cornered the market. After cushy careers, the gripe goes, people born between the mid-1940s and mid-1960s own all the best houses and most of the stock market, while receiving generous pensions to boot. Politicians, knowing that these oldies vote in large numbers, fall over themselves to hand them goodies. Younger adults are stuck with expensive housing, insecure work and a crumbling education system. In June Samuel Moyn of Yale University published a tome on the scourge, titled “Gerontocracy in America”.
 
 Mr Moyn’s book and the sentiment it reflects may, however, be out of date. A range of data analysed by The Economist suggests that the world has passed peak boomer. Elderly incomes are falling relative to those of working-age people, the young are accumulating more wealth and governments are introducing more policies that benefit the stripling. The unwinding of boomer communism, as the phenomenon is less charitably described, is a ray of hope for indebted governments, which cannot afford to continue to lavish perks on an ageing population. It also suggests that Western political systems are less ossified than commonly assumed.
 
@@ -2093,9 +1857,7 @@ economics/2026/11/12/italys-proposed-exit-tax-causes-ructions
 
 ## Where to find the anti-AI trade
 
-The worse chipmakers do, the better Indian equities perform
-
-Nov 12, 2026 02:09 PM | MUMBAI
+The worse chipmakers do, the better Indian equities perform Nov 12, 2026 02:09 PM | MUMBAI
 
 MOST OF THE world’s traders were still enjoying a weekend break on Sunday November 8th after a rough few days in the markets— except those in Mumbai, India’s financial capital. Its two big bourses opened for a 70-minute special session to mark Diwali, the festival of lights, and to welcome Lakshmi, the goddess of wealth. Trades made during this so-called Muhurat session are meant to be particularly auspicious. Investors are supposed to make long-term purchases: buying gold and silver is common as are conviction bets for the sake of the grandchildren.
 
@@ -2120,11 +1882,7 @@ economics/2026/11/12/where-to-find-the-anti-ai-trade
 
 ## The future of Trumponomics: compromise or failure
 
-How the art of the deal may yet prevail over the art of denial
-
-Nov 12, 2026 05:45 PM | WASHINGTON, DC
-
-All hat and no majority
+How the art of the deal may yet prevail over the art of denial Nov 12, 2026 05:45 PM | WASHINGTON, DC All hat and no majority
 
 DONALD TRUMP has a knack for fitting his politics into four letters. His supporters relish wearing red baseball caps emblazoned with
 
@@ -2132,21 +1890,15 @@ MAGA. After his party got thumped in the midterm elections, he posted a picture 
 
 A sign of things to come? Perhaps. With Democrats set to control both chambers of Congress starting in January, gridlock may seem inevitable. Yet Mr Trump would not be himself if he did not also expect to make deals. “After a couple of months of vetoes, they’ll call,” he predicted of Democrats. “And we’ll work together.”
 
-Such bipartisan bargaining would certainly be a departure from the first two years of the president’s second term. With Republicans controlling the House of Representatives and the Senate, Mr Trump passed a sweeping tax-and-spending law that disproportionately benefited the rich and swelled projected deficits. Much else, from his massive tariffs to mass deportations, was enacted through presidential powers that he continues to hold. What, then, will
+Such bipartisan bargaining would certainly be a departure from the first two years of the president’s second term. With Republicans controlling the House of Representatives and the Senate, Mr Trump passed a sweeping tax-and-spending law that disproportionately benefited the rich and swelled projected deficits. Much else, from his massive tariffs to mass deportations, was enacted through presidential powers that he continues to hold. What, then, will Trumponomics look like in its remaining years?
 
-Trumponomics look like in its remaining years?
-
-On fiscal policy, two looming deadlines may provide opportunities for negotiation. The first concerns government funding. It expires on December 11th, a month before members of Congress are sworn in, but a temporary extension could leave the next budget deal to the new Democrat-controlled legislature. The second deadline, to raise the debt ceiling, could provide even greater leverage for Democrats later next year, when failure to reach an agreement would risk a default. Mr Trump struck deals with Democrats on both issues in his first term, at times siding with them against
-
-Republican congressional leaders.
+On fiscal policy, two looming deadlines may provide opportunities for negotiation. The first concerns government funding. It expires on December 11th, a month before members of Congress are sworn in, but a temporary extension could leave the next budget deal to the new Democrat-controlled legislature. The second deadline, to raise the debt ceiling, could provide even greater leverage for Democrats later next year, when failure to reach an agreement would risk a default. Mr Trump struck deals with Democrats on both issues in his first term, at times siding with them against Republican congressional leaders.
 
 Any fiscal bargain could prove expensive. Mr Trump wants much more money for the armed forces. His budget for 2027 proposed a rise of roughly 40% in defence spending, although the full request is highly unlikely to be met. Democrats, meanwhile, want to restore tax breaks for health care that expired at the end of 2025 and otherwise ease financial burdens on households. Hakeem Jeffries, their leader in the House, has prioritised expanding the child tax credit and earned-income tax credit, a top-up for low earners.
 
 In the old guns-versus-butter debate, America’s usual answer is to “spend more on both”, observes Rohit Kumar, who served Mitch McConnell, a Republican former Senate majority leader, as deputy chief of staff and is now at PwC, a consultancy. For every additional dollar the Pentagon receives, he reckons, Democrats could demand a matching increase for domestic programmes.
 
-All of this would add to the deficit. Allianz Research, an arm of an insurance company, expects a fiscal loosening of about 0.2% of GDP in 2027. Additional demands could include delays to planned cuts in Medicaid (health care for the poor) and food stamps. How much red ink this adds will depend partly on offsetting budget tweaks elsewhere. Democrats could try to restrict tax breaks for data- centre investment or impose a new levy on the AI industry, suggests
-
-Mr Kumar.
+All of this would add to the deficit. Allianz Research, an arm of an insurance company, expects a fiscal loosening of about 0.2% of GDP in 2027. Additional demands could include delays to planned cuts in Medicaid (health care for the poor) and food stamps. How much red ink this adds will depend partly on offsetting budget tweaks elsewhere. Democrats could try to restrict tax breaks for data- centre investment or impose a new levy on the AI industry, suggests Mr Kumar.
 
 Compromise may also shape Mr Trump’s ambitions for America’s artificial-intelligence boom. In the past two years Mr Trump has championed data centres, taking a “let it rip” approach to regulation. But Democrats prevailed in races for the governorship in Georgia, Ohio, Texas and elsewhere promising pauses or other limits on new construction. Incoming governors who back such measures won in states that account for 41% of planned data-centre capacity, according to Cleanview, a research firm. It would be wrong, though, to conclude that these governors want permanent bans on data centres. Most merely want their operators to pay more for electricity, notes Gabe Horwitz of Third Way, a centre-left think-tank.
 
@@ -2158,9 +1910,7 @@ Mr Trump’s room for manoeuvre may narrow in other ways, too. In the past he ha
 
 Mr Trump’s willingness to compromise is, of course, far from certain. Only hours after his CBS interview he appointed Stephen Miller, an architect of the “tough” deportation campaign, as White House chief of staff. The appointment of a hardliner may have been meant to put paid to the popular notion that “Trump always chickens out” in the end.
 
-Still, with Democrats controlling Congress, bargaining may offer the best route to advancing Mr Trump’s remaining economic agenda. When it comes to confrontation with triumphant
-
-Democrats, TACO may prevail over VETO. ■
+Still, with Democrats controlling Congress, bargaining may offer the best route to advancing Mr Trump’s remaining economic agenda. When it comes to confrontation with triumphant Democrats, TACO may prevail over VETO. ■
 
 ![](articles/attachments/2026-11-14_the-future-of-trumponomics-compromise-or-failure-p272-1.png)
 
@@ -2176,7 +1926,9 @@ One category, multi-strategy funds, has more to ponder than most. Whereas a typi
 
 Multi-strategy funds were pioneered by such luminaries as Ken Griffin of Citadel and Izzy Englander of Millennium. Others have enjoyed remarkable success, too. PivotalPath, a research firm, estimates that just ten large ones control gross assets worth $2.2trn. But in recent years their rise has levelled off—and in recent weeks the tight risk policies have begun to pinch. Many force managers to start unwinding positions when losses exceed only 5%. Lose more than 7.5%, and a pod may be shut down. With leverage, even small movements are enough to derail trades.
 
-October’s movements were more than enough to force liquidations. By November 9th, when investors had cooled on the financial instruments enabling the buildout of data centres by giant technology companies from Nvidia to Meta, 32% of hedge funds’ books were exposed to AI, down from 47% in June.
+October’s movements were more than enough to force liquidations. By November 9th, when investors had cooled on the financial instruments enabling the buildout of data centres by giant technology companies from Nvidia to Meta, 32% of hedge funds’
+
+books were exposed to AI, down from 47% in June.
 
 Managers became timid. Funds, which borrow from markets as well as using their investors’ cash, reduced their net leverage by eight percentage points in the week to November 6th, reports Morgan Stanley, another bank. This may reflect more than caution:
 
@@ -2196,17 +1948,11 @@ A new history of confiscation sheds light on modern economic warfare
 
 AS A QUAKER, A. Mitchell Palmer did not relish conflict. In 1913 the American congressman turned down an offer to serve as secretary of war. But conflict in Europe challenged his pacifism. Six months after America joined the fight against Germany and Austria- Hungary in 1917, Palmer was appointed Alien Property Custodian. The job put him at the forefront of the economic battle against the two aggressors. Tasked with seizing enemy-owned assets across the American economy, his office hoovered up factories, stocks, buildings, patents and more. Soon it began auctioning these to raise money for the war effort. By 1918 Palmer was helping to finance the fighting with the enemies’ own wealth. Germany began the war as the world’s third-biggest foreign investor, after Britain and France. By the time the guns fell silent, more than half of its foreign assets had been confiscated.
 
-The story of Germany’s expropriation is an important episode in “The Age of Confiscation”, an insightful new book by Nicholas
+The story of Germany’s expropriation is an important episode in “The Age of Confiscation”, an insightful new book by Nicholas Mulder of Cornell University. Armies have often financed themselves by looting their enemies. But because so many German-owned assets were located in Allied jurisdictions, many of them could be taken with little more than a pen stroke. As Mr Mulder writes, Germany was the first country in the 20th century to have its assets expropriated on every continent.
 
-Mulder of Cornell University. Armies have often financed themselves by looting their enemies. But because so many German-owned assets were located in Allied jurisdictions, many of them could be taken with little more than a pen stroke. As Mr Mulder writes, Germany was the first country in the 20th century to have its assets expropriated on every continent.
+Today the West’s enemy is Russia. After its full-scale invasion of Ukraine in February 2022, Western governments moved quickly. By 2023 they had blocked some $60bn in Russian oligarchs’ assets, from villas in Saint-Tropez to yachts in the Caribbean, and frozen some $300bn-worth of Russian central-bank reserves held in the West (mostly at Euroclear, a Belgian depository).
 
-Today the West’s enemy is Russia. After its full-scale invasion of Ukraine in February 2022, Western governments moved quickly. By 2023 they had blocked some $60bn in Russian oligarchs’ assets, from villas in Saint-Tropez to yachts in the Caribbean, and frozen some $300bn-worth of Russian central-bank reserves held in the
-
-West (mostly at Euroclear, a Belgian depository).
-
-Yet Western leaders have remained divided over what to do with these assets. Some of the bling and boats were auctioned and in 2024 Ukraine’s allies agreed to use the interest earnings on Russia’s reserves to extend a $50bn loan to Ukraine. But Belgium complained that confiscation of the Euroclear reserves could leave it liable for damages equal to a third of its GDP. Others worried about the risk to Europe’s reputation as a bastion of strong property rights, which could make the continent less attractive as an investment destination. Christine Lagarde, the head of the European Central Bank, warned that seizing Russia’s assets would
-
-“start breaking the international legal order”.
+Yet Western leaders have remained divided over what to do with these assets. Some of the bling and boats were auctioned and in 2024 Ukraine’s allies agreed to use the interest earnings on Russia’s reserves to extend a $50bn loan to Ukraine. But Belgium complained that confiscation of the Euroclear reserves could leave it liable for damages equal to a third of its GDP. Others worried about the risk to Europe’s reputation as a bastion of strong property rights, which could make the continent less attractive as an investment destination. Christine Lagarde, the head of the European Central Bank, warned that seizing Russia’s assets would “start breaking the international legal order”.
 
 As Mr Mulder explains, such debates have a long history. For centuries governments’ confiscatory capabilities developed hand- in-hand with property rights. Once states grew strong enough to protect claims to property, they also took powers to abrogate them. When Hugo Grotius, a 17th-century Dutch jurist, argued that all societies were formed to protect property rights, he was careful to create an exception. Sovereign rulers, he wrote, maintain the right of “eminent domain”, allowing them to seize private property for the public good. The idea caught on. Grotius’s theory was adopted by the Founding Fathers in America and by Napoleon in post- revolutionary France.
 
@@ -2214,9 +1960,7 @@ Because property rights tend to support economic growth, observers have often un
 
 Things get especially messy in times of war. In America Palmer seized not just factories and businesses from rich Germans in New York, but also the possessions of poor immigrants. Thousands of American women who had married German and Austro-Hungarian men also lost their property. Britain pursued a similar campaign against enemy-owned businesses across the empire. But it also forced British investors to sell the British state American securities, which it needed as collateral for loans from America. It bought them supposedly at market prices but paid the investors in sovereign bonds rather than cash.
 
-Confiscation is also contagious. Europe’s embrace of it during both world wars was carefully studied by the leaders of the continent’s former colonies. During the 1950s a wave of nationalisations spread across the Middle East and Asia. In 1956 Gamal Abdel Nasser, Egypt’s president, snatched the Suez Canal from the British and French. Law 285, which initiated that seminal expropriation, was modelled on the Trading with the Enemy Acts that Britain and
-
-America had used during the first world war.
+Confiscation is also contagious. Europe’s embrace of it during both world wars was carefully studied by the leaders of the continent’s former colonies. During the 1950s a wave of nationalisations spread across the Middle East and Asia. In 1956 Gamal Abdel Nasser, Egypt’s president, snatched the Suez Canal from the British and French. Law 285, which initiated that seminal expropriation, was modelled on the Trading with the Enemy Acts that Britain and America had used during the first world war.
 
 Ready, aim, take
 
@@ -2262,9 +2006,7 @@ https://www.economist.com/science-and- understand-endometriosis technology/2026/
 
 ## The blood-brain barrier may contribute to cognitive function
 
-Studies in mice suggest it is more sophisticated than once thought
-
-Sorry, your molecule’s not on the list
+Studies in mice suggest it is more sophisticated than once thought Sorry, your molecule’s not on the list
 
 AS THE COMMAND centre of the human body, the brain requires the best protection biology can supply. The hard, bony casing of the skull helps to shield the organ from threats outside the body. But dangers lie within, too. Blood can contain toxins and pathogens which would wreak havoc in the brain’s delicate environment. Keeping such vandals out is the job of the blood-brain barrier, a tightly packed network of cells coating the interior surfaces of blood vessels leading to the brain.
 
@@ -2280,9 +2022,7 @@ The surprises did not stop there. “We thought [the proteins] would cross and t
 
 In cells kept alive outside the mice’s bodies, the researchers found that APOA1 helped the astrocytes deliver molecules of cholesterol to the neurons, which use the stuff to build and maintain connections between one another. APOA1, which is produced primarily in the liver, thus appeared to support a crucial neural process.
 
-APOA1 also engaged with a gene whose reduced function has been linked to the risk of Alzheimer’s disease. When the team applied their protein-tagging technique to mice with an early-stage Alzheimer’s-like condition, they found that less APOA1 got through the blood-brain barrier. Conversely, when the researchers engineered the mice’s livers to produce extra APOA1, they saw a corresponding rise in the protein’s levels in the brain. The number of neuronal connections in treated mice increased, and their performance on movement and memory tests improved. “If validated in humans, this work could open an entirely new therapeutic field,” says Egle Solito, an immunobiologist at Queen
-
-Mary University of London.
+APOA1 also engaged with a gene whose reduced function has been linked to the risk of Alzheimer’s disease. When the team applied their protein-tagging technique to mice with an early-stage Alzheimer’s-like condition, they found that less APOA1 got through the blood-brain barrier. Conversely, when the researchers engineered the mice’s livers to produce extra APOA1, they saw a corresponding rise in the protein’s levels in the brain. The number of neuronal connections in treated mice increased, and their performance on movement and memory tests improved. “If validated in humans, this work could open an entirely new therapeutic field,” says Egle Solito, an immunobiologist at Queen Mary University of London.
 
 The blood-brain barrier’s connection to Alzheimer’s is not new. It has long been known that a weakened barrier, accompanied by a leak of harmful proteins into the brain, is an early sign of the disease. But Dr Yang’s findings suggest that it is not only the barrier’s erosion that may be harmful but also its failure, while still intact, to supply protective proteins to the brain. He reckons many more surprises await. ■
 
@@ -2292,9 +2032,7 @@ https://www.economist.com/science-and- to-cognitive-function technology/2026/11/
 
 ## AI has proved that a theory underpinning fundamental physics is trustworthy
 
-The key insights appear to have come from human physicists
-
-Yes, that looks about right
+The key insights appear to have come from human physicists Yes, that looks about right
 
 ON OCTOBER 26TH OpenAI, an artificial-intelligence lab, announced that one of its unreleased models had taken a significant step towards solving one of the open Millennium Prize problems, some of the biggest challenges in maths. Known as the Yang-Mills existence and mass gap problem, it is closely related to models of the subatomic world routinely used by quantum physicists. Those eager to see the proof have had to wait while a committee of five external physicists assessed its validity. On November 10th they declared themselves satisfied.
 
@@ -2360,15 +2098,11 @@ Hang in there. ■
 
 ## Plague, gruel and bad teeth: why do people idealise the olden days?
 
-A rip-roaring rebuttal of the idea that progress is a myth
-
-The Grim Old Days: An Introduction to the Preindustrial Past. By Chelsea Follett. Cato Institute; 536 pages; $25.95
+A rip-roaring rebuttal of the idea that progress is a myth The Grim Old Days: An Introduction to the Preindustrial Past. By Chelsea Follett. Cato Institute; 536 pages; $25.95
 
 MANY PEOPLE yearn for the good old days. In a global Ipsos poll, respondents given a choice of being born half a century ago or now picked the past by nearly two to one. A startling number think even the distant past was not so bad: in a YouGov poll, 40% of Britons were unsure that life was worse in the 1600s. Anti-capitalists on social media grouch that workers in Amazon warehouses are more oppressed than feudal farm labourers. “You have less free time than a medieval peasant,” and this is “frankly outrageous”, complained one on X.
 
-P.J. O’Rourke, an American satirist, once offered a one-word rebuttal of paeans to the pre-industrial past: “dentistry”. Chelsea Follett, a scholar at the Cato Institute, a free-market think-tank in Washington, expands on this incisive quip. The poor in pre-modern
-
-Europe ate cheap bread made by crooked bakers with grit, chalk, animal bones and other tooth-chipping hazards. The rich had sugar but no toothpaste. Queen Elizabeth I lost so many teeth that she stuffed her mouth with fine cloth to stop her cheeks from sagging.
+P.J. O’Rourke, an American satirist, once offered a one-word rebuttal of paeans to the pre-industrial past: “dentistry”. Chelsea Follett, a scholar at the Cato Institute, a free-market think-tank in Washington, expands on this incisive quip. The poor in pre-modern Europe ate cheap bread made by crooked bakers with grit, chalk, animal bones and other tooth-chipping hazards. The rich had sugar but no toothpaste. Queen Elizabeth I lost so many teeth that she stuffed her mouth with fine cloth to stop her cheeks from sagging.
 
 The ones that remained were famously black.
 
@@ -2406,11 +2140,7 @@ Sorry.
 
 ## The curious case of the surgeon who inspired Sherlock Holmes
 
-Joseph Bell, Arthur Conan Doyle’s professor, had an extraordinary gift for deduction
-
-Mystery man
-
-Sleuth-Hound: The Case of the Real Sherlock Holmes. By Lindsey Fitzharris. Farrar, Straus and Giroux; 320 pages; $30.
+Joseph Bell, Arthur Conan Doyle’s professor, had an extraordinary gift for deduction Mystery man Sleuth-Hound: The Case of the Real Sherlock Holmes. By Lindsey Fitzharris. Farrar, Straus and Giroux; 320 pages; $30.
 
 Allen Lane; £25
 
@@ -2422,9 +2152,7 @@ Bell was preternaturally observant, able to glean information about patients bef
 
 Henry Duncan Littlejohn, Edinburgh’s police surgeon, called on Bell for help with criminal investigations. Together, they performed painstakingly detailed post-mortem examinations. Scientific experiments were conducted. To prove a man was murdered and had not accidentally discharged his gun into the back of his own head, for instance, shotguns were fired at human cadavers at various distances and with different types of powder and shot.
 
-So when Doyle decided to give detective fiction a go, at the age of 27, he based his protagonist on his old professor. He created an investigator who did not rely on chance or the blunders of criminals —such coincidences were an annoying trope of the genre, he thought—but one who succeeded with “the science of deduction and analysis”. Bell had shown that major clues could be found in seemingly minor details. “By scrutinising a scratch on a desk, a trace of cigar ash, or the guttering of a tallow candle, Holmes—and Bell—could build a case from what seemed like trivialities,” Ms
-
-Fitzharris writes. “Their genius lay not in knowing everything, but in noticing what others overlooked and uncovering its meaning.”
+So when Doyle decided to give detective fiction a go, at the age of 27, he based his protagonist on his old professor. He created an investigator who did not rely on chance or the blunders of criminals —such coincidences were an annoying trope of the genre, he thought—but one who succeeded with “the science of deduction and analysis”. Bell had shown that major clues could be found in seemingly minor details. “By scrutinising a scratch on a desk, a trace of cigar ash, or the guttering of a tallow candle, Holmes—and Bell—could build a case from what seemed like trivialities,” Ms Fitzharris writes. “Their genius lay not in knowing everything, but in noticing what others overlooked and uncovering its meaning.”
 
 “Sleuth-Hound” will fascinate anyone interested in literary or medical history, forensics or true crime. (Though you need a strong stomach to read about some of the cases Bell and Littlejohn worked on.) It reveals something essential about the nature of the creative process, too. Like so many writers of fiction, Doyle drew on real people and events, but he transmuted them into something new. He took Bell, Littlejohn and not one but two Dr Watsons, using them as the bones on which to put the flesh of his stories. He gave Holmes flaws and idiosyncrasies all his own: an Inverness cape, ear-flapped cap and magnifying glass (not to mention a cocaine habit). It is the combination of these traits and influences that makes for one of the world’s most enduring characters.
 
@@ -2436,9 +2164,7 @@ Doyle dedicated an edition of the collected Holmes stories to Bell —and the as
 
 Why Sylvester Stallone’s boxing parable is about more than the violent sport
 
-THE CAR starts flying over halfway through “Chitty Chitty Bang misremembered, reduced to striking moments or motifs. Such has been the fate of “Rocky”, released 50 years ago in November 1976. Sylvester Stallone’s knockout hit is not, in fact, a punchy fantasy about a fighter realising his dream. It is a great American movie because it honours dreams like Rocky’s yet sees that they can be
-
-Bang”. “Jaws” is very funny. Classic films are often chimerical.
+THE CAR starts flying over halfway through “Chitty Chitty Bang misremembered, reduced to striking moments or motifs. Such has been the fate of “Rocky”, released 50 years ago in November 1976. Sylvester Stallone’s knockout hit is not, in fact, a punchy fantasy about a fighter realising his dream. It is a great American movie because it honours dreams like Rocky’s yet sees that they can be Bang”. “Jaws” is very funny. Classic films are often chimerical.
 
 Half a century has shrouded “Rocky” in myth. Among film fans, the legend of how it was made has blurred with its plot. This fable is retold for the anniversary in “The Steps”, Mr Stallone’s moving new memoir, and the warm tribute film “I Play Rocky”, out now, in which Anthony Ippolito plays the star in the 1970s. In his book Mr Stallone evokes his dismal upbringing, his knock-backs as a young actor in New York and his gruelling day jobs: cutting fish in a deli, cleaning out lion cages at the zoo and as an usher in a cinema. He taped the dialogue to study in his flophouse room.
 
@@ -2466,9 +2192,7 @@ A fairy tale that knows it’s a fairy tale, “Rocky” isn’t as good as you 
 
 ## Why small dogs are so easy to love—and hate
 
-Petite pups were the first modern pets, a new book argues
-
-Enchanted or appawlled?
+Petite pups were the first modern pets, a new book argues Enchanted or appawlled?
 
 Yap! By Stephanie Howard-Smith. Ballantine Books; 288 pages;
 
@@ -2482,23 +2206,17 @@ In ancient Greece and Rome, white pomeranian-like dogs were popular. The Romans 
 
 The author finds small dogs in the corners of history. When Mary Queen of Scots approached the executioner’s block in 1587, she was accompanied by a “little dogg”, which hid beneath her skirts. (A witness said that it would not leave and lay soaked in her blood between her body and severed head.) King Henri III of France carried his favourite pups in a basket around his neck; one barked and snapped when he was visited by the young friar who fatally stabbed him in 1589. Man’s best friends have travelled to unusual places. General Charles Lee took his pomeranian to the front lines of the American revolutionary war. British troops stole a pekingese from the Summer Palace in Beijing during the second opium war, naming it “Looty” and giving it to Queen Victoria.
 
-Yet small dogs were not always seen as prized companions. “Yap!” shows how they have long been condemned as “useless” distractions. Lapdogs, pampered by royals, were symbols of excess and female frivolity. The careless, canine-obsessed mother became a stock character in 18th- and 19th-century novels. Take Jane Austen’s “Mansfield Park”: the indolent Lady Bertram thinks
-
-“more of her pug than her children”.
+Yet small dogs were not always seen as prized companions. “Yap!” shows how they have long been condemned as “useless” distractions. Lapdogs, pampered by royals, were symbols of excess and female frivolity. The careless, canine-obsessed mother became a stock character in 18th- and 19th-century novels. Take Jane Austen’s “Mansfield Park”: the indolent Lady Bertram thinks “more of her pug than her children”.
 
 Breeds have fallen in and out of fashion, from 18th-century “pugmania” to the poodle boom of the 1950s. Today pocket-size pooches are more popular than ever: in America, the number of small dogs has doubled since 1999. The French bulldog replaced the larger Labrador retriever as the country’s top dog in 2022.
 
-Dogs are more doted on than before, too. Americans are expected to spend $165bn on their pets this year, forking out for treats and accessories. Today you can put your small dog in a handbag or push it around in a pram. More Gen Z say they will own a pet than have a child, according to recent research by Ipsos, a pollster. Lady
-
-Bertram would probably approve. ■
+Dogs are more doted on than before, too. Americans are expected to spend $165bn on their pets this year, forking out for treats and accessories. Today you can put your small dog in a handbag or push it around in a pram. More Gen Z say they will own a pet than have a child, according to recent research by Ipsos, a pollster. Lady Bertram would probably approve. ■
 
 ![](articles/attachments/2026-11-14_why-small-dogs-are-so-easy-to-love-and-hate-p313-1.png)
 
 ## How X-rated content shaped the internet
 
-A peep under the covers of the online porn industry
-
-Guilty Pleasure: The Pornification of the Internet, the Economy, and Everything Else. Farrar, Straus and Giroux; 288 pages; $29. Allen Lane; £25
+A peep under the covers of the online porn industry Guilty Pleasure: The Pornification of the Internet, the Economy, and Everything Else. Farrar, Straus and Giroux; 288 pages; $29. Allen Lane; £25
 
 ANYONE WHO thinks that modern society is over-sexualised should pay a furtive visit to the National Archaeological Museum in Naples. There, in a gallery known as the gabinetto segreto, or secret room, is evidence that 2,000 years ago the Romans were as excitable as a teenager who has just discovered Pornhub. Statues, vases and frescoes depict every imaginable kind of sex between men and women—as well as gods, swans and goats.
 
@@ -2512,9 +2230,7 @@ Porn also pioneered online technology. The tech that people use today to call th
 
 The toxic effects of algorithmic feeds were seen first in adult entertainment, too. Before algorithms pushed social-media users towards more extreme political ideas, they promoted wilder porn. Ms Nilsson draws a comparison between vaccine conspiracy theories and choking during sex: the extreme is what grabs attention and is fanned by algorithms. This “escalates and normalises what already flickers at the edges of our minds”, she writes. (Some of the details are not for the faint-hearted.)
 
-Two things are now changing porn again. One is OnlyFans, a British platform that has scrapped the free, ad-funded model in favour of subscriptions and direct payments to creators. Last year nearly 1m people registered to post on OnlyFans, whose revenue exceeded $7bn. Performers have taken back control: calling the shots on content, taking 80% of the revenue and keeping the copyright. The platform has “revived the adult industry and made it financially possible to be a professional porn star again”, Ms
-
-Nilsson writes.
+Two things are now changing porn again. One is OnlyFans, a British platform that has scrapped the free, ad-funded model in favour of subscriptions and direct payments to creators. Last year nearly 1m people registered to post on OnlyFans, whose revenue exceeded $7bn. Performers have taken back control: calling the shots on content, taking 80% of the revenue and keeping the copyright. The platform has “revived the adult industry and made it financially possible to be a professional porn star again”, Ms Nilsson writes.
 
 The second change involves AI. This is the biggest potential disrupter—and the biggest gap in Ms Nilsson’s book. She makes the startling claim that AI-made porn is close to overtaking that produced by humans (presumably in terms of volume), then frustratingly draws the curtain.
 
@@ -2524,19 +2240,13 @@ The subject needs more study. As Ms Nilsson observes, porn has been “treated a
 
 ## “Ramayana”, India’s biggest film, turns a Hindu god into a star
 
-But it won’t become the global phenomenon many hope
-
-Doesn’t quite hit the target
+But it won’t become the global phenomenon many hope Doesn’t quite hit the target
 
 NO SPOILER ALERTS are required. Every Indian knows the story of the “Ramayana”, an epic poem that dates back some 3,000 years. Ram, a Hindu god-king, battles Ravana, a demon. Good triumphs over evil, and cosmic order is restored.
 
 The tale has been retold many times. But “Ramayana: Rise of a Legend”, which opened on November 5th, is the splashiest version yet. (It is the first instalment in a two-part adaptation; the second will be released around Diwali in 2028.) With a budget of $430m, the duo are the most expensive films in Indian history. This is also the first adaptation with explicitly global ambitions. The producers have announced plans for a Marvel-style cinematic universe featuring spin-offs, video games, merchandise and theme parks.
 
-To help export the story, the film-makers have brought in Western talent. The soaring score was co-written by Hans Zimmer, an
-
-Oscar-winning composer known for “Gladiator” and “Pirates of the Caribbean”. DNEG, a visual-effects firm responsible for some of the spectacular imagery in “Dune” and “The Odyssey”, helped realise the mythological world. But can “Ramayana” follow “The
-
-Odyssey” in mastering the global box office?
+To help export the story, the film-makers have brought in Western talent. The soaring score was co-written by Hans Zimmer, an Oscar-winning composer known for “Gladiator” and “Pirates of the Caribbean”. DNEG, a visual-effects firm responsible for some of the spectacular imagery in “Dune” and “The Odyssey”, helped realise the mythological world. But can “Ramayana” follow “The Odyssey” in mastering the global box office?
 
 The investment has paid some divine dividends. “Ramayana” is a sumptuous visual feast, perhaps the most impressive Indian cinema has served up. Ravana delivers a knock-out blow to a flying elephant; a demi-god vulture attacks a flying chariot. There are plenty of heroic slow-mo shots that are a staple of Indian cinema.
 

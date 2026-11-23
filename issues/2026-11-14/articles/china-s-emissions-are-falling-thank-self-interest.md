@@ -14,11 +14,7 @@ The humans who have to live with that changing weather need to take a slightly m
 
 Dig deeper
 
-China’s carbon-dioxide emissions have begun to fall·
-
-Africa’s solar revolution is vast and speedy·
-
-According to the Global Carbon Budget, a consortium that monitors the carbon cycle, carbon-dioxide emissions from fossil fuels will fall by 0.4% in 2026. That compares with an average rise of 0.8% a year over the past seven years. The fall is driven in large part by decreases in Chinese emissions·. These, as we report in the China section, have been dropping all year. In the third quarter they fell by 3.1% year-on-year, the largest such fall since the covid lockdowns.
+China’s carbon-dioxide emissions have begun to fall· Africa’s solar revolution is vast and speedy· According to the Global Carbon Budget, a consortium that monitors the carbon cycle, carbon-dioxide emissions from fossil fuels will fall by 0.4% in 2026. That compares with an average rise of 0.8% a year over the past seven years. The fall is driven in large part by decreases in Chinese emissions·. These, as we report in the China section, have been dropping all year. In the third quarter they fell by 3.1% year-on-year, the largest such fall since the covid lockdowns.
 
 Those assembled in Antalya, Turkey for the UN’s annual climate summit, COP31, would doubtless love to see this happy circumstance as an outcome of their unceasing efforts. Dream on. The principal reason is that the foolhardy war with Iran launched by America and Israel has pumped up the price of oil and natural gas. When fuel becomes more expensive, people burn less of it, and carbon emissions fall.
 

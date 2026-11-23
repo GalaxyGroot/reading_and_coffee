@@ -6,11 +6,7 @@ id: 2026-11-14/africa-s-solar-revolution-is-vast-and-speedy
 source: TE_2026-11-14.pdf
 ---
 
-Zimbabwe shows that official statistics probably underestimate its scale
-
-Nov 12, 2026 02:09 PM | Harare
-
-Walking on sunshine
+Zimbabwe shows that official statistics probably underestimate its scale Nov 12, 2026 02:09 PM | Harare Walking on sunshine
 
 IF AT FIRST you cannot find the new power project in an industrial area of Harare, Zimbabwe’s capital, try looking up. The Limpopo Way Power solar farm has no conventional site, just rows of panels across the rooftops of two tobacco warehouses, and an agreement to supply a factory. In Zimbabwe, as in much of Africa and Asia, the signs of an energy revolution· are everywhere.
 

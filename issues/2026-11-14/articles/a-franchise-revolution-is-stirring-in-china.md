@@ -6,11 +6,7 @@ id: 2026-11-14/a-franchise-revolution-is-stirring-in-china
 source: TE_2026-11-14.pdf
 ---
 
-It is bringing buzzy retail brands to every corner of the country— and beyond
-
-Nov 12, 2026 02:09 PM | NANCHANG AND SHANGHAI
-
-Snow storm
+It is bringing buzzy retail brands to every corner of the country— and beyond Nov 12, 2026 02:09 PM | NANCHANG AND SHANGHAI Snow storm
 
 YANG GUOFU spent much of the 1990s running from the chengguan, a dreaded troop of goons with the authority to rough up street vendors in the name of tidier cities. At the time he was grilling squid from a cart in a north-eastern town. Since then Mr Yang has turned his business into a global restaurant franchise with more than 7,000 outlets. His company, Yangguofu, dishes up a spicy Chinese soup known as malatang. Most of its shops are in China, but it has expanded to more than 20 other countries, opening in London and Rome last year, and in Luxembourg last month, far from the reach of the chengguan.
 
@@ -28,13 +24,9 @@ Ferocious competition in China has been another factor. Tepid consumer demand in
 
 This model, which helps to lower prices, suits China’s reluctant spenders. Cotti, a coffee chain that has opened 18,000 shops since 2022, charges nothing upfront to its franchisees. Yangguofu asks for just 8,888 yuan to open one of its shops, and then an annual management charge of 5,000. The cost of renting the outlet, refurbishing it and stocking it with the brand’s equipment is covered by the franchisee. The main financial arrangement between Yangguofu and its restaurant operators is for the soup base that goes into its malatang, sales of which account for about 90% of the company’s revenue.
 
-The final ingredient is capital. Funding retail enterprises in China is notoriously difficult. For years the central government has frowned on retail brands raising public capital. It would rather funds be channeled into favoured industries, such as chipmaking and artificial intelligence. Since 2022 retail businesses have managed to grab less than 2% of the total equity-capital raised on mainland
+The final ingredient is capital. Funding retail enterprises in China is notoriously difficult. For years the central government has frowned on retail brands raising public capital. It would rather funds be channeled into favoured industries, such as chipmaking and artificial intelligence. Since 2022 retail businesses have managed to grab less than 2% of the total equity-capital raised on mainland Chinese bourses.
 
-Chinese bourses.
-
-China’s ascendant retail brands have instead been built on household savings. Not long ago Chinese workers poured their savings into the property market. At its peak in 2021 up to 80% of household wealth was tied up in the value of flats. But a popping of the property bubble that occurred around that time has meant fewer funds flowing to the sector. Much wealth has ended up in bank deposits, but more than ever it is going into franchise outlets, says
-
-Chen Luo of Bank of America.
+China’s ascendant retail brands have instead been built on household savings. Not long ago Chinese workers poured their savings into the property market. At its peak in 2021 up to 80% of household wealth was tied up in the value of flats. But a popping of the property bubble that occurred around that time has meant fewer funds flowing to the sector. Much wealth has ended up in bank deposits, but more than ever it is going into franchise outlets, says Chen Luo of Bank of America.
 
 Many of these franchises are going global. As of the end of last year the top 50 Chinese food- and beverage-retailers were thought to have opened at least 6,800 overseas shops cumulatively. These outlets are important because margins are often juicier outside China. Extending supply chains to other countries can be difficult, but some are trying. One Chinese hotel chain has just started shipping room modules to Europe in a bid to make its hotels there cheaper to construct and more uniform.
 

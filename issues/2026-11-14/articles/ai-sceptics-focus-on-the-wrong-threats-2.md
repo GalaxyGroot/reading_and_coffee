@@ -24,24 +24,18 @@ Using AI available today, utilities can turn operational data into virtual repli
 
 Crucially, AI can fix flaws after finding them. In DARPA’s AI Cyber Challenge last year, AI systems scanning open-source software of the kind that underpins critical infrastructure patched 43 planted vulnerabilities, and uncovered 18 previously unknown flaws, fixing 11 of them. For ageing equipment that cannot safely be patched, AI can give each flaw a specific workaround, such as a firewall rule or a settings change, tested on a digital twin before it goes live. And AI is cheap enough that small, under-staffed utilities can use it too.
 
-None of this happens by default. AI favours defenders only if they move with urgency. Governments should start with the infrastructure operators and shared suppliers whose failure would cause the greatest disruption, enlisting AI labs to find flaws in their code or firmware and produce fixes by set deadlines. Governments should share the cost for smaller operators. Success should be measured by how quickly threats are contained and whether essential services survive an attack. Critical-infrastructure operators could address the highest-priority systems within a year, judging by how quickly they met the cyber-security standards issued by the
-
-Biden administration.
+None of this happens by default. AI favours defenders only if they move with urgency. Governments should start with the infrastructure operators and shared suppliers whose failure would cause the greatest disruption, enlisting AI labs to find flaws in their code or firmware and produce fixes by set deadlines. Governments should share the cost for smaller operators. Success should be measured by how quickly threats are contained and whether essential services survive an attack. Critical-infrastructure operators could address the highest-priority systems within a year, judging by how quickly they met the cyber-security standards issued by the Biden administration.
 
 Findings should be shared with trusted partners using the co- ordinated-disclosure practices that keep fixes from tipping off attackers before systems are patched. The aim should be for a discovery in one country to strengthen every country running the same technology.
 
 Such practical partnerships are more urgent than AI treaties, and the foundations exist. NATO’s annual Locked Shields exercise brings together thousands of participants from dozens of countries to defend power grids, water systems and other networks against live attacks. The exercises could be expanded to include using AI to generate patches and controls, sharing the results across the alliance.
 
-Here, too, there is precedent. In 2021 America formed the International Counter Ransomware Initiative, now made up of nearly 70 countries. Members share threat warnings and forensic techniques, including how to trace ransoms laundered through the crypto ecosystem. They co-ordinate policy; for example, by pledging not to pay ransoms. Alongside law-enforcement takedowns of gangs and their money-laundering networks, the effort has squeezed the business: after peaking at over $1bn in
-
-2023, ransom payments have fallen each year since.
+Here, too, there is precedent. In 2021 America formed the International Counter Ransomware Initiative, now made up of nearly 70 countries. Members share threat warnings and forensic techniques, including how to trace ransoms laundered through the crypto ecosystem. They co-ordinate policy; for example, by pledging not to pay ransoms. Alongside law-enforcement takedowns of gangs and their money-laundering networks, the effort has squeezed the business: after peaking at over $1bn in 2023, ransom payments have fallen each year since.
 
 The time has come to use AI as aggressively on defence as adversaries will use it in attack. A serious international agenda for
 
 AI safety should explain not only how it will contain the risks of a new technology, but how it will keep the lights on for the world’s citizens, and how soon. ■
 
-Anne Neuberger is a general partner and the head of global affairs at Andreessen Horowitz. She previously served as Deputy National
-
-Security Adviser of the United States.
+Anne Neuberger is a general partner and the head of global affairs at Andreessen Horowitz. She previously served as Deputy National Security Adviser of the United States.
 
 ![](attachments/2026-11-14_ai-sceptics-focus-on-the-wrong-threats-2-p44-1.png)

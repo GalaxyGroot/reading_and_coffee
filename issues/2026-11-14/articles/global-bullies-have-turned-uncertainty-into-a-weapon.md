@@ -30,9 +30,7 @@ If a multinational firm is now paralysed with doubt, not knowing how to balance 
 
 If carrots do not work, China has sticks to use on foreigners trying to de-risk and diversify away from dependence on its supply chains. Specific rules aim to stop foreigners building up stockpiles of critical minerals, and even govern the export of machines to process and recycle them. Some Chinese controls are currently suspended as trade talks continue with America and Europe, yet hang like a sword over negotiators.
 
-America and China would rather be feared than trusted
-
-At least China is still bashful about weaponising uncertainty. Even as it keeps countries on edge, its officials insist that their government is a rule-abiding champion of globalisation and openness, though nobody actually believes this. In contrast, Trump administration officials do not pretend that their president’s word is his bond. Unblushingly, they portray his unreliability as a sign of strength and cleverness. In this, Trump-era America resembles Russia and Iran more than it does a traditional great power.
+America and China would rather be feared than trusted At least China is still bashful about weaponising uncertainty. Even as it keeps countries on edge, its officials insist that their government is a rule-abiding champion of globalisation and openness, though nobody actually believes this. In contrast, Trump administration officials do not pretend that their president’s word is his bond. Unblushingly, they portray his unreliability as a sign of strength and cleverness. In this, Trump-era America resembles Russia and Iran more than it does a traditional great power.
 
 For the mark of a true rogue is to inspire fear, but not care about getting caught. On November 9th France blamed Iran’s Revolutionary Guard Corps for cyber-attacks that remotely turned freezers into ovens in hundreds of French supermarkets. The attacks were not subtle: traces of Persian were found in the hackers’ computer code. What logic guides Iran to spoil food in a French supermarket, without hiding its traces? Logic has nothing to do with it. In brutal times, sowing doubt is the win. ■
 

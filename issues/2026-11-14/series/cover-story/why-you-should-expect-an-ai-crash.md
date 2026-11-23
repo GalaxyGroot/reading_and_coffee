@@ -16,9 +16,7 @@ Read the rest of our cover package
 
 Can the AI boom make enough money to sustain itself?
 
-Even techno-optimists like The Economist should worry about a crunch today. The scale of expected investment in AI is vast, an annual average of 3.6% of America’s GDP between 2025 and 2032, by one forecast. AI-related shares have had a dizzying run: the top ten heavily AI-exposed stocks are now nearly 40% of America’s
-
-S&P 500 index. Corporate equities have reached 38% of American household net worth—nearly a quarter higher than at the peak of the dotcom boom. And over the 12 months to August net foreign inflows into American equities crossed $1trn for the first time, many times greater than for the entire 2010s.
+Even techno-optimists like The Economist should worry about a crunch today. The scale of expected investment in AI is vast, an annual average of 3.6% of America’s GDP between 2025 and 2032, by one forecast. AI-related shares have had a dizzying run: the top ten heavily AI-exposed stocks are now nearly 40% of America’s S&P 500 index. Corporate equities have reached 38% of American household net worth—nearly a quarter higher than at the peak of the dotcom boom. And over the 12 months to August net foreign inflows into American equities crossed $1trn for the first time, many times greater than for the entire 2010s.
 
 Jitters over whether all this is sustainable have left stocks roughly flat over six months. After the midterms the NASDAQ index of tech firms fell by 5.5% in a day, as investors fretted that Democrats would block data centres. The share price of Nvidia, whose balance-sheet underpins much of the AI industry, is down by nearly 30% from its peak. When Anthropic floats, bears argue, its prospects will be visible to all in its stock price, a fall in which could trigger a market-wide rout. Anthropic and its main rival, OpenAI, are the customer-facing companies feeding the entire AI supply chain, including data centres, chip designers and chipmakers. If they have too few sales or cannot charge high enough prices, disaster looms.
 

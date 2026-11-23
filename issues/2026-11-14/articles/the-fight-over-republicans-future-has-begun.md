@@ -6,11 +6,7 @@ id: 2026-11-14/the-fight-over-republicans-future-has-begun
 source: TE_2026-11-14.pdf
 ---
 
-After a staggering loss, the party is battling over whom to blame and how to move forward
-
-Nov 12, 2026 02:10 PM | WASHINGTON, DC
-
-You’re on fire! (Not in a good way.)
+After a staggering loss, the party is battling over whom to blame and how to move forward Nov 12, 2026 02:10 PM | WASHINGTON, DC You’re on fire! (Not in a good way.)
 
 AS THE DIRE results came in on November 3rd, young Republicans at Butterworth’s, a MAGA haunt a stone’s throw from the Capitol in Washington, sipped glumly on cocktails such as the “Senate Majority Martini” and “The Red Wave”. “This is historic”, noted one, “in the same way the Hindenburg was historic.”
 
@@ -18,9 +14,7 @@ Donald Trump has commandeered the Republican party for over a decade. It is now 
 
 The Nvidia scandal adds further uncertainty; the party is only beginning to grapple with questions of how the administration handled intelligence that Jensen Huang, Nvidia’s boss, was having an affair with an alleged spy·. The president’s support of artificial intelligence had become a divisive issue among Republicans, even before this scandal erupted over the industry’s most important executive. Mr Trump’s dominance of the party has for years papered over its fissures. They are now being laid bare.
 
-The president himself remains defiant. On November 6th Mr Trump told CBS that his deportation drive had been “too tough” and that he was open to a deal on immigration with Democrats. An hour later, as if to declare himself the most MAGA of all, he appointed Stephen Miller, a nationalist and immigration hardliner who spearheaded that drive, as his new chief of staff. Within MAGA, loyalists to the president remain. Sarah Huckabee Sanders, the governor of Arkansas, was among those to parrot Mr Trump’s line that he was not on the ballot: “I don’t think that this can be a line drawn against him.” A few MAGA media figures, namely Mark Levin and Laura Loomer, continue to support the Iran war and
-
-America’s relationship with Israel.
+The president himself remains defiant. On November 6th Mr Trump told CBS that his deportation drive had been “too tough” and that he was open to a deal on immigration with Democrats. An hour later, as if to declare himself the most MAGA of all, he appointed Stephen Miller, a nationalist and immigration hardliner who spearheaded that drive, as his new chief of staff. Within MAGA, loyalists to the president remain. Sarah Huckabee Sanders, the governor of Arkansas, was among those to parrot Mr Trump’s line that he was not on the ballot: “I don’t think that this can be a line drawn against him.” A few MAGA media figures, namely Mark Levin and Laura Loomer, continue to support the Iran war and America’s relationship with Israel.
 
 Yet all this compounds problems for the president, who is already vulnerable to critics blaming the midterm loss on his policies and hubris. Since the election a noisy group of MAGA purists have contended that Mr Trump let the movement down. On November 4th J.D. Vance, Mr Trump’s vice-president, did not blame Mr Trump by name, but took the stunning step of blaming his boss’s policies, including the war, a failure to lower costs and the relationship with Israel.
 

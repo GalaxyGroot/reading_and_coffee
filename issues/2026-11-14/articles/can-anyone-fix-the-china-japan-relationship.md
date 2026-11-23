@@ -6,31 +6,19 @@ id: 2026-11-14/can-anyone-fix-the-china-japan-relationship
 source: TE_2026-11-14.pdf
 ---
 
-The two countries need a go-between. Donald Trump is not an ideal option
+The two countries need a go-between. Donald Trump is not an ideal option Nov 12, 2026 02:09 PM | TOKYO Lots to talk about
 
-Nov 12, 2026 02:09 PM | TOKYO
-
-Lots to talk about
-
-WHEN FUKUDA YASUO, a 90-year-old former prime minister of Japan, died last month, China’s supreme leader, Xi Jinping, sent condolences. Mr Fukuda had devoted much of his career to stabilising Sino-Japanese ties. He worked behind the scenes to calm Chinese anger in the early 2000s over the then prime minister’s visits to Yasukuni, the shrine in Tokyo that honours Japan’s war dead, including 14 class-A war criminals. In 2014, when relations had frozen again over the disputed Senkaku Islands, he convinced Mr Xi to meet then-prime minister Abe Shinzo at the
-
-Asia-Pacific (APEC) summit in Beijing that year.
+WHEN FUKUDA YASUO, a 90-year-old former prime minister of Japan, died last month, China’s supreme leader, Xi Jinping, sent condolences. Mr Fukuda had devoted much of his career to stabilising Sino-Japanese ties. He worked behind the scenes to calm Chinese anger in the early 2000s over the then prime minister’s visits to Yasukuni, the shrine in Tokyo that honours Japan’s war dead, including 14 class-A war criminals. In 2014, when relations had frozen again over the disputed Senkaku Islands, he convinced Mr Xi to meet then-prime minister Abe Shinzo at the Asia-Pacific (APEC) summit in Beijing that year.
 
 Another APEC summit, this one in the southern Chinese city of Shenzhen next week, could be the setting for a similar ice-breaking meeting between Mr Xi and Takaichi Sanae, Japan’s current leader. Relations have been dire since Ms Takaichi suggested a year ago that Japan might respond with force to a Chinese attack on Taiwan.
 
 Chinese officials demanded that she should retract; she has not. Since then China has discouraged tourism, banned seafood imports, imposed tougher export controls on dual-use items, crucially including rare earths, and cut off most high-level government communication. Last December a Chinese jet is said to have locked its fire-control radar onto Japanese fighters; when Japan called its defence hotline with China, no one answered.
 
-China’s animosity has become personal. Its state-controlled media slams Ms Takaichi as a “neo-militarist” because she is leading a big Japanese defence build-up in co-ordination with America (though it is in response to China’s many-times-greater expansion). Ms Takaichi has also long been outspoken about her belief that Japan is too apologetic about its past colonialism and wartime actions. She has not visited Yasukuni since becoming prime minister. But she still prayed to the shrine from a nearby car park in August, and sparked more Chinese rage when she sent a ritual offering in
+China’s animosity has become personal. Its state-controlled media slams Ms Takaichi as a “neo-militarist” because she is leading a big Japanese defence build-up in co-ordination with America (though it is in response to China’s many-times-greater expansion). Ms Takaichi has also long been outspoken about her belief that Japan is too apologetic about its past colonialism and wartime actions. She has not visited Yasukuni since becoming prime minister. But she still prayed to the shrine from a nearby car park in August, and sparked more Chinese rage when she sent a ritual offering in October.
 
-October.
+Mr Fukuda was a “responsible statesman” with a “correct view of history,” Mr Xi said, adding that Japan’s leaders should “cherish the older generation’s hard work” and adhere to the four political documents signed between the two countries. That was a pointed admonition for Ms Takaichi, since these documents formally state that Japan “fully understands and respects” China’s position on Taiwan.
 
-Mr Fukuda was a “responsible statesman” with a “correct view of history,” Mr Xi said, adding that Japan’s leaders should “cherish the older generation’s hard work” and adhere to the four political documents signed between the two countries. That was a pointed admonition for Ms Takaichi, since these documents formally state that Japan “fully understands and respects” China’s position on
-
-Taiwan.
-
-Ms Takaichi has insisted that her statements are consistent with Japan’s past policy on Taiwan. She has close ties to Taiwan’s ruling Democratic Progressive Party, which advocates Taiwanese self- determination, and flaunts it on social media: she posted 37 photos on Instagram of her visit to Taiwan in April 2025, months before she became prime minister. She also posted a photo of herself with
-
-Taiwan’s representative to APEC on X last year.
+Ms Takaichi has insisted that her statements are consistent with Japan’s past policy on Taiwan. She has close ties to Taiwan’s ruling Democratic Progressive Party, which advocates Taiwanese self- determination, and flaunts it on social media: she posted 37 photos on Instagram of her visit to Taiwan in April 2025, months before she became prime minister. She also posted a photo of herself with Taiwan’s representative to APEC on X last year.
 
 China has shown no signs of openness to a meeting at this year’s summit, though it has accepted several non-government Japanese delegations in recent months. The most notable was a group led by a former foreign minister, Iwaya Takeshi, who met China’s foreign minister and one of its vice-premiers in Beijing in September. But officials in Tokyo see the trip more as a Chinese attempt to exploit divisions within Japan than an invitation to reconcile, given that Mr Iwaya is part of an opposing faction to Ms Takaichi’s within the ruling party. “She hates him,” says one official.
 

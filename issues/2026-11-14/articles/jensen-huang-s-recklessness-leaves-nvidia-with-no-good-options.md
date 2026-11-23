@@ -6,15 +6,11 @@ id: 2026-11-14/jensen-huang-s-recklessness-leaves-nvidia-with-no-good-options
 source: TE_2026-11-14.pdf
 ---
 
-His affair will bring lasting damage to the company
-
-Nov 19, 2026 11:21 AM | San Francisco
+His affair will bring lasting damage to the company Nov 19, 2026 11:21 AM | San Francisco
 
 FEW COMPANIES have looked as unassailable as Nvidia in recent years. Its whizzy chips, together with its software and networking gear, made it indispensable to the artificial-intelligence boom, affording it an outsize share of the profits from the technology. Now Jensen Huang, who co-founded the company and has led it for over three decades, has weakened Nvidia to a degree that no rival could have hoped to achieve. On November 12th, as The Economist went to press, its board was reportedly preparing to oust him.
 
-Mr Huang’s unravelling has been swift. In a short memo on November 8th he confessed to an extramarital affair, apologising to his family and his company. At the same time Nvidia’s board announced it had launched an investigation into whether he had “been the target of a foreign-intelligence effort”. The admission followed reports that he had been romantically involved with Alice Huang (no relation), a Chinese executive at Megaspeed, a
-
-Singaporean data-centre company that buys Nvidia’s chips. American officials suspect Megaspeed of smuggling banned chips into China—and believe Ms Huang to be a Chinese agent (a claim rejected by the Chinese government).
+Mr Huang’s unravelling has been swift. In a short memo on November 8th he confessed to an extramarital affair, apologising to his family and his company. At the same time Nvidia’s board announced it had launched an investigation into whether he had “been the target of a foreign-intelligence effort”. The admission followed reports that he had been romantically involved with Alice Huang (no relation), a Chinese executive at Megaspeed, a Singaporean data-centre company that buys Nvidia’s chips. American officials suspect Megaspeed of smuggling banned chips into China—and believe Ms Huang to be a Chinese agent (a claim rejected by the Chinese government).
 
 Then on November 11th The New York Times reported that Mr Huang also had an affair with an executive who reported directly to him. Nvidia’s share price, which had been down by 7% since Mr Huang’s memo, plunged by a further 9% in after-hours trading after reports his job was in jeopardy. Colette Kress, Nvidia’s finance chief, is widely tipped to step in as interim boss if he goes.
 
@@ -22,9 +18,7 @@ Two questions now loom large. Can Nvidia, until recently the world’s most valu
 
 It may be the affair with a subordinate that seals Mr Huang’s fate, but it was his entanglement with the Megaspeed executive that raises the most troubling questions. Since October 2022 America has barred the sales of its leading-edge chips to China. Yet Chinese firms have found ways round the ban. Some do so by renting computing power in data centres abroad. Others rely on intermediaries in South-East Asia that smuggle chips into China.
 
-Megaspeed, a “neocloud” that rents out access to AI processors, is suspected by American officials of operating across both routes. It took its current name in 2023, the year Ms Huang was listed as its managing director, and soon became one of the biggest buyers of Nvidia’s chips in South-East Asia. Culper Research, a short-seller, estimates that Speedmatrix, Megaspeed’s Malaysian subsidiary, imported $4.6bn-worth of goods between December 2024 and January 2026, most of them servers packed with Nvidia chips. As far back as September 2024 American officials began investigating
-
-Megaspeed. (The firm denies the allegations.)
+Megaspeed, a “neocloud” that rents out access to AI processors, is suspected by American officials of operating across both routes. It took its current name in 2023, the year Ms Huang was listed as its managing director, and soon became one of the biggest buyers of Nvidia’s chips in South-East Asia. Culper Research, a short-seller, estimates that Speedmatrix, Megaspeed’s Malaysian subsidiary, imported $4.6bn-worth of goods between December 2024 and January 2026, most of them servers packed with Nvidia chips. As far back as September 2024 American officials began investigating Megaspeed. (The firm denies the allegations.)
 
 None of this seemed to give Nvidia’s boss pause. He and Ms Huang were repeatedly photographed together, and his company continued to vouch for its customer. Late last year Nvidia said its own checks had found no evidence of diversion. Last month Mr Huang called his dealings with Ms Huang “completely normal and not unusual”, and insisted that Nvidia had “counted every one” of Megaspeed’s chips. In recent days Bloomberg and the New York Times have independently reported that Tim Teter, Nvidia’s general counsel, intervened last year in the Commerce Department’s investigation of Megaspeed. An Nvidia spokesperson says that the company regularly consults export-control officials to share knowledge.
 

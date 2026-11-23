@@ -8,9 +8,7 @@ source: TE_2026-11-14.pdf
 
 Nvidia was engulfed in turmoil after Jensen Huang·, the chipmaker’s chief executive, admitted to having an extramarital affair with an executive at Megaspeed, a Singaporean cloud- computing company that buys Nvidia’s hardware. American officials suspect the woman is a Chinese agent and that Megaspeed helps China bypass export controls on American chips. The affair has raised questions about whether Nvidia intervened to thwart a government investigation into Megaspeed last year. Donald Trump said the FBI had started an inquiry. As reports surfaced that Mr Huang also had an affair with an executive at Nvidia, the board deliberated over removing him.
 
-Nvidia’s share price plunged· in reaction to the news about Mr Huang, unsettling already jittery investors. Chip stocks recently recorded one of their worst days ever, which saw the NASDAQ 100 drop by around 6%. The sell-off came on the heels of the Democrats’ victory in the midterms; the party has pledged to curb the construction of data centres and so slow investment in AI. Stock markets had clawed back some of their losses over subsequent days, though investors remain cautious. Markets in Japan and
-
-South Korea also sank.
+Nvidia’s share price plunged· in reaction to the news about Mr Huang, unsettling already jittery investors. Chip stocks recently recorded one of their worst days ever, which saw the NASDAQ 100 drop by around 6%. The sell-off came on the heels of the Democrats’ victory in the midterms; the party has pledged to curb the construction of data centres and so slow investment in AI. Stock markets had clawed back some of their losses over subsequent days, though investors remain cautious. Markets in Japan and South Korea also sank.
 
 Investors took some comfort from CoreWeave’s latest earnings, which suggested that its sales remain strong. CoreWeave is one of the neoclouds, a group of fast-growing companies that buy specialist AI chips and rent them out, but are also laden with debt. In October stock markets swooned when CoreWeave raised the prospect of taking on even more debt.
 

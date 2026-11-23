@@ -6,15 +6,7 @@ id: 2026-11-14/does-porn-change-behaviour
 source: TE_2026-11-14.pdf
 ---
 
-Also this week, the midterms, Rastafari, describing the OECD, tongue-scraping, amoebae
-
-Letters are welcome via email to letters@economist.com
-
-Find out more about how we process your letter
-
-Some porn has to be banned
-
-Britain’s ban on some pornography is based on flimsy evidence, you said, and you questioned the basis of the new offences that have just come into force (“Gagging order”, November 7th). As the author of the government’s independent review of pornography, I approached the task with an open mind. Academic literature was reviewed and I heard extensive evidence from researchers, regulators, abuse charities, safeguarding professionals, police officers, teachers, parents and young people. The weight of that evidence demonstrated that some categories of pornography are causing harm, particularly to women and children, and that legislative action was justified.
+Also this week, the midterms, Rastafari, describing the OECD, tongue-scraping, amoebae Letters are welcome via email to letters@economist.com Find out more about how we process your letter Some porn has to be banned Britain’s ban on some pornography is based on flimsy evidence, you said, and you questioned the basis of the new offences that have just come into force (“Gagging order”, November 7th). As the author of the government’s independent review of pornography, I approached the task with an open mind. Academic literature was reviewed and I heard extensive evidence from researchers, regulators, abuse charities, safeguarding professionals, police officers, teachers, parents and young people. The weight of that evidence demonstrated that some categories of pornography are causing harm, particularly to women and children, and that legislative action was justified.
 
 It is alarming that much online pornography is dominated by depictions of violence against women. Were comparable levels of violence directed at almost any other group there would be little debate about society’s legitimate interest in restricting its commercial distribution.
 
@@ -40,9 +32,7 @@ Helen Holdsworth
 
 Salisbury, Wiltshire
 
-The Democrats must not waste time trying to impeach Donald Trump. Citizens are angry about prices and the Iran war. Stopping the war must be a priority. It has consumed too much money and human life. Declare victory and leave the quagmire behind. Also, the Democrats will need to deal with the looming insolvency of the
-
-Social Security trust fund .
+The Democrats must not waste time trying to impeach Donald Trump. Citizens are angry about prices and the Iran war. Stopping the war must be a priority. It has consumed too much money and human life. Declare victory and leave the quagmire behind. Also, the Democrats will need to deal with the looming insolvency of the Social Security trust fund .
 
 Ted Fisk
 
@@ -72,11 +62,7 @@ Recognition matters. But rights become real when they pay. Jamaica could registe
 
 Natasha Ferguson
 
-Founder N.F. Orange Economy Advisory Kingston, Jamaica
-
-Please leave the club
-
-I implore you to stop describing the OECD as a “club” of mostly rich countries, the latest example being in your Charlemagne column of October 17th. You correctly distinguish other global bodies by their structure, for instance, referring to the G7 more accurately as a “group” of rich countries. But while the G7 operates primarily as an informal, high-level political forum (a “group” or “club” format), the OECD is a formal, treaty-based international organisation with a permanent secretariat, structured directorates, and legally binding frameworks on international taxation, anti-bribery and economic policy.
+Founder N.F. Orange Economy Advisory Kingston, Jamaica Please leave the club I implore you to stop describing the OECD as a “club” of mostly rich countries, the latest example being in your Charlemagne column of October 17th. You correctly distinguish other global bodies by their structure, for instance, referring to the G7 more accurately as a “group” of rich countries. But while the G7 operates primarily as an informal, high-level political forum (a “group” or “club” format), the OECD is a formal, treaty-based international organisation with a permanent secretariat, structured directorates, and legally binding frameworks on international taxation, anti-bribery and economic policy.
 
 Continuing to apply a casual, reductive shorthand like “club” to the
 

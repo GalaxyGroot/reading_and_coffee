@@ -26,8 +26,6 @@ There is one further possibility for progress, which sets Mr Trump apart from hi
 
 Ms Lee says. “And if he alienates the party sufficiently, he won’t be.”
 
-That may be Mr Trump’s fate regardless, given the policy to which he has shown the greatest ideological commitment. Although he has succeeded in persuading even Democrats to embrace some tariffs, such as on electric cars from China, his enthusiasm for a global trade war is unpopular. Yet he seems certain to battle any attempt by Congress to restrain his use of tariffs. Here he may find a precedent in the only other president to serve non-consecutive terms, Grover Cleveland, a Democrat whose doctrinaire commitment to the gold standard split his party when it nominated his successor, William Jennings Bryan, in 1896. Bryan was defeated, and the Democrats did not find their way back to the
-
-White House for 16 years. ■
+That may be Mr Trump’s fate regardless, given the policy to which he has shown the greatest ideological commitment. Although he has succeeded in persuading even Democrats to embrace some tariffs, such as on electric cars from China, his enthusiasm for a global trade war is unpopular. Yet he seems certain to battle any attempt by Congress to restrain his use of tariffs. Here he may find a precedent in the only other president to serve non-consecutive terms, Grover Cleveland, a Democrat whose doctrinaire commitment to the gold standard split his party when it nominated his successor, William Jennings Bryan, in 1896. Bryan was defeated, and the Democrats did not find their way back to the White House for 16 years. ■
 
 ![](attachments/2026-11-14_donald-trump-has-an-unusual-chance-to-make-progress-p122-1.png)

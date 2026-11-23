@@ -6,15 +6,11 @@ id: 2026-11-14/europe-has-been-living-beyond-its-means-now-the-bills-are-due
 source: TE_2026-11-14.pdf
 ---
 
-It accounts for half the world’s social spending, but its fractured politics make cuts difficult
-
-Nov 12, 2026 05:42 PM | BERLIN AND PARIS
+It accounts for half the world’s social spending, but its fractured politics make cuts difficult Nov 12, 2026 05:42 PM | BERLIN AND PARIS
 
 EUROPE’S COBBLED squares have echoed this autumn to the sound of police sirens and shattered glass. The continent is undergoing one of those periodic spasms, when parliamentary politics struggle to handle social discontent. In France and Germany, protests began against underinvestment in education. In Spain and Italy, it was a housing crisis. Across the continent there is anger at rising prices. The shared underlying problem is this: many Europeans want levels of public spending they can no longer afford, while fragmented parliaments and populist politics make it almost impossible to fix the problems.
 
-For decades Europe has offered its citizens an unusually comfortable level of benefits and protections. European Union countries spend 10% of GDP on public pensions, on average, nearly twice the share in America. EU countries devote nearly 30% of GDP to public social spending, compared with less than 20% in
-
-America. Angela Merkel, a German former chancellor, once noted with disapproval that Europe accounts for 7% of the world’s population, 25% of global GDP and 50% of global social spending. Europe, she concluded, “will have to work very hard to maintain its prosperity and way of life.”
+For decades Europe has offered its citizens an unusually comfortable level of benefits and protections. European Union countries spend 10% of GDP on public pensions, on average, nearly twice the share in America. EU countries devote nearly 30% of GDP to public social spending, compared with less than 20% in America. Angela Merkel, a German former chancellor, once noted with disapproval that Europe accounts for 7% of the world’s population, 25% of global GDP and 50% of global social spending. Europe, she concluded, “will have to work very hard to maintain its prosperity and way of life.”
 
 Some countries, notably hers and the Nordics, did the hard work and made the protective state more affordable, although even Germany is now facing a crunch over social spending. Less responsible countries have kept on borrowing and ducking hard choices. Five have public debt levels at or above 100% of GDP, including France, Italy and Spain. Ten, including Belgium, France and Italy, are now subject to the EU’s “excessive-deficit procedure”. This is a sort of naughty step, designed to put those who break the union’s rules (which cap debt at 60% of GDP and budget deficits at 3% of GDP) under scrutiny and correct their wayward behaviour.
 

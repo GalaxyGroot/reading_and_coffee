@@ -6,9 +6,7 @@ id: 2026-11-14/what-is-killing-britain-s-prisoners
 source: TE_2026-11-14.pdf
 ---
 
-Less violence and drugs than heart disease and cancer
-
-“FECULENT AND noxious”, said John Howard of England’s prisons in 1777. Convicts, the reformer wrote, were “pining under diseases” and “expiring on the floors”. Conditions have improved since. And yet in 2017 Annabella, a 45-year-old diabetic, died after having spent 21 hours lying unresponsive on her cell floor.
+Less violence and drugs than heart disease and cancer “FECULENT AND noxious”, said John Howard of England’s prisons in 1777. Convicts, the reformer wrote, were “pining under diseases” and “expiring on the floors”. Conditions have improved since. And yet in 2017 Annabella, a 45-year-old diabetic, died after having spent 21 hours lying unresponsive on her cell floor.
 
 There has scarcely been a worse time to be a British prisoner since detailed records began in the early 2000s. Rates of violence, self- harm and drug use are at or near record highs. With prisons running at 98% capacity, it is not unusual for prisoners to spend over 22 hours a day locked in a cell no bigger than a garden shed.
 
@@ -16,9 +14,7 @@ More than ever, they are dying there. Between 1992 and 2012 prisons in England a
 
 Why? Headlines about violence, or synthetic opioids smuggled in on drones, suggest an epidemic of dramatic deaths. But our analysis of over 5,000 fatal-incident reports, from the Prisons and Probation Ombudsman, suggests a more prosaic reality. Britain’s prisoners are getting older and frailer. Though drug deaths have crept up, most of the rise in prisoners’ mortality rate comes from “natural deaths”, meaning those caused by routine ailments like heart disease and cancer (see chart 1).
 
-Sad, quiet deaths in jail are not new. Compared with other people, prisoners are sicker and more likely to come from deprived areas, meaning they are more likely to die a natural death at a younger age. But last year there were 2.6 such deaths for every 1,000 prisoners, more than double the average rate between 2000 and
-
-2010.
+Sad, quiet deaths in jail are not new. Compared with other people, prisoners are sicker and more likely to come from deprived areas, meaning they are more likely to die a natural death at a younger age. But last year there were 2.6 such deaths for every 1,000 prisoners, more than double the average rate between 2000 and 2010.
 
 The ticking clock
 

@@ -20,9 +20,7 @@ Any politician expecting a thank-you is in for disappointment. Some parts of the
 
 Other aspects of the immigration debate have already shifted, with concern about the flow turning to concern about the stock. Britain has undergone a sweeping demographic change. In 2004, when it opened its doors to migrants from eastern Europe, about one in ten people in Britain were foreign-born. Now, the number is one in five. Between 2021 and 2024 alone the number of foreign nationals rose by about 2m people, points out the Migration Observatory. Shabana Mahmood, the home secretary (and also the first to say “Boriswave” at the dispatch box), has made it difficult for recent arrivals to make their stay permanent.
 
-And so a migration debate about stopping people coming turns into one about kicking people out. Reform has promised mass deportations; Mr Farage erected a mock airport-departure board for one press conference. Others go further: “Millions. Must. Go” is the slogan of Restore Britain, a far-right party. A lesson learned by Lord Cameron and Baroness May is now being learned by Mr
-
-Farage. Someone, somewhere is always harder.
+And so a migration debate about stopping people coming turns into one about kicking people out. Reform has promised mass deportations; Mr Farage erected a mock airport-departure board for one press conference. Others go further: “Millions. Must. Go” is the slogan of Restore Britain, a far-right party. A lesson learned by Lord Cameron and Baroness May is now being learned by Mr Farage. Someone, somewhere is always harder.
 
 Enormous numbers shifted the debate, with concern about immigration shooting up after the ONS confirmed quite how big the recent influx had been. Will tiny ones—or negative ones—have the opposite effect? While opinion barely budged among Leave voters for whom immigration is an existential topic, liberal opinion moved sharply when arrivals exceeded one million. A majority of Remainers, Labour voters and even Liberal Democrats now think immigration has been too high for the past decade.
 

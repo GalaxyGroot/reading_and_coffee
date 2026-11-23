@@ -16,9 +16,7 @@ Dig deeper
 
 YouTube’s dominance has Hollywood running scared·
 
-On the other extreme is content so lavishly produced that watching it is an event in its own right. Take America’s top two blockbusters. They generated about a fifth of all box-office revenues this year; some IMAX tickets for “The Odyssey” sold out a year in advance. Sport and live entertainment also fit the bill. Last year 96 of
-
-America’s top 100 telecasts were sports-related.
+On the other extreme is content so lavishly produced that watching it is an event in its own right. Take America’s top two blockbusters. They generated about a fifth of all box-office revenues this year; some IMAX tickets for “The Odyssey” sold out a year in advance. Sport and live entertainment also fit the bill. Last year 96 of America’s top 100 telecasts were sports-related.
 
 Lo-fi is a volume play. Hi-fi is a value one. But they have something in common: human connection. YouTube’s creators establish an intimacy with their audiences, born of years of fandom. Driving people to glitzier fare is the thrill of sharing something special, such as the spectacle of the IMAX or the tension of the Super Bowl. Such experiences need not cost megabucks.
 
@@ -28,9 +26,7 @@ Each peak is relatively AI-proof. Owned by Google, YouTube offers
 
 AI tools to creators. It is the biggest distribution platform for AI- made video content. At the other end, people watch World Cup football matches, and perhaps also films like “The Odyssey”, precisely because they are triumphs of human endeavour. This makes them hard for bots to copy.
 
-Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two
-
-Hollywood studios, is a case in point. Its two streaming platforms,
+Unfortunately most show business lies between Hollywood’s two peaks. For years studio executives have made a virtue of offering all things to all people—with mixed financial results. Skydance, newly created by the merger of Paramount and Warner Bros, two Hollywood studios, is a case in point. Its two streaming platforms,
 
 HBO Max and Paramount Plus, cater respectively to film buffs and middle America. Its 50 cable channels range from CNN to the Food Network. Its sports rights straddle American football and tennis. From next year onwards, to satisfy one of the antitrust conditions of the merger, it aims to churn out a new film every fortnight or so. A similar spray-and-pray approach is common across mainstream music, gaming and publishing.
 
