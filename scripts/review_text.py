@@ -8,8 +8,7 @@ converter and the GitHub text check read. Nothing here runs in GitHub.
 from __future__ import annotations
 
 import json
-import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date as _date
 from pathlib import Path
 
@@ -159,6 +158,7 @@ class Review:
     general: dict[str, list[dict]]
     rejected: list[tuple[dict, str]]
     pairs: dict[str, list[dict]]
+    proposals: list[tuple[str, dict, list[int]]] = field(default_factory=list)  # accepted rules + case ids
 
     def count(self, verdict: str) -> int:
         return sum(1 for v, _ in self.verdicts.values() if v == verdict)
@@ -175,15 +175,28 @@ def review(full_text: str, rules: Rules, client, known: dict | None = None) -> R
         proposed += r
     by_id = {c.id: c for c in cases}
     general = {"keep_exact": [], "keep_next": [], "join_next": []}
-    rejected, covered = [], set()
+    rejected, covered, proposals = [], set(), []
     for rule in proposed:
         entry, why = vet_rule(rule, by_id, verdicts, known)
         if entry is None:
             rejected.append((rule, why))
             continue
         general[rule["kind"]].append(entry)
+        proposals.append((rule["kind"], entry, list(rule["ids"])))
         covered.update(rule["ids"])
-    return Review(cases, verdicts, general, rejected, pair_rules(cases, verdicts, covered))
+    return Review(cases, verdicts, general, rejected, pair_rules(cases, verdicts, covered), proposals)
+
+
+def select_rules(rv: Review, chosen: list[int]) -> None:
+    """Keep only the proposed rules at these positions; cases of the others fall back to pair rules."""
+    general = {"keep_exact": [], "keep_next": [], "join_next": []}
+    covered: set[int] = set()
+    for i in chosen:
+        kind, entry, ids = rv.proposals[i]
+        general[kind].append(entry)
+        covered.update(ids)
+    rv.general = general
+    rv.pairs = pair_rules(rv.cases, rv.verdicts, covered)
 
 
 def apply_review(rv: Review, data: dict | None = None, issue_date: str | None = None) -> tuple[dict, int]:

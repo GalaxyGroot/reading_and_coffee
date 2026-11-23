@@ -129,3 +129,14 @@ def test_cli_clean_issue_and_missing_issue(tmp_path, capsys):
     assert main(["review-text", DATE, "--repo", str(repo), "--rules", str(tmp_path / "r.json")], client=fake) == 0
     assert not fake.prompts and "Nothing to review" in capsys.readouterr().out
     assert main(["review-text", "2026-12-01", "--repo", str(repo)], client=fake) == 1
+
+
+def test_unticked_rules_fall_back_to_pair_rules():
+    from scripts.review_text import select_rules
+    rv = review(FULL, Rules(), Fake(REPLY), known={"join": [], "keep": []})
+    assert len(rv.proposals) == 2 and rv.proposals[0][0] == "join_next" and rv.proposals[0][2] == [1]
+    select_rules(rv, [1])  # keep only the keep_exact rule
+    assert not rv.general["join_next"] and rv.general["keep_exact"]
+    assert [p["next_head"] for p in rv.pairs["join_pairs"]][0].startswith("EFF.")
+    select_rules(rv, [0, 1])
+    assert rv.general["join_next"] and not rv.pairs["join_pairs"]
