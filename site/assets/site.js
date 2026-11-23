@@ -108,6 +108,52 @@
     highlight();
   }
 
+  // Contents list: double-click the divider (or press Enter/Space on it) to collapse the list
+  // to dots. Hovering or focusing a dot shows its title. The choice is remembered for all pages.
+  var handle = document.querySelector("[data-aside-handle]");
+  if (handle) {
+    var tip = null;
+    var syncAside = function () {
+      handle.setAttribute("aria-expanded", root.classList.contains("aside-collapsed") ? "false" : "true");
+    };
+    var toggleAside = function () {
+      var collapsed = root.classList.toggle("aside-collapsed");
+      store("reader-aside", collapsed ? "collapsed" : "open");
+      hideTip();
+      syncAside();
+    };
+    var hideTip = function () { if (tip) tip.hidden = true; };
+    var showTip = function (a) {
+      if (!root.classList.contains("aside-collapsed")) return;
+      if (!tip) {
+        tip = document.createElement("div");
+        tip.className = "aside-tip";
+        tip.setAttribute("aria-hidden", "true");
+        document.body.appendChild(tip);
+      }
+      tip.textContent = a.dataset.title || a.textContent;
+      tip.hidden = false;
+      var r = a.getBoundingClientRect();
+      tip.style.left = (r.right + 10) + "px";
+      tip.style.top = (r.top + r.height / 2) + "px";
+    };
+    syncAside();
+    handle.addEventListener("dblclick", function (e) { e.preventDefault(); toggleAside(); });
+    handle.addEventListener("click", function (e) { if (e.detail === 0) toggleAside(); }); // keyboard
+    var nav = document.querySelector("[data-toc]");
+    if (nav) {
+      nav.addEventListener("mouseover", function (e) { var a = e.target.closest("a"); if (a) showTip(a); });
+      nav.addEventListener("focusin", function (e) { var a = e.target.closest("a"); if (a) showTip(a); });
+      nav.addEventListener("mouseleave", hideTip);
+      nav.addEventListener("focusout", hideTip);
+      nav.addEventListener("scroll", hideTip, { passive: true });
+      nav.addEventListener("click", function (e) {
+        // On touch screens a tap shows the title as well as jumping to the section
+        if (e.target.closest("a")) setTimeout(hideTip, 1500);
+      });
+    }
+  }
+
   // Reveal on scroll (CSS only hides .reveal elements when the page has the "js" class)
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

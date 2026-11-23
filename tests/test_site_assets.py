@@ -74,3 +74,14 @@ def test_image_viewer_is_wired_in():
         assert needle in js, needle
     css = (ASSETS / "styles.css").read_text(encoding="utf-8")
     assert ".lightbox-stage" in css and ".lightbox-img" in css
+
+
+def test_contents_list_can_collapse_to_dots():
+    html = _article_html()
+    assert "data-aside-handle" in html and 'data-title="' in html
+    assert "aside-collapsed" in html  # restored before first paint
+    js = (ASSETS / "site.js").read_text(encoding="utf-8")
+    for needle in ("dblclick", "reader-aside", "aside-tip"):
+        assert needle in js, needle
+    css = (ASSETS / "styles.css").read_text(encoding="utf-8")
+    assert ".aside-collapsed .reader-shell" in css and ".aside-tip" in css

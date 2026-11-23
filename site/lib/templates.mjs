@@ -18,7 +18,9 @@ function icon(name) {
 const THEME_INIT = `(function () {
   var r = document.documentElement, t = null, f = null;
   r.classList.add("js");
-  try { t = localStorage.getItem("reader-theme"); f = localStorage.getItem("reader-font-scale"); } catch (e) {}
+  var c = null;
+  try { t = localStorage.getItem("reader-theme"); f = localStorage.getItem("reader-font-scale"); c = localStorage.getItem("reader-aside"); } catch (e) {}
+  if (c === "collapsed") r.classList.add("aside-collapsed");
   if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   r.dataset.theme = t;
   f = Number(f);
@@ -115,12 +117,13 @@ function typeControls() {
 }
 
 function readerShell({ label, tag, toc, toolbar, html, end }) {
-  const links = toc.map((e) => `<a href="#${h(e.id)}">${h(e.label)}</a>`).join("");
+  const links = toc.map((e) => `<a href="#${h(e.id)}" data-title="${h(e.label)}" aria-label="${h(e.label)}">${h(e.label)}</a>`).join("");
   return `<div class="reading-progress" aria-hidden="true"><span data-progress></span></div>
   <main id="content" class="reader-shell" data-reader>
     <aside class="reader-aside">
       <div class="reader-edition"><span>${h(tag)}</span><strong>${h(label)}</strong></div>
       <nav data-toc aria-label="Contents">${links}</nav>
+      <button class="aside-handle" type="button" data-aside-handle aria-label="Hide or show the contents list (double-click)" aria-expanded="true" title="Double-click to hide or show the list"></button>
     </aside>
     <article class="reader-article">
       <div class="reader-toolbar">
