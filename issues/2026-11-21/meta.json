@@ -1,0 +1,19 @@
+{
+  "issue_date": "2026-11-21",
+  "article_count": 81,
+  "generated_at": "2026-11-24T01:53:58+00:00",
+  "source": {
+    "pdf_sha256": "c7ebf3a716139dfd3859d3380101e99128cec538fabb68240a64c703354be9b8",
+    "cover_sha256": "4e7f5e7903841ecab561eb61274a4beb5ec534cc2b24a2496bc92442a69fe2bc"
+  },
+  "series": {
+    "the-world-this-week": [
+      "politics",
+      "business"
+    ],
+    "cover-story": [
+      "deeper-collusion-between-hostile-powers-threatens-the-west",
+      "can-britannia-rule-the-waves-again"
+    ]
+  }
+}
