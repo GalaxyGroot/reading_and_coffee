@@ -13,6 +13,9 @@ series:
   - slug: cover-story
     name: Cover story
     issues:
+      "2026-11-21":
+        - "Deeper collusion between hostile powers threatens the west"
+        - "Can Britannia rule the waves again?"
       "2026-11-14":
         - "Why you should expect an AI crash"
         - "Can the AI boom make enough money to sustain itself?"
