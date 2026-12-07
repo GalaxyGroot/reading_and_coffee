@@ -199,6 +199,19 @@ def select_rules(rv: Review, chosen: list[int]) -> None:
     rv.pairs = pair_rules(rv.cases, rv.verdicts, covered)
 
 
+def join_paragraphs(full_text: str, rv: Review) -> tuple[str, int]:
+    """Fix full.md in place: merge every pair the AI judged 'join' (no PDF needed). Returns (text, joins)."""
+    nl, done = chr(10) * 2, 0
+    for c in rv.cases:
+        if rv.verdicts.get(c.id, ("",))[0] != "join" or not c.next:
+            continue
+        old = c.prev + nl + c.next
+        if old in full_text:
+            full_text = full_text.replace(old, c.prev + " " + c.next, 1)
+            done += 1
+    return full_text, done
+
+
 def apply_review(rv: Review, data: dict | None = None, issue_date: str | None = None) -> tuple[dict, int]:
     data = data if data is not None else empty_data()
     added = merge_rules(data, rv.general, rv.pairs, issue_date or _date.today().isoformat())

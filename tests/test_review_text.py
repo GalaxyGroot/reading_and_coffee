@@ -140,3 +140,12 @@ def test_unticked_rules_fall_back_to_pair_rules():
     assert [p["next_head"] for p in rv.pairs["join_pairs"]][0].startswith("EFF.")
     select_rules(rv, [0, 1])
     assert rv.general["join_next"] and not rv.pairs["join_pairs"]
+
+
+def test_join_paragraphs_fixes_full_text_without_the_pdf():
+    from scripts.review_text import join_paragraphs
+    rv = review(FULL, Rules(), Fake(REPLY), known={"join": [], "keep": []})
+    fixed, n = join_paragraphs(FULL, rv)
+    assert n == 1 and f"{SPLIT} EFF. But that would lead to a worse outcome." in fixed
+    assert f"{LABEL}\n\nSomething else starts here." in fixed  # 'keep' and 'truncated' stay untouched
+    assert join_paragraphs(fixed, rv)[1] == 0  # running it twice changes nothing
