@@ -76,7 +76,7 @@ function copyTree(from, rel) {  // assets may hold folders (the wallpaper pool)
 }
 copyTree(join(HERE, "assets"), "assets");
 
-write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#a12b1f"/><path d="M18 14h28v7H25v8h18v7H25v8h21v7H18z" fill="#f5efe5"/></svg>');
+write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#a12b1f"/><text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-weight="700" fill="#f5efe5">RaC</text></svg>');
 write("site.webmanifest", JSON.stringify({
   name: SITE.name,
   short_name: SITE.name,

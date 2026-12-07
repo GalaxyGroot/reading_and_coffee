@@ -188,3 +188,8 @@ def test_phones_get_a_contents_button_that_opens_the_contents_list():
     # a list collapsed to dots on desktop must still read as a normal list inside the phone panel
     assert re.search(r"html\.toc-open \.reader-aside nav a::before\s*\{[^}]*display: none", phone)
     assert re.search(r"html\.toc-open \.reader-aside nav a\s*\{[^}]*font-size: \.95rem", phone)
+
+
+def test_the_tab_icon_spells_rac_not_the_old_e():
+    svg = (DIST / "favicon.svg").read_text(encoding="utf-8")
+    assert ">RaC</text>" in svg and "M18 14h28" not in svg
