@@ -4,7 +4,7 @@
  * (theme toggle, font-size control, progress bar, table-of-contents
  * highlighting, back-to-top). No license file exists in that repository;
  * copied and adapted by the owner's decision on 2026-11-21. See NOTICE.md.
- * Hero parallax and the reveal-on-scroll animation are included again (2026-11-22).
+ * Banner parallax and the reveal-on-scroll animation are included again (2026-11-22).
  * The first-paint theme is set by a tiny inline script in the layout head.
  */
 (function () {
@@ -59,8 +59,39 @@
     fontButtons.forEach(function (b) { b.hidden = true; });
   }
 
-  // Progress bar, back-to-top and hero parallax
-  var hero = document.querySelector("[data-hero]");
+  // Progress bar, back-to-top and banner parallax
+  var rac = document.querySelector("[data-rac]");
+
+  // Home RaC banner: one random image of the wallpaper pool (data-wallpapers, kept by scripts/wallpapers.py).
+  // The default banner shows at once; the chosen image fades in after the page has loaded, and is
+  // skipped when data saver is on or if it fails to load.
+  if (rac && rac.getAttribute("data-wallpapers")) {
+    (function () {
+      var pool = [];
+      try { pool = JSON.parse(rac.getAttribute("data-wallpapers")); } catch (e) { return; }
+      if (!pool.length || (navigator.connection && navigator.connection.saveData)) return;
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      var show = function () {
+        var img = new Image();
+        img.onload = function () {
+          var layer = document.createElement("div");
+          layer.className = "rac-image rac-wallpaper";
+          layer.setAttribute("aria-hidden", "true");
+          layer.style.backgroundImage = 'url("' + img.src + '")';
+          rac.insertBefore(layer, rac.querySelector(".rac-shade"));
+          requestAnimationFrame(function () { requestAnimationFrame(function () { layer.classList.add("is-ready"); }); });
+          var credit = rac.querySelector("[data-rac-credit]");
+          if (credit && pick.t) {
+            credit.textContent = pick.t + (pick.c ? " · " + pick.c : "");
+            credit.hidden = false;
+          }
+        };
+        img.src = "/assets/wallpapers/" + encodeURIComponent(pick.f);
+      };
+      if (document.readyState === "complete") show();
+      else window.addEventListener("load", show);  // never compete with the page itself
+    })();
+  }
   var progress = document.querySelector("[data-progress]");
   var backToTop = document.querySelector("[data-back-to-top]");
   var ticking = false;
@@ -73,7 +104,7 @@
       progress.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
     }
     if (backToTop) backToTop.classList.toggle("is-visible", top > 600);
-    if (hero && !reduceMotion) hero.style.setProperty("--hero-shift", Math.min(top * 0.08, 42) + "px");
+    if (rac && !reduceMotion) rac.style.setProperty("--rac-shift", Math.min(top * 0.08, 42) + "px");
     ticking = false;
   }
   window.addEventListener("scroll", function () {

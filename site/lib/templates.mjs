@@ -1,6 +1,6 @@
 // Page templates. Layout and class names follow the economist-zh-archive reference site
 // (see ../../NOTICE.md); text is English only.
-import { SITE, absoluteUrl, compactDate, escapeHtml as h, formatDate, plural, slashDate } from "../config.mjs";
+import { SITE, absoluteUrl, compactDate, escapeHtml as h, formatDate, loadQuote, loadWallpapers, plural, slashDate } from "../config.mjs";
 import { groupBySection } from "./content.mjs";
 
 const ICONS = {
@@ -10,6 +10,15 @@ const ICONS = {
   minus: '<path d="M5 12h14"/>',
   top: '<path d="M6 14l6-6 6 6"/>',
 };
+
+// The quote layer of the RaC home banner (above the wallpaper and its shade): real text, with a credit link.
+export function racQuote(quote) {
+  if (!quote) return "";
+  return `<figure class="rac-quote" data-rac-quote>
+        <blockquote><p>${h(quote.text)}</p></blockquote>
+        <figcaption>${h(quote.author)} · <a href="${h(quote.link)}" rel="noopener noreferrer">${h(quote.source)}</a></figcaption>
+      </figure>`;
+}
 
 function icon(name) {
   return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
@@ -72,7 +81,7 @@ function layout({ title, description, pathname, body, bodyClass = "", type = "we
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
-  ${bodyClass.includes("home-page") ? '<link rel="preload" href="/assets/editorial-hero.png" as="image" fetchpriority="high">' : ""}
+  ${bodyClass.includes("home-page") ? '<link rel="preload" href="/assets/rac-banner.png" as="image" fetchpriority="high">' : ""}
   <script>${THEME_INIT}</script>
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
@@ -151,18 +160,21 @@ export function homePage({ issues, articles }) {
     <a class="row-arrow" href="/issues/${issue.date}/" aria-label="Open the issue of ${issue.date}">${icon("arrow")}</a>
   </article>`).join("");
   const start = latest ? (latest.headlines ? `/issues/${latest.date}/headlines/` : `/issues/${latest.date}/`) : "/#archive";
+  const quote = loadQuote();
   const body = `<main id="content">
-    <section class="hero" data-hero>
-      <div class="hero-image" aria-hidden="true"></div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-copy">
+    <section class="rac${quote ? " has-quote" : ""}" data-rac data-wallpapers="${h(JSON.stringify(loadWallpapers()))}">
+      <div class="rac-image" aria-hidden="true"></div>
+      <div class="rac-shade" aria-hidden="true"></div>
+      <div class="rac-copy">
         <p class="eyebrow">WEEKLY MAGAZINE · READING NOTES</p>
-        <p class="hero-brand">${h(SITE.name)}</p>
+        <p class="rac-brand">${h(SITE.name)}</p>
         <h1>The week,<br>read closely.</h1>
-        <p class="hero-deck">Weekly headlines with takeaways, background, a mind tree and questions, plus the full text of each issue, filed by week for slow and critical reading.</p>
+        <p class="rac-deck">Weekly headlines with takeaways, background, a mind tree and questions, plus the full text of each issue, filed by week for slow and critical reading.</p>
         <a class="primary-link" href="${start}">${latest ? "Read the latest issue" : "Browse the issues"} ${icon("arrow")}</a>
       </div>
-      ${latest ? `<div class="hero-index"><span>${plural(issues.length, "ISSUE")}</span><span>${compactDate(latest.date)}</span></div>` : ""}
+      ${racQuote(quote)}
+      <p class="rac-credit" data-rac-credit hidden></p>
+      ${latest ? `<div class="rac-index"><span>${plural(issues.length, "ISSUE")}</span><span>${compactDate(latest.date)}</span></div>` : ""}
     </section>
 
     <section class="proof-band" aria-label="Archive at a glance">

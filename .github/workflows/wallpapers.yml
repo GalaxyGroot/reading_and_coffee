@@ -1,0 +1,59 @@
+name: Update wallpapers and quote
+
+# Every 24 hours, after BrainyQuote's feed has changed (05:00 GMT):
+#  1. pick one random week of the last 12 months from the Bing Wallpaper Archive and replace the
+#     7 home-page images with it;
+#  2. fetch today's quote of the day (BrainyQuote RSS feed) into site/assets/quote.json.
+# The two steps do not block each other. Both results go to main in one commit, which makes
+# Cloudflare rebuild the site. If either step failed, the run is marked failed after the commit.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wallpapers
+  cancel-in-progress: false
+
+jobs:
+  wallpapers:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python package
+        run: pip install -e .
+      - name: Pick a week and download its images
+        id: wallpapers
+        continue-on-error: true
+        run: python -m scripts.cli wallpapers
+      - name: Fetch the quote of the day
+        id: quote
+        continue-on-error: true
+        run: python -m scripts.cli quote
+      - name: Commit to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- site/assets/wallpapers site/assets/quote.json
+          if git diff --cached --quiet -- site/assets/wallpapers site/assets/quote.json; then
+            echo "No changes; nothing to commit."
+            exit 0
+          fi
+          git commit -m "update wallpapers and quote" -- site/assets/wallpapers site/assets/quote.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Fail the run if a step failed
+        if: steps.wallpapers.outcome == 'failure' || steps.quote.outcome == 'failure'
+        run: |
+          echo "The wallpapers step or the quote step failed (see the steps above); the other result was still committed."
+          exit 1

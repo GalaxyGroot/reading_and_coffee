@@ -68,7 +68,13 @@ for (const issue of site.issues) {
   }
 }
 
-for (const asset of readdirSync(join(HERE, "assets"))) copy(join(HERE, "assets", asset), `assets/${asset}`);
+function copyTree(from, rel) {  // assets may hold folders (the wallpaper pool)
+  for (const entry of readdirSync(from, { withFileTypes: true })) {
+    if (entry.isDirectory()) copyTree(join(from, entry.name), `${rel}/${entry.name}`);
+    else copy(join(from, entry.name), `${rel}/${entry.name}`);
+  }
+}
+copyTree(join(HERE, "assets"), "assets");
 
 write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#a12b1f"/><path d="M18 14h28v7H25v8h18v7H25v8h21v7H18z" fill="#f5efe5"/></svg>');
 write("site.webmanifest", JSON.stringify({

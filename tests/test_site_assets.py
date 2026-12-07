@@ -85,3 +85,34 @@ def test_contents_list_can_collapse_to_dots():
         assert needle in js, needle
     css = (ASSETS / "styles.css").read_text(encoding="utf-8")
     assert ".aside-collapsed .reader-shell" in css and ".aside-tip" in css
+
+
+def test_default_banner_image_is_rac_banner_png_and_is_used_by_css_and_preload():
+    assert (ASSETS / "rac-banner.png").is_file() and not (ASSETS / "editorial-hero.png").exists()
+    css = (ASSETS / "styles.css").read_text(encoding="utf-8")
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    assert 'url("/assets/rac-banner.png")' in css
+    assert 'rel="preload" href="/assets/rac-banner.png"' in html
+    assert (DIST / "assets" / "rac-banner.png").is_file()
+    assert "editorial-hero" not in css + html
+
+
+def test_home_rac_has_a_quote_layer_over_the_wallpaper_and_shade():
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    quote = (ASSETS / "quote.json")
+    if not quote.exists():
+        pytest.skip("no site/assets/quote.json yet (python -m scripts.cli quote)")
+    assert 'class="rac-quote" data-rac-quote' in html and "has-quote" in html
+    assert html.index("rac-shade") < html.index("data-rac-quote") < html.index("data-rac-credit")  # on top of both
+    assert 'href="https://www.brainyquote.com/quote_of_the_day"' in html
+    css = _strip_comments((ASSETS / "styles.css").read_text(encoding="utf-8"))
+    rule = re.search(r"\.rac-quote\s*\{[^}]*\}", css)
+    assert rule and "z-index: 2" in rule.group(0) and "text-shadow" in css[css.index(".rac-quote"):]
+    assert "http" not in rule.group(0)  # hosts live in the HTML, never in css or js
+
+
+def test_home_rac_has_wallpaper_hooks_and_no_url_in_js():
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    assert "data-wallpapers=" in html and "data-rac-credit" in html
+    js = (ASSETS / "site.js").read_text(encoding="utf-8")
+    assert "data-wallpapers" in js and "saveData" in js and "/assets/wallpapers/" in js

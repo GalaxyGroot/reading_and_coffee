@@ -50,18 +50,27 @@ body:not(.home-page) .site-header { position: relative; color: var(--ink); borde
 .site-nav a:hover { border-color: currentColor; }
 .icon-button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: transparent; cursor: pointer; }
 
-.hero { --hero-shift: 0px; position: relative; min-height: 100svh; overflow: hidden; background: #171411; color: white; }
-.hero-image { position: absolute; inset: -3%; background: url("/assets/editorial-hero.png") center / cover no-repeat; transform: translateY(var(--hero-shift)) scale(1.055); animation: hero-image 1.4s cubic-bezier(.2,.7,.2,1) both; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 8 7 / .82) 0%, rgb(10 8 7 / .6) 40%, rgb(10 8 7 / .08) 72%), linear-gradient(0deg, rgb(0 0 0 / .48), transparent 55%); }
-.hero-copy { position: relative; z-index: 2; width: min(650px, 86vw); padding: clamp(8.5rem, 16vh, 12rem) 0 7rem clamp(1.3rem, 8vw, 8.5rem); animation: hero-copy .9s .18s cubic-bezier(.2,.8,.2,1) both; }
+.rac { --rac-shift: 0px; position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: #171411; color: white; }
+.rac-image { position: absolute; inset: -3%; background: url("/assets/rac-banner.png") center / cover no-repeat; transform: translateY(var(--rac-shift)) scale(1.055); animation: rac-image 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.rac-wallpaper { animation: none; opacity: 0; transition: opacity 1.2s ease; }
+.rac-wallpaper.is-ready { opacity: 1; }
+.rac-credit { position: absolute; z-index: 2; left: clamp(1.3rem, 8vw, 10rem); bottom: 1rem; margin: 0; max-width: min(34rem, 60vw); font: 11px/1.4 var(--sans); color: rgb(255 255 255 / .72); text-shadow: 0 1px 3px rgb(0 0 0 / .6); }
+.rac-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 8 7 / .82) 0%, rgb(10 8 7 / .6) 40%, rgb(10 8 7 / .08) 72%), linear-gradient(0deg, rgb(0 0 0 / .48), transparent 55%); }
+.rac-quote { position: relative; z-index: 2; margin: 0 0 3.4rem clamp(1.3rem, 8vw, 8.5rem); max-width: min(40rem, 86vw); padding-left: 1.2rem; border-left: 2px solid rgb(255 255 255 / .55); color: white; text-shadow: 0 1px 3px rgb(0 0 0 / .65), 0 0 18px rgb(0 0 0 / .45); animation: rac-copy .9s .45s cubic-bezier(.2,.8,.2,1) both; }
+.rac-quote blockquote { margin: 0; }
+.rac-quote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.6; text-wrap: balance; }
+.rac-quote figcaption { margin-top: .7rem; font: 12px/1.5 var(--sans); letter-spacing: .08em; color: rgb(255 255 255 / .82); }
+.rac-quote a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.rac.has-quote .rac-copy { padding-bottom: 2rem; }
+.rac-copy { flex: 1 0 auto; position: relative; z-index: 2; width: min(650px, 86vw); padding: clamp(8.5rem, 16vh, 12rem) 0 7rem clamp(1.3rem, 8vw, 8.5rem); animation: rac-copy .9s .18s cubic-bezier(.2,.8,.2,1) both; }
 .eyebrow { margin: 0 0 1.5rem; color: #dfb7af; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .eyebrow.dark { color: var(--red); }
-.hero-brand { margin: 0 0 2.5rem; font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: .16em; }
-.hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(3.8rem, 8.2vw, 8.3rem); font-weight: 700; line-height: .98; letter-spacing: -.055em; }
-.hero-deck { max-width: 34rem; margin: 2.2rem 0 2rem; color: rgb(255 255 255 / .78); font-family: var(--serif); font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.8; }
+.rac-brand { margin: 0 0 2.5rem; font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: .16em; }
+.rac h1 { margin: 0; font-family: var(--serif); font-size: clamp(3.8rem, 8.2vw, 8.3rem); font-weight: 700; line-height: .98; letter-spacing: -.055em; }
+.rac-deck { max-width: 34rem; margin: 2.2rem 0 2rem; color: rgb(255 255 255 / .78); font-family: var(--serif); font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.8; }
 .primary-link { display: inline-flex; align-items: center; gap: 1.6rem; padding: .95rem 0; border-bottom: 1px solid rgb(255 255 255 / .65); font-size: .86rem; letter-spacing: .08em; transition: gap .25s ease, border-color .25s ease; }
 .primary-link:hover { gap: 2.15rem; border-color: white; }
-.hero-index { position: absolute; z-index: 2; right: clamp(1.2rem, 4vw, 4rem); bottom: 2rem; display: flex; gap: 2rem; color: rgb(255 255 255 / .62); font-size: .65rem; letter-spacing: .16em; }
+.rac-index { position: absolute; z-index: 2; right: clamp(1.2rem, 4vw, 4rem); bottom: 2rem; display: flex; gap: 2rem; color: rgb(255 255 255 / .62); font-size: .65rem; letter-spacing: .16em; }
 
 .proof-band { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 clamp(1.3rem, 6vw, 7rem); border-bottom: 1px solid var(--line); }
 .proof-band p { margin: 0; min-height: 150px; padding: 2.3rem 1.6rem; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line); }
@@ -162,12 +171,12 @@ body:not(.home-page) .site-header { position: relative; color: var(--ink); borde
 .not-found > p { color: var(--red); font-size: 1rem; letter-spacing: .2em; }
 .not-found h1 { max-width: 850px; font-family: var(--serif); font-size: clamp(3rem, 7vw, 7rem); }
 
-@keyframes hero-image { from { opacity: 0; transform: scale(1.12); } }
-@keyframes hero-copy { from { opacity: 0; transform: translateY(28px); } }
+@keyframes rac-image { from { opacity: 0; transform: scale(1.12); } }
+@keyframes rac-copy { from { opacity: 0; transform: translateY(28px); } }
 
 @media (max-width: 900px) {
   .site-nav a { display: none; }
-  .hero-copy { padding-left: 1.4rem; }
+  .rac-copy { padding-left: 1.4rem; }
   .proof-band { grid-template-columns: 1fr 1fr; padding: 0; }
   .proof-band p:nth-child(odd) { border-left: 0; }
   .section-intro { grid-template-columns: 1fr; }
@@ -185,12 +194,12 @@ body:not(.home-page) .site-header { position: relative; color: var(--ink); borde
 
 @media (max-width: 620px) {
   .site-header { height: 64px; }
-  .hero { min-height: 92svh; }
-  .hero-image { background-position: 60% center; }
-  .hero-shade { background: linear-gradient(90deg, rgb(10 8 7 / .82), rgb(10 8 7 / .35)), linear-gradient(0deg, rgb(0 0 0 / .65), transparent); }
-  .hero-copy { padding-top: 8rem; padding-bottom: 5rem; }
-  .hero h1 { font-size: clamp(3.3rem, 18vw, 5.2rem); }
-  .hero-index { left: 1.4rem; right: auto; }
+  .rac { min-height: 92svh; }
+  .rac-image { background-position: 60% center; }
+  .rac-shade { background: linear-gradient(90deg, rgb(10 8 7 / .82), rgb(10 8 7 / .35)), linear-gradient(0deg, rgb(0 0 0 / .65), transparent); }
+  .rac-copy { padding-top: 8rem; padding-bottom: 5rem; }
+  .rac h1 { font-size: clamp(3.3rem, 18vw, 5.2rem); }
+  .rac-index { left: 1.4rem; right: auto; }
   .proof-band p { min-height: 112px; padding: 1.5rem 1.2rem; }
   .archive-section { padding-top: 5.5rem; }
   .archive-row { grid-template-columns: 3.6rem 1fr 2.7rem; padding: 1.8rem 0; }

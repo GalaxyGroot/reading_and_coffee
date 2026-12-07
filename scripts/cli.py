@@ -506,6 +506,28 @@ def cmd_headlines(args) -> int:
     return 0
 
 
+def cmd_wallpapers(args) -> int:
+    """Replace the RaC home banner pool with the 7 images of one random week."""
+    from scripts.wallpapers import WallpaperError, refresh
+    try:
+        changes = refresh(args.out_dir)
+    except WallpaperError as e:
+        raise CliError(str(e)) from None
+    print("\n".join(changes))
+    return 0
+
+
+def cmd_quote(args) -> int:
+    """Fetch today's quote of the day for the RaC home banner."""
+    from scripts.quote import QuoteError, refresh
+    try:
+        changes = refresh(args.out)
+    except QuoteError as e:
+        raise CliError(str(e)) from None
+    print("\n".join(changes))
+    return 0
+
+
 def cmd_render(args) -> int:
     """Turn the reviewed vault note itself into the wechat/zsxq file next to it."""
     issue, slug = parse_article_id(args.article_id)
@@ -569,6 +591,10 @@ def build_parser() -> argparse.ArgumentParser:
     f.add_argument("--issue-date", required=True, metavar="YYYY-MM-DD")
     f.add_argument("--out-dir", type=Path, required=True)
     f.add_argument("--source", type=Path, default=REPO_ROOT / "config" / "source.yaml")
+    w = sub.add_parser("wallpapers", help="replace the home-page wallpapers with a random week from the Bing archive")
+    w.add_argument("--out-dir", type=Path, default=REPO_ROOT / "site" / "assets" / "wallpapers")
+    q = sub.add_parser("quote", help="fetch today's quote of the day (BrainyQuote) for the home page")
+    q.add_argument("--out", type=Path, default=REPO_ROOT / "site" / "assets" / "quote.json")
     a = sub.add_parser("approve", help="copy a reviewed note into content/")
     a.add_argument("article_id", metavar="YYYY-MM-DD/slug")
     a.add_argument("--vault", type=Path, default=DEFAULT_VAULT)
@@ -629,6 +655,10 @@ def main(argv=None, client=None) -> int:
             return cmd_cover(args)
         if args.cmd == "review-text":
             return cmd_review_text(args, client)
+        if args.cmd == "wallpapers":
+            return cmd_wallpapers(args)
+        if args.cmd == "quote":
+            return cmd_quote(args)
         return cmd_convert(args) if args.cmd == "convert" else cmd_approve(args)
     except (CliError, ConfigError, HeadlinesError, IssueError, RulesError) as e:
         print(f"error: {e}", file=sys.stderr)
