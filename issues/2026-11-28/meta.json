@@ -1,0 +1,19 @@
+{
+  "issue_date": "2026-11-28",
+  "article_count": 74,
+  "generated_at": "2026-12-07T01:58:38+00:00",
+  "source": {
+    "pdf_sha256": "080e32b994112b799c3c189a2e6fb85073fa7981a1f99e4261b6ed55c7587a4c",
+    "cover_sha256": "eb909aa6a916daed5d05398366a423ff84452aebd164bca0958f4b38014f3983"
+  },
+  "series": {
+    "the-world-this-week": [
+      "politics",
+      "business"
+    ],
+    "cover-story": [
+      "robots-will-have-a-staggering-economic-impact",
+      "jensen-huang-and-the-age-of-impunity"
+    ]
+  }
+}
