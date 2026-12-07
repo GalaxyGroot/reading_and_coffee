@@ -139,6 +139,19 @@
     highlight();
   }
 
+  // Phones: a "Contents" button opens the contents list as a panel (closes on link, Escape or a second tap)
+  var tocToggle = document.querySelector("[data-toc-toggle]");
+  if (tocToggle) {
+    var root = document.documentElement;
+    var setToc = function (open) {
+      root.classList.toggle("toc-open", open);
+      tocToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    tocToggle.addEventListener("click", function () { setToc(!root.classList.contains("toc-open")); });
+    tocLinks.forEach(function (a) { a.addEventListener("click", function () { setToc(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setToc(false); });
+  }
+
   // Contents list: double-click the divider (or press Enter/Space on it) to collapse the list
   // to dots. Hovering or focusing a dot shows its title. The choice is remembered for all pages.
   var handle = document.querySelector("[data-aside-handle]");

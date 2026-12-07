@@ -142,3 +142,49 @@ def test_home_rac_has_wallpaper_hooks_and_no_url_in_js():
     assert "data-wallpapers=" in html and "data-rac-credit" in html
     js = (ASSETS / "site.js").read_text(encoding="utf-8")
     assert "data-wallpapers" in js and "saveData" in js and "/assets/wallpapers/" in js
+
+
+def _media(css: str, query: str) -> str:
+    """The text inside every `@media (<query>) { ... }` block (brace matched), joined; empty when absent."""
+    out, pos = [], 0
+    while (start := css.find(f"@media ({query})", pos)) >= 0:
+        depth, i = 0, css.index("{", start)
+        for j in range(i, len(css)):
+            depth += {"{": 1, "}": -1}.get(css[j], 0)
+            if depth == 0:
+                out.append(css[i + 1:j])
+                break
+        pos = start + 1
+    return "\n".join(out)
+
+
+def test_on_phones_the_wallpaper_caption_and_issue_line_are_stacked_not_pinned_over_each_other():
+    css = _strip_comments((ASSETS / "styles.css").read_text(encoding="utf-8"))
+    phone = _media(css, "max-width: 620px")
+    rule = re.search(r"\.rac-credit,\s*\.rac-index\s*\{[^}]*\}", phone)
+    assert rule and "position: relative" in rule.group(0) and "bottom: auto" in rule.group(0)
+    assert not re.search(r"\.rac-index\s*\{[^}]*left: 1\.4rem", phone)  # the old pinned-left rule is gone
+    assert re.search(r"\.rac-quote\s*\{[^}]*margin-bottom: 1\.2rem", phone)  # no 3.4rem gap reserved for a pinned caption
+
+
+def test_the_banner_height_has_a_vh_fallback_for_browsers_without_svh():
+    css = _strip_comments((ASSETS / "styles.css").read_text(encoding="utf-8"))
+    assert re.search(r"\.rac\s*\{[^}]*min-height: 100vh;\s*min-height: 100svh", css)
+    assert re.search(r"min-height: 92vh;\s*min-height: 92svh", _media(css, "max-width: 620px"))
+
+
+def test_phones_get_a_contents_button_that_opens_the_contents_list():
+    html = _article_html()
+    assert 'data-toc-toggle' in html and 'aria-controls="toc-panel"' in html and 'id="toc-panel"' in html
+    js = (ASSETS / "site.js").read_text(encoding="utf-8")
+    for needle in ("data-toc-toggle", "toc-open", "Escape", "aria-expanded"):
+        assert needle in js, needle
+    css = _strip_comments((ASSETS / "styles.css").read_text(encoding="utf-8"))
+    assert re.search(r"(?m)^\.toc-toggle\s*\{[^}]*display: none", css)  # hidden on desktop
+    phone = _media(css, "max-width: 900px")
+    assert re.search(r"\.toc-toggle\s*\{[^}]*display: inline-flex[^}]*min-height: 44px", phone)  # a proper tap target
+    panel = re.search(r"html\.toc-open \.reader-aside\s*\{[^}]*\}", phone)
+    assert panel and "position: fixed" in panel.group(0)
+    # a list collapsed to dots on desktop must still read as a normal list inside the phone panel
+    assert re.search(r"html\.toc-open \.reader-aside nav a::before\s*\{[^}]*display: none", phone)
+    assert re.search(r"html\.toc-open \.reader-aside nav a\s*\{[^}]*font-size: \.95rem", phone)

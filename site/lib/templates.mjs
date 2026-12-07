@@ -129,7 +129,7 @@ function readerShell({ label, tag, toc, toolbar, html, end }) {
   const links = toc.map((e) => `<a href="#${h(e.id)}" data-title="${h(e.label)}" aria-label="${h(e.label)}">${h(e.label)}</a>`).join("");
   return `<div class="reading-progress" aria-hidden="true"><span data-progress></span></div>
   <main id="content" class="reader-shell" data-reader>
-    <aside class="reader-aside">
+    <aside class="reader-aside" id="toc-panel">
       <div class="reader-edition"><span>${h(tag)}</span><strong>${h(label)}</strong></div>
       <nav data-toc aria-label="Contents">${links}</nav>
       <button class="aside-handle" type="button" data-aside-handle aria-label="Hide or show the contents list (double-click)" aria-expanded="true" title="Double-click to hide or show the list"></button>
@@ -137,6 +137,7 @@ function readerShell({ label, tag, toc, toolbar, html, end }) {
     <article class="reader-article">
       <div class="reader-toolbar">
         ${toolbar}
+        <button class="toc-toggle" type="button" data-toc-toggle aria-controls="toc-panel" aria-expanded="false">Contents</button>
         ${typeControls()}
       </div>
       <div class="reader-markdown">${html}</div>
