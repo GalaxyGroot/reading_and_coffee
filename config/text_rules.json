@@ -85,6 +85,36 @@
    "text": "The chemist turned dissident died on October 26th, aged 80",
    "reason": "Subtitle, complete",
    "added": "2026-11-21"
+  },
+  {
+   "text": "africa/2026/11/23/the-unlikely-winner-from-war-in-the-gulf",
+   "reason": "URL, end of article",
+   "added": "2026-11-28"
+  },
+  {
+   "text": "africa/2026/11/25/tourists-are-starting-to-return-to-syria",
+   "reason": "URL, end of article",
+   "added": "2026-11-28"
+  },
+  {
+   "text": "africa/2026/11/26/meet-the-worlds-favourite-african-coup-leader",
+   "reason": "URL, end of article",
+   "added": "2026-11-28"
+  },
+  {
+   "text": "economics/2026/11/26/historys-warning-lesson-for-anthropic",
+   "reason": "URL, end of article",
+   "added": "2026-11-28"
+  },
+  {
+   "text": "technology/2026/11/20/are-some-salts-healthier-than-others",
+   "reason": "URL, end of article",
+   "added": "2026-11-28"
+  },
+  {
+   "text": "The tireless campaigner for a sweet-smelling world died on October 8th, aged 102",
+   "reason": "subtitle, end of article",
+   "added": "2026-11-28"
   }
  ],
  "keep_next": [
@@ -92,6 +122,11 @@
    "regex": "^[A-Z]{2,}\\s+[A-Z]{2,}\\b",
    "reason": "Article bodies start with all-caps small-cap lead words",
    "added": "2026-11-14"
+  },
+  {
+   "regex": "^[A-Z][A-Z’'\\-]+ [A-Z’'\\-]+ ",
+   "reason": "body paragraphs start with small-caps uppercase opening words after a subtitle",
+   "added": "2026-11-28"
   }
  ],
  "join_next": [],
