@@ -87,14 +87,40 @@ def test_contents_list_can_collapse_to_dots():
     assert ".aside-collapsed .reader-shell" in css and ".aside-tip" in css
 
 
-def test_default_banner_image_is_rac_banner_png_and_is_used_by_css_and_preload():
-    assert (ASSETS / "rac-banner.png").is_file() and not (ASSETS / "editorial-hero.png").exists()
+def test_the_banner_picture_shows_first_and_the_wallpaper_fades_in_over_it():
     css = (ASSETS / "styles.css").read_text(encoding="utf-8")
     html = (DIST / "index.html").read_text(encoding="utf-8")
-    assert 'url("/assets/rac-banner.png")' in css
+    assert (ASSETS / "rac-banner.png").is_file() and not (ASSETS / "editorial-hero.png").exists()
+    assert (DIST / "assets" / "rac-banner.png").is_file() and "editorial-hero" not in css + html
+    base = re.search(r"\.rac-image\s*\{[^}]*\}", css).group(0)
+    assert 'url("/assets/rac-banner.png")' in base  # painted at once, before any wallpaper
     assert 'rel="preload" href="/assets/rac-banner.png"' in html
-    assert (DIST / "assets" / "rac-banner.png").is_file()
-    assert "editorial-hero" not in css + html
+    assert "rac-fallback" not in css + html
+
+
+def test_the_wallpaper_waits_for_the_page_to_load_so_the_banner_shows_first():
+    js = (ASSETS / "site.js").read_text(encoding="utf-8")
+    assert 'addEventListener("load"' in js and "/assets/wallpapers/" in js and "saveData" in js
+
+
+def test_the_home_title_is_the_week_by_the_coffee_mug_and_fits_in_three_lines():
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    css = (ASSETS / "styles.css").read_text(encoding="utf-8")
+    assert "<h1>The week,<br>by the coffee mug.</h1>" in html and "read closely" not in html
+    h1 = re.search(r"\.rac h1\s*\{[^}]*\}", css).group(0)
+    assert "text-wrap: balance" in h1  # no lonely last word
+    size = float(re.search(r"font-size: clamp\([\d.]+rem, [\d.]+vw, ([\d.]+)rem\)", h1).group(1))
+    assert size <= 6.8  # three lines of the longer title must fit one screen next to the deck and the link
+
+
+def test_the_quote_sits_top_right_below_the_header_and_drops_to_the_bottom_on_narrow_screens():
+    css = _strip_comments((ASSETS / "styles.css").read_text(encoding="utf-8"))
+    base = re.search(r"\.rac-quote\s*\{[^}]*\}", css).group(0)
+    assert "position: absolute" in base and "right:" in base and "text-align: right" in base
+    assert "calc(76px" in base  # clears the 76px site header
+    narrow = re.search(r"@media \(max-width: 1100px\)\s*\{(?:[^{}]*\{[^}]*\})*?[^{}]*\.rac-quote\s*\{[^}]*\}", css)
+    assert narrow and "position: relative" in narrow.group(0)
+    assert re.search(r"\.rac-shade\s*\{[^}]*180deg", css)  # a soft shade across the top keeps the quote readable
 
 
 def test_home_rac_has_a_quote_layer_over_the_wallpaper_and_shade():

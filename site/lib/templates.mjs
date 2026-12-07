@@ -168,7 +168,7 @@ export function homePage({ issues, articles }) {
       <div class="rac-copy">
         <p class="eyebrow">WEEKLY MAGAZINE · READING NOTES</p>
         <p class="rac-brand">${h(SITE.name)}</p>
-        <h1>The week,<br>read closely.</h1>
+        <h1>The week,<br>by the coffee mug.</h1>
         <p class="rac-deck">Weekly headlines with takeaways, background, a mind tree and questions, plus the full text of each issue, filed by week for slow and critical reading.</p>
         <a class="primary-link" href="${start}">${latest ? "Read the latest issue" : "Browse the issues"} ${icon("arrow")}</a>
       </div>
